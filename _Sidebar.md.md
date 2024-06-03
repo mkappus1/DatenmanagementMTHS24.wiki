@@ -1,10 +1,10 @@
 # Inhaltsverzeichnis
 
-## Hauptseiten
-- [Startseite](Home)
+## Woche 1
+- [Woche 1: Übersicht](Woche-1)
 - [Über uns](About)
 
-## Anleitungen
+## Woche 2
 - [Installationsanleitung](Anleitungen/Installation)
 - [Konfigurationsanleitung](Anleitungen/Konfiguration)
 - [Nutzungsanleitung](Anleitungen/Nutzung)
