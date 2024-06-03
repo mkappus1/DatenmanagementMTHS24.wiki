@@ -1,6 +1,6 @@
 ## 1. Einleitung
 
-In dieser ersten Woche des Seminars werden wir die folgenden Aktivitäten durchführen:
+In dieser ersten Woche des Kurses werden wir die folgenden Aktivitäten durchführen:
 
 * Empfohlene Lektüre: 
     * Neuronale maschinelle Übersetzung, einige Lehrmaterialien der UOC, die ich geschrieben habe und die eine gute Einführung in neuronale Netzwerke und neuronale maschinelle Übersetzung sein können. Wenn Sie Lust haben, können Sie einige einfache „Experimente“ mit neuronalen Netzen und Worteinbettungen durchführen.
