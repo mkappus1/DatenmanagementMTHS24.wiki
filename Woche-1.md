@@ -5,10 +5,10 @@ In dieser ersten Woche des Kurses werden wir die folgenden Aktivitäten durchfü
 * Empfohlene Lektüre:
     * Neuronale maschinelle Übersetzung, ein Artikel mit Verweis auf einige Lehrmaterialien der [UOC (Universitat Oberta de Catalunya)](https://www.uoc.edu/es), geschrieben von [Anotni Oliver](https://talent.uoc.edu/es/antoni-oliver-gonzalez.html) (übersetzt von mir mit Hilfe maschineller Übersetzungsysteme). Der Artikel bietet eine gute Einführung in neuronale Netzwerke und neuronale maschinelle Übersetzung. Wenn Sie Lust haben, können Sie einige einfache „Experimente“ mit neuronalen Netzen und Worteinbettungen durchführen. 
     * Materialien aus dem Kurs [Pre-Editing, MT, Post-Editing aus dem FS 24 auf Moodle](https://moodle.zhaw.ch/course/view.php?id=16771)
-* Sehen Sie sich das Haupt-Repository für parallele Korpora an: Opus Corpora.
-* Besorgen Sie sich eine Arbeitsumgebung mit einem Linux-Terminal und lernen Sie die grundlegenden Unix-Anweisungen.
-* Lernen Sie die Unix-Befehle, die uns eine grundlegende Vorverarbeitung paralleler Korpora ermöglichen.
-* Lernen Sie, wie man in Python geschriebene Skripte ausführt.
+* Sie lernen die wahrscheinlich wichtigste Quelle für parallele Korpora kennen: [Opus Corpora](https://opus.nlpl.eu/).
+* Sie besorgen sich eine Arbeitsumgebung mit einem Unix-Terminal, richten diese ein und lernen grundlegende Unix-Befehle kennen.
+* Sie lernen Unix-Befehle, die eine grundlegende Vorverarbeitung paralleler Korpora ermöglichen.
+* Sie lernen wie man in Python geschriebene Skripte ausführt.
 
 ## 2. Empfohlene Lektüre
 
