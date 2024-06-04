@@ -12,6 +12,6 @@ Ich empfehle die Lektüre dieses Artikels, der erst nach der veröffentlichung v
 
 Vecalign: Improved Sentence Alignment in Linear Time and Space (Thompson & Koehn, EMNLP-IJCNLP 2019).
 
-## 3. Konvertierung von TMX-Speichern in eine tabellarische Textdatei.
-## 4. Automatisches Alignment von zwei Dokumenten mit LF-Aligner
+## 3. Konvertieren von TMX-Dateien in eine tabellarische Textdatei.
+## 4. Automatisches Alignment von (zwei) Dokumenten mit LF-Aligner
 ## 5. Automatisches Alignment von Dokumenten mit hunal
