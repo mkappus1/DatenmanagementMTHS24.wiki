@@ -5,7 +5,7 @@
 - [Woche 1: 2. Empfohlene Lektüre](Woche-1#2-empfohlene-lektüre)
 - [Woche 1: 3. Parallele Korpora](1.3-Parallele-Korpora)
 - [Woche 1: 4. Linux auf Ihrem Computer](1.4-Linux-auf-ihrem-Computer)
-- [Woche 1; 5. Grundlegende UNIX Befehle](1.5-Grundlegende-UNIX-Befehle)
+- [Woche 1: 5. Grundlegende UNIX Befehle](1.5-Grundlegende-UNIX-Befehle)
 
 ## Woche 2
 - [Installationsanleitung](Anleitungen/Installation)
