@@ -10,7 +10,7 @@ Wir werden sehen, dass Systeme zur automatischen Alignment von Dokumenten in der
 
 Ich empfehle die Lektüre dieses Artikels, der erst nach der veröffentlichung von Hunalign erschienen ist, um zu sehen, dass die automatische Ausrichtung von Texten immer noch Gegenstand der Forschung ist:
 
-Vecalign: Improved Sentence Alignment in Linear Time and Space (Thompson & Koehn, EMNLP-IJCNLP 2019).
+Vecalign: [Improved Sentence Alignment in Linear Time and Space](https://aclanthology.org/D19-1136) (Thompson & Koehn, EMNLP-IJCNLP 2019).
 
 ## 3. Konvertieren von TMX-Dateien in eine tabellarische Textdatei.
 ## 4. Automatisches Alignment von (zwei) Dokumenten mit LF-Aligner
