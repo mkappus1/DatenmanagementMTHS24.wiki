@@ -8,7 +8,7 @@
 - [Woche 1: 5. Grundlegende UNIX Befehle](1.5-Grundlegende-UNIX-Befehle)
 
 ## Woche 2
-- [Installationsanleitung](Anleitungen/Installation)
+- [Woche 2: Einführung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-1#2-empfohlene-lektürere)
 - [Konfigurationsanleitung](Anleitungen/Konfiguration)
 - [Nutzungsanleitung](Anleitungen/Nutzung)
 
