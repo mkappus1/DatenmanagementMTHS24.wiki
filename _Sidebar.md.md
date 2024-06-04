@@ -12,6 +12,6 @@
 - [Woche 2: Empfohlene Lektüre](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2#2-empfohlene-lektürere)
 - [Nutzungsanleitung](Anleitungen/Nutzung)
 
-## Weitere Ressourcen
-- [FAQ](FAQ)
+## Anhänge
+- [Anhang 1:  Python, virtuelle Umgebungen und Installationsvoraussetzung](A.1-Python-Virtuelle-Umgebungen-Voraussetzungen)
 - [Kontakt](Kontakt)
