@@ -3,7 +3,7 @@
 In dieser ersten Woche des Kurses werden wir die folgenden Aktivitäten durchführen:
 
 * Empfohlene Lektüre:
-    * Neuronale maschinelle Übersetzung, einige Lehrmaterialien der UOC, die ich geschrieben habe und die eine gute Einführung in neuronale Netzwerke und neuronale maschinelle Übersetzung sein können. Wenn Sie Lust haben, können Sie einige einfache „Experimente“ mit neuronalen Netzen und Worteinbettungen durchführen. 
+    * Neuronale maschinelle Übersetzung, ein Aertikel mit verweis auf einige Lehrmaterialien der [UOC (Universitat Oberta de Catalunya)](https://www.uoc.edu/es), geschrieben von [Anotoni Oliver](https://talent.uoc.edu/es/antoni-oliver-gonzalez.html) (übersetzt von mir mit Hilfe maschineller Übersetzungsysteme). Der Artikelt  bietet eine gute Einführung in neuronale Netzwerke und neuronale maschinelle Übersetzung. Wenn Sie Lust haben, können Sie einige einfache „Experimente“ mit neuronalen Netzen und Worteinbettungen durchführen. 
     * Materialien aus dem Kurs Pre-Editing, MT, Post-Editing aus dem FS 24 auf Moodle
 * Sehen Sie sich das Haupt-Repository für parallele Korpora an: Opus Corpora.
 * Besorgen Sie sich eine Arbeitsumgebung mit einem Linux-Terminal und lernen Sie die grundlegenden Unix-Anweisungen.
