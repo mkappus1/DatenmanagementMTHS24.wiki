@@ -4,32 +4,33 @@ In diesem Kapitel geben wir eine Einführung in die Programmiersprache Python un
 
 Die folgenden Dateien sind für dieses Kapitel verfügbar:
 
-    * Das PDF-Kapitel: 01-Einführung-spa.pdf
-    * Das Testprogramm: test1.py
-    * Die Jupyter-Datei: cap1-spa.ipynb (nicht relevant für den Kurs)
-    * Link zum Notizbuch in Google Colab: https://colab.research.google.com/github/aoliverg/python/blob/master/notebooks/cap1-spa.ipynb (nicht relevant für den Kurs) 
+* Das PDF-Kapitel: 01-Einführung-spa.pdf
+* Das Testprogramm: test1.py
+* Die Jupyter-Datei: cap1-spa.ipynb (nicht relevant für den Kurs)
+* Link zum Notizbuch in Google Colab: https://colab.research.google.com/github/aoliverg/python/blob/master/notebooks/cap1-spa.ipynb (nicht relevant für den Kurs) 
 
 ## 1.2 Die verschiedenen Versionen von Python
 
-Derzeit gibt es zwei Hauptversionen von Python, 2 und 3. Diese beiden Versionen sind nicht miteinander kompatibel, da es eine Reihe von wichtigen Änderungen gibt. Beide Versionen können problemlos auf demselben Computer koexistieren. Die Version 2 bleibt bestehen, da es eine große Anzahl von Bibliotheken gibt, die noch nicht auf die Version 3 portiert wurden. Wenn Sie beide Versionen von Python auf Ihrem Computer installiert haben, müssen Sie sich genau darüber im Klaren sein, wie Sie die eine und die andere Version ausführen. Dies wird in den Unterabschnitten 1.4 und 1.5 behandelt.
+Derzeit gibt es zwei Hauptversionen von Python, die Versionen 2 und 3. Diese beiden Versionen sind nicht miteinander kompatibel, da es eine Reihe von wichtigen Änderungen gibt. Beide Versionen können problemlos auf demselben Computer koexistieren. Die Version 2 bleibt bestehen, da es eine grosse Anzahl von Bibliotheken gibt, die noch nicht auf die Version 3 portiert wurden. Wenn Sie beide Versionen von Python auf Ihrem Computer installiert haben, müssen Sie wissen, wie Sie die eine und die andere Version ausführen. Dies wird in den Unterabschnitten 1.4 und 1.5 behandelt.
 
-Hier verwenden wir durchgängig die Version 3 von Python, da sie die modernste Version ist und die Version 2 in nicht allzu ferner Zukunft vollständig ersetzen wird. Außerdem sind viele Erweiterungen für die Sprachverarbeitung, wie z.B. das Natural Language Toolkit bereits für die Version 3 von Python verfügbar.
+Hier verwenden wir durchgängig die Version 3 von Python, da sie die modernste Version ist und die Version 2 in nicht allzu ferner Zukunft vollständig ersetzen wird. Ausserdem sind viele Erweiterungen für die Sprachverarbeitung, wie z.B. das Natural Language Toolkit bereits für die Version 3 von Python verfügbar.
 
 ## 1.3 Installation von Python
 
-Bevor wir Python installieren, müssen wir überprüfen, ob es bereits auf unserem System installiert ist. Wenn Sie mit Windows arbeiten, ist es sehr unwahrscheinlich, dass Sie den Python-Interpreter bereits installiert haben (es sei denn, Sie oder jemand anders hat ihn bereits installiert). Wenn Sie hingegen mit Linux oder Mac arbeiten, ist es fast sicher, dass Sie einen Python-Interpreter installiert haben. Sie müssen überprüfen, ob es sich um Version 2 oder Version 3 handelt oder ob Sie beide Versionen installiert haben.
+Bevor wir Python installieren, müssen wir überprüfen, ob es bereits auf unserem System installiert ist. Wenn Sie mit Windows arbeiten, ist es sehr unwahrscheinlich, dass Sie den Python-Interpreter installiert haben. Wenn Sie hingegen mit Linux oder Mac arbeiten, ist es fast sicher, dass Sie einen Python-Interpreter installiert haben. Sie müssen überprüfen, ob es sich um Version 2 oder Version 3 handelt oder ob Sie beide Versionen installiert haben.
 
-Um zu überprüfen, ob Sie Python installiert haben, rufen Sie ein Terminal (unter Mac oder Linux) oder eine Eingabeaufforderung (unter Windows) auf und geben ein:
+Um zu überprüfen, ob Sie Python installiert haben, rufen Sie ein Terminal (unter Mac oder Linux) oder eine Eingabeaufforderung (`cmd`
+unter Windows) auf und geben ein:
 
 `python`
 
 ein und drücken Sie Enter.
 
-Sie können sich in den folgenden Situationen befinden:
+Nun gibt es die folgenden beiden Möglichkeiten: 
 
-1. wenn Sie Python nicht installiert haben, erhalten Sie eine Meldung wie: Python wird nicht als Programmname erkannt (oder eine ähnliche Meldung unter Windows) oder Python: Befehl nicht gefunden (oder eine ähnliche Meldung unter Linux oder Mac).
+1. Wenn Sie Python nicht installiert haben, erhalten Sie eine Meldung wie: Python wird nicht als Programmname erkannt (oder eine ähnliche Meldung unter Windows) oder Python: Befehl nicht gefunden (oder eine ähnliche Meldung unter Linux oder Mac).
 
-2. wenn Sie den Python-Interpreter installiert haben und es sich um Version 2 handelt, rufen Sie den interaktiven Interpreter auf (siehe Abschnitt 1.4. Der interaktive Interpreter) und Sie erhalten eine Meldung wie die folgende:
+2. "enn Sie den Python-Interpreter installiert haben und es sich um Version 2 handelt, rufen Sie den interaktiven Interpreter auf (siehe Abschnitt 1.4. Der interaktive Interpreter) und Sie erhalten eine Meldung wie die folgende:
 
 ```
 Python 2.7.6 (Standard, 22. Juni 2015, 17:58:13) 
