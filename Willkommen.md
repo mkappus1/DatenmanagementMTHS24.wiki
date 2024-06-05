@@ -1,4 +1,4 @@
-## Herzlich Willkommen zum Kurs Datenmanagement für die MT
+## Herzlich Willkommen zum Kurs _Datenmanagement für die MT_
 Im Rahmen dieses Kurses werden Methoden vorgestellt, die für das Sammeln, die Bereinigung und die Nutzung von Daten für das Training eines maschinellen Übersetzungssystems erforderlich sind. Der Kurs basiert auf einem [Online-Seminar](https://github.com/mtuoc/seminario_online_TAN/wiki), das von der [Universitat Oberta de Catalunya](https://www.uoc.edu) in Barcelona durchgeführt wurde.
 
 Nach Abschluss des Kurses solltet ihr in der Lage sein, selbstständig Daten zu sammeln und aufzubereiten, sodass sie für das Training eines maschinellen Übersetzungssystems verwendet werden können. Im Vergleich zu bisherigen Kursen sind viele der Aufgaben technischer Natur. Die technischen Konzepte werden behutsam eingeführt, um etwaige Berührungsängste vor diesen Anwendungen und Konzepten abzubauen – sofern solche Ängste überhaupt vorhanden sind. Die Materialien und Inhalte werden euch in der Regel online zur Verfügung gestellt. In der Kurszeit können spezifische Fragen und Probleme aufgegriffen und besprochen werde oder komplexere Konzepte vertieft werden.
