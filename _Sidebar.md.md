@@ -17,4 +17,4 @@
 
 ## Anhänge
 - [Anhang 1:  Python, virtuelle Umgebungen und Installationsvoraussetzung](A.1-Python-Virtuelle-Umgebungen-Voraussetzungen)
-- [Angang 2: Übersicht über die Installation von Python](Übersicht Python Installation)
+- [Angang 2: Übersicht über die Installation von Python](A2.-Übersicht-Python-Installation)
