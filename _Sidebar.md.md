@@ -8,8 +8,9 @@
 - [Woche 1: 5. Grundlegende UNIX Befehle](1.5-Grundlegende-UNIX-Befehle)
 
 ## Woche 2
-- [Woche 2. Übersicht](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2)
-- [Woche 2: Empfohlene Lektüre](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2#2-empfohlene-lektürere)
+- [Woche 2. 1. Übersicht](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2)
+- [Woche 2: 2. Empfohlene Lektüre](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2#2-empfohlene-lektürere)
+- [Woche 2: 5. Automatisches Alignment mit hunalign](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/2.5-Alignment-mit-hunalign)
 - [Nutzungsanleitung](Anleitungen/Nutzung)
 
 ## Anhänge
