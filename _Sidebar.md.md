@@ -13,7 +13,7 @@
 - [Woche 2. 1. Übersicht](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2)
 - [Woche 2: 2. Empfohlene Lektüre](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2#2-empfohlene-lektürere)
 - [Woche 2: 5. Automatisches Alignment mit hunalign](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/2.5-Alignment-mit-hunalign)
-- [Nutzungsanleitung](Anleitungen/Nutzung)
+- [Woche 2](neue seite)
 
 ## Anhänge
 - [Anhang 1:  Python, virtuelle Umgebungen und Installationsvoraussetzung](A.1-Python-Virtuelle-Umgebungen-Voraussetzungen)
