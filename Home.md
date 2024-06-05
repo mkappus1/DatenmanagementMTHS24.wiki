@@ -6,4 +6,4 @@ Der Kurs ist in wöchentliche Sitzungen gegliedert. Die Bearbeitung der Material
 
 1. Woche: [Verfügbare parallele Korpora. Verwendung des Terminals und grundlegender Unix-Anweisungen. Grundlegende Vorverarbeitung von parallelen Korpora.](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-1/)
 
-2. Woche: Erstellung von parallelen Korpora (I). Automatische Alignierung von Dokumenten](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2/)
+2. Woche: [Erstellung von parallelen Korpora (I). Automatische Alignierung von Dokumenten](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2/)
