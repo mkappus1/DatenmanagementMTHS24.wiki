@@ -17,4 +17,6 @@ Im Folgenden findet ihr eine Übersicht über die Themen, die behandelt werden s
 9. Fortgeschrittenes Training für NMT-Engines
 10. Training mehrsprachiger NMT-Systeme
 11. Integration von maschinellen Übersetzungsmaschinen: der MTUOC-Server.
-12.Bewertung von NMT-Systemen mit Hilfe automatischer Metriken.
+12. Bewertung von NMT-Systemen mit Hilfe automatischer Metriken.
+
+
