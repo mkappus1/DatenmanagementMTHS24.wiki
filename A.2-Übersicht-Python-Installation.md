@@ -1,13 +1,13 @@
 ## 1. Einführung
 
-In diesem Kapitel geben wir eine Einführung in die Programmiersprache Python und lernen, wie Sie sie auf Ihrem Computer installieren. Wir lernen auch, wie man Programme in Python ausführt. Schließlich stellen wir Jupyter Notebook vor, eine Webanwendung, mit der Sie Dokumente erstellen und anzeigen können, die sowohl Text als auch Python-Code enthalten, der innerhalb desselben Dokuments ausgeführt werden kann.
+In diesem Kapitel geben wir eine Einführung in die Programmiersprache Python und lernen, wie Sie sie auf Ihrem Computer installieren. Wir lernen auch, wie man Programme in Python ausführt. Schliesslich stellen wir Jupyter Notebook vor, eine Webanwendung, mit der Sie Dokumente erstellen und anzeigen können, die sowohl Text als auch Python-Code enthalten, der innerhalb desselben Dokuments ausgeführt werden kann.
 
 Die folgenden Dateien sind für dieses Kapitel verfügbar:
 
-    Das PDF-Kapitel: 01-Einführung-spa.pdf
-    Das Testprogramm: test1.py
-    Die Jupyter-Datei: cap1-spa.ipynb
-    Link zum Notizbuch in Google Colab: https://colab.research.google.com/github/aoliverg/python/blob/master/notebooks/cap1-spa.ipynb
+    * Das PDF-Kapitel: 01-Einführung-spa.pdf
+    * Das Testprogramm: test1.py
+    * Die Jupyter-Datei: cap1-spa.ipynb (nicht relevant für den Kurs)
+    * Link zum Notizbuch in Google Colab: https://colab.research.google.com/github/aoliverg/python/blob/master/notebooks/cap1-spa.ipynb (nicht relevant für den Kurs) 
 
 ## 1.2 Die verschiedenen Versionen von Python
 
