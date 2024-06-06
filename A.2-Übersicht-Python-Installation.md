@@ -143,11 +143,8 @@ Sie können das Programm [test1.py](https://github.com/mkappus1/DatenmanagementM
 
 ```
 print(„Hallo“)
-
 a=2
-
 b=3
-
 print(a+b)
 ```
 
@@ -157,7 +154,20 @@ Die Ausgabe im Terminal/der Kommandozeie sollte dann folgerndermassen aussehen:
 ***
 ### Exkurs: Was macht das Programm?
 
-***
+Hier noch einmal der Quellcode des Porgramms test1.py:
+
+```
+print(„Hallo“)
+a=2
+b=3
+print(a+b)
+```
+* Der Befehl `print` hat zur Folge, dass das was zwischen den Klammern steht ausgegeben wir und zwar - wenn nicht anders angegeben auf dem Bildschirm 
+* In der Zeile `a=2 `wird eine Variable `a` erstellt und mit dem Wert _2_ belegt.
+* In der Zeile `b=3 `wird eine Variable `b` erstellt und mit dem Wert _3_ belegt.
+* In der veirten zeile wird wieder der `print`_Befehl aufgerufen. In der Klammer werden der Wert der Variablen _a_ (hier 2, weil oben so zugewiesen) und der Wert der variablen _b_ (hier 3, weil oben zu zugewiesen) addiert und dann wird das Ergebnis (5) über den `print`-befehl auf dem Bildschirm ausgegeben. 
+*** 
+
 ## 1.6. Einen guten Texteditor verwenden
 
 Um unsere Programme zu schreiben, verwenden wir Texteditoren. Es ist wichtig, einen Texteditor nicht mit einem Textverarbeitungsprogramm zu verwechseln. Ein Texteditor ist ein Programm, mit dem man Textdateien erstellen und bearbeiten kann. Mit einem Textverarbeitungsprogramm hingegen können Sie Dokumente mit verschiedenen Schriftarten erstellen und Funktionen wie das Erstellen von Tabellen, das Einfügen von Bildern usw. nutzen. Beispiele für Textverarbeitungsprogramme sind Microsoft Word und Libre/Open Office. 
