@@ -3,7 +3,7 @@ Im Rahmen dieses Kurses werden Methoden vorgestellt, die für das Sammeln, die B
 
 Nach Abschluss des Kurses solltet ihr in der Lage sein, selbstständig Daten zu sammeln und aufzubereiten, sodass sie für das Training eines maschinellen Übersetzungssystems verwendet werden können. Im Vergleich zu bisherigen Kursen sind viele der Aufgaben technischer Natur. Die technischen Konzepte werden behutsam eingeführt, um etwaige Berührungsängste vor diesen Anwendungen und Konzepten abzubauen – sofern solche Ängste überhaupt vorhanden sind. Wahrscheinlich ist es sinnvoll, wenn ihr in kleinen Teams von 2 oder 3 Personen gemeinsam arbeitet, damit ihr euch gegenseitig unterstützen könnt. Die Materialien und Inhalte werden euch in der Regel online zur Verfügung gestellt. In der Kurszeit können spezifische Fragen und Probleme aufgegriffen und besprochen werde oder komplexere Konzepte vertieft werden. Es ist wichtig, dass ihr uns regelmässig Feedback zu den Inhalten und Aufgaben gebt, damit wir die Materialien schnell anpassen, verbessern oder ergänzen können. 
 
-Im Folgenden findet ihr eine Übersicht über die Themen, die behandelt werden sollen. Damit die Unterlagen, die für diesen kurs erstellt und übersetzt wurden, auch in anderen Kursen genutzt werden können, wird in den Unterlagen die **Sie-Form** verwednet, also bitte nicht wundern :-)
+Im Folgenden findet ihr eine Übersicht über die Themen, die behandelt werden sollen. Damit die Unterlagen, die für diesen Kurs erstellt und übersetzt wurden, auch in anderen Kursen genutzt werden können, wird in den Unterlagen die **Sie-Form** verwednet, also bitte nicht wundern :-)
 
 ***
 **Achtung:** Da es sich um einen Kurs handelt, der in dieser Form zum ersten Mal durchgeführt wird, ist es möglich, dass sich der Ablauf verschiebt und nicht alle der hier aufgeführten Themen behandelt werden können.
@@ -21,4 +21,4 @@ Im Folgenden findet ihr eine Übersicht über die Themen, die behandelt werden s
 11. Integration von maschinellen Übersetzungsmaschinen: der MTUOC-Server.
 12. Bewertung von NMT-Systemen mit Hilfe automatischer Metriken.
 
-Viele der Materialien wurden direkt mit der Erlaubnis des Kursleiters **Antoni Oliver** aus dem obengenannten Online-Seminar übernommen und von von uns mit Hilfe maschineller Übersetzungssysteme ins Deutsche übersetzt. Daher werden wir euch zusätzlich zu den fertigen Materialien auch noch bearbeitbare Versionen zur Verfügung stellen, in denen ihr Änderungen, Kommentare oder Ergänzungen anbringen könnt. 
+Viele der Materialien wurden mit der Erlaubnis des Kursleiters **Antoni Oliver** direkt aus dem obengenannten Online-Seminar übernommen und von uns mit Hilfe maschineller Übersetzungssysteme ins Deutsche übersetzt. Daher werden wir euch zusätzlich zu den fertigen Materialien auch noch bearbeitbare Versionen zur Verfügung stellen, in denen ihr Änderungen, Kommentare oder Ergänzungen anbringen könnt. 
