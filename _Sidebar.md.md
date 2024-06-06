@@ -17,6 +17,9 @@
 - [Woche 2: 5. Automatisches Alignment mit hunalign](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/2.5-Alignment-mit-hunalign)
 - [Woche 2](neue-seite)
 
+## Woche 3: Erstellung von parallelen Korpora (II): Herunterladen von Websites.
+- [Woche 3: 1. Übersicht](3.1-Übersicht)
+
 ## Anhänge
 - [Anhang 1:  Python, virtuelle Umgebungen und Installationsvoraussetzung](A.1-Python-Virtuelle-Umgebungen-Voraussetzungen)
 - [Anhang 2: Übersicht über die Installation von Python](A.2-Übersicht-Python-Installation)
