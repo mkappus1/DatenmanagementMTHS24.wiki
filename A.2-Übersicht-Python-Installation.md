@@ -9,7 +9,7 @@ Die folgenden Dateien sind für dieses Kapitel verfügbar:
 * Die Jupyter-Datei: cap1-spa.ipynb (nicht relevant für den Kurs)
 * Link zum Notizbuch in Google Colab: https://colab.research.google.com/github/aoliverg/python/blob/master/notebooks/cap1-spa.ipynb (nicht relevant für den Kurs) 
 
-Ganz unten auf der Seite finden Sie Links zu weiteren, extenren [Anleitungen für die Installation von Python](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/A.2-%C3%9Cbersicht-Python-Installation#weitere-quellen-f%C3%BCr-anleitungen)
+Ganz unten auf der Seite finden Sie Links zu weiteren, externen [Anleitungen für die Installation von Python](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/A.2-%C3%9Cbersicht-Python-Installation#weitere-quellen-f%C3%BCr-anleitungen)
 
 ## 1.2 Die verschiedenen Versionen von Python
 
