@@ -149,7 +149,7 @@ b=3
 print(a+b)
 ```
 
-Die Ausgabe im Terminal/der Kommandozeie sollte dann folgerndermassen aussehen:
+Die Ausgabe im Terminal/der Kommandozeile sollte dann folgerndermassen aussehen:
 ![grafik](https://github.com/mkappus1/DatenmanagementMTHS24/assets/98317932/cd64c425-e1fb-410e-a0be-577b9d44606a)
 
 ***
