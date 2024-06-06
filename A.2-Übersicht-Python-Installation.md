@@ -191,3 +191,7 @@ Möglicherweise sehen Sie eine Meldung wie die folgende:
 colab-warning.png
 
 In diesem Fall klicken Sie einfach auf die Schaltfläche RUN ANYWAY.
+
+***
+Weitere Quellen für Anleitungen:
+* Mint-first: [Erste Schritte mit Python – Download und Datei erstellen](https://mint-first.de/python/erste-schritte-mit-python-download-und-datei-erstellen/)
