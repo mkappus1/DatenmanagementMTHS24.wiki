@@ -9,9 +9,9 @@ Im Folgenden findet ihr eine Übersicht über die Themen, die behandelt werden s
 **Achtung:** Da es sich um einen Kurs handelt, der in dieser Form zum ersten Mal durchgeführt wird, ist es möglich, dass sich der Ablauf verschiebt und nicht alle der hier aufgeführten Themen behandelt werden können.
 ***
 1. Verfügbare parallele Korpora. Verwendung des UNIX-Terminals und grundlegender Unix-Befehle. Grundlegende Vorverarbeitung von parallelen Korpora.
-2. Erstellung von parallelen Korpora (I). Automatisches Alignment von Dokumenten.
-3. Erstellung von parallelen Korpora (II). Herunterladen von Websites.
-4. Erstellung von parallelen Korpora (III). Alignment der heruntergeladenen Websites.
+2. Erstellung von parallelen Korpora (I): Automatisches Alignment von Dokumenten.
+3. Erstellung von parallelen Korpora (II): Herunterladen von Websites.
+4. Erstellung von parallelen Korpora (III): Alignment der heruntergeladenen Websites.
 5. Erstellung von vergleichbaren Korpora.
 6. Bereinigung der parallelen Korpora.
 7. Vorverarbeitung paralleler Korpora für das Training neuronaler Maschinenübersetzungsprogramme.
