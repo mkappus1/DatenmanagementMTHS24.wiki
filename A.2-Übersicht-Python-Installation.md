@@ -1,6 +1,6 @@
 ## 1. Einführung
 
-In diesem Kapitel geben wir eine Einführung in die Programmiersprache Python und lernen, wie Sie sie auf Ihrem Computer installieren. Wir lernen auch, wie man Programme in Python ausführt. Schliesslich stellen wir Jupyter Notebook vor, eine Webanwendung, mit der Sie Dokumente erstellen und anzeigen können, die sowohl Text als auch Python-Code enthalten, der innerhalb desselben Dokuments ausgeführt werden kann.
+In diesem Kapitel erhalten Sie eine Einführung in die Programmiersprache Python und erfahren, wie Sie sie auf Ihrem Computer installieren. Wir lernen auch, wie man Programme in Python ausführt. Schliesslich stellen wir Jupyter Notebook vor, eine Webanwendung, mit der Sie Dokumente erstellen und anzeigen können, die sowohl Text als auch Python-Code enthalten, der innerhalb desselben Dokuments ausgeführt werden kann.
 
 Die folgenden Dateien sind für dieses Kapitel verfügbar:
 
@@ -13,26 +13,25 @@ Ganz unten auf der Seite finden Sie Links zu weiteren, externen [Anleitungen fü
 
 ## 1.2 Die verschiedenen Versionen von Python
 
-Derzeit gibt es zwei Hauptversionen von Python, die Versionen 2 und 3. Diese beiden Versionen sind nicht miteinander kompatibel, da es eine Reihe von wichtigen Änderungen gibt. Beide Versionen können problemlos auf demselben Computer koexistieren. Die Version 2 bleibt bestehen, da es eine grosse Anzahl von Bibliotheken gibt, die noch nicht auf die Version 3 portiert wurden. Wenn Sie beide Versionen von Python auf Ihrem Computer installiert haben, müssen Sie wissen, wie Sie die eine und die andere Version ausführen. Dies wird in den Unterabschnitten 1.4 und 1.5 behandelt.
+Derzeit gibt es zwei Hauptversionen von Python, die Versionen 2 und 3. Diese beiden Versionen sind nicht miteinander kompatibel, da es eine Reihe von wichtigen Änderungen gibt. Beide Versionen können jedoch problemlos parallel auf demselben Computer koexistieren. Die Version 2 wird noch beibehalten, da es eine grosse Anzahl von Bibliotheken gibt, die noch nicht auf die Version 3 portiert wurden. Wenn Sie beide Versionen von Python auf Ihrem Computer installiert haben, müssen Sie wissen, wie Sie die eine und die andere Version ausführen. Dies wird in den Unterabschnitten 1.4 und 1.5 behandelt.
 
-Hier verwenden wir durchgängig die Version 3 von Python, da sie die modernste Version ist und die Version 2 in nicht allzu ferner Zukunft vollständig ersetzen wird. Ausserdem sind viele Erweiterungen für die Sprachverarbeitung, wie z.B. das Natural Language Toolkit bereits für die Version 3 von Python verfügbar.
+Hier werden wir durchgängig die Version 3 von Python verwenden, da sie die modernste Version ist und die Version 2 in nicht allzu ferner Zukunft vollständig ersetzen wird. Ausserdem sind viele Erweiterungen für die Sprachverarbeitung, wie z.B. das Natural Language Toolkit bereits für die Version 3 von Python verfügbar.
 
 ## 1.3 Installation von Python
 
 Bevor wir Python installieren, müssen wir überprüfen, ob es bereits auf unserem System installiert ist. Wenn Sie mit Windows arbeiten, ist es sehr unwahrscheinlich, dass Sie den Python-Interpreter installiert haben. Wenn Sie hingegen mit Linux oder Mac arbeiten, ist es fast sicher, dass Sie einen Python-Interpreter installiert haben. Sie müssen überprüfen, ob es sich um Version 2 oder Version 3 handelt oder ob Sie beide Versionen installiert haben.
 
-Um zu überprüfen, ob Sie Python installiert haben, rufen Sie ein Terminal (unter Mac oder Linux) oder eine Eingabeaufforderung (`cmd`
-unter Windows) auf und geben ein:
+Um zu überprüfen, ob Sie Python installiert haben, öffnen Sie ein Terminal (unter Mac oder Linux) oder eine Eingabeaufforderung (`cmd` unter Windows) und geben Sie Folgendes ein
 
 `python`
 
-ein und drücken Sie Enter.
+Drücken Sie Enter.
 
 Nun gibt es die folgenden beiden Möglichkeiten: 
 
 1. Wenn Sie Python nicht installiert haben, erhalten Sie eine Meldung wie: Python wird nicht als Programmname erkannt (oder eine ähnliche Meldung unter Windows) oder Python: Befehl nicht gefunden (oder eine ähnliche Meldung unter Linux oder Mac).
 
-2. "enn Sie den Python-Interpreter installiert haben und es sich um Version 2 handelt, rufen Sie den interaktiven Interpreter auf (siehe Abschnitt 1.4. Der interaktive Interpreter) und Sie erhalten eine Meldung wie die folgende:
+2. Wenn Sie den Python-Interpreter installiert haben und es sich um Version 2 handelt, rufen Sie den interaktiven Interpreter auf (siehe Abschnitt 1.4. Der interaktive Interpreter) und Sie erhalten eine Meldung wie die folgende:
 
 ```
 Python 2.7.6 (Standard, 22. Juni 2015, 17:58:13) 
@@ -64,16 +63,16 @@ Geben Sie „help“, „copyright“, „credits“ oder „license“ ein, um 
 
 sehen wir, dass wir sowohl Version 3 als auch Version 2 auf dem System installiert haben. Denken Sie also daran, dass Sie **python3** eingeben müssen, um den interaktiven Interpreter der Version 3 auszuführen (den wir für die Programme in diesem Buch benötigen). Wenn wir nur die Version 3 von Python haben, erscheint bei der Eingabe von python und Enter direkt der interaktive Interpreter der Version 3, und um ihn auszuführen, müssen wir nur python eingeben. 
 
-Wenn Sie also keinen Interpreter der Version 3 haben, müssen Sie ihn wie unten beschrieben installieren:
+Wenn Sie keinen Interpreter der Version 3 haben, müssen Sie ihn wie unten beschrieben installieren:
 
 Die Webseite, auf der Sie alle notwendigen Informationen über die Programmiersprache Python finden, den Interpreter herunterladen können usw., ist www.python.org. Sobald wir auf dieser Seite sind, gehen wir auf Download (oder direkt auf den Link [www.python.org/downloads/](www.python.org/downloads/). Als erstes werden Sie aufgefordert, Version 3 oder 2 zu wählen. Wählen Sie Version 3 (die neueste verfügbare Version). Pyhton lässt sich wie jedes andere Programm installieren. Wichtig ist, dass Sie in einem der ersten Bildschirme des Installationsassistenten unbedingt die Option **Python 3.X zum Pfad hinzufügen** aktivieren müssen, wie in der folgenden Abbildung gezeigt.
+![Screenshot des Splashschreen von Python 3, in dem gezeigt wird, wie man Python zu,m "Pafd" in Windows hinzufügt](https://github.com/mkappus1/DatenmanagementMTHS24/blob/main/Woche1/Bilder/Pythonpath.png)
 
-imatge1-1.png
 ## 1.4 Der interaktive Interpreter
 
-Es gibt zwei Hauptmöglichkeiten, ein Python-Programm auszuführen. Wir können entweder Codezeilen in den interaktiven Interpreter schreiben und für jede Zeile eine Antwort erhalten (deshalb wird diese Art der Ausführung als interaktive Sitzung bezeichnet) oder wir können den Code eines Programms in eine Textdatei schreiben und diese ausführen (wie im nächsten Abschnitt erläutert).
+Es gibt zwei Möglichkeiten, ein Python-Programm auszuführen. Wir können entweder Codezeilen in den _interaktiven Interpreter_ schreiben und für jede Zeile eine Antwort erhalten (daher wird diese Art der Ausführung als interaktive Sitzung bezeichnet), oder wir können den Code eines Programms in eine Textdatei schreiben und diese ausführen (wie im nächsten Abschnitt beschrieben).
 
-Der interaktive Interpreter ist sehr nützlich, um Befehle oder kleine Programme zu testen, bevor Sie sie in einen Texteditor schreiben. Sehen Sie im folgenden Beispiel, wie der Interpreter die Befehle ausführt, die wir ihm geben.
+Der interaktive Interpreter ist sehr nützlich, um Befehle oder kleine Programme zu testen, bevor sie in einen Texteditor geschrieben werden. Das folgende Beispiel zeigt, wie der Interpreter die Befehle ausführt, die wir ihm geben.
 ```
 Python 3.4.3 (Standard, 14. Oktober 2015, 20:28:29) 
 
@@ -116,9 +115,10 @@ print(...)
 (END)
 ```
 Dies kann ein schneller und jederzeit verfügbarer Weg sein, um auf die Python-Dokumentation zuzugreifen.
+
 ## 1.5. Ausführen von Python-Programmen
 
-Die Verwendung des interaktiven Interpreters empfiehlt sich nur zum Testen von Befehlen oder kleinen Codestücken oder zum Nachschlagen von Informationen über Befehle, Funktionen, Klassen und Variablentypen. Wenn Sie komplexere Programme schreiben, ist es viel besser, diese in einer Textdatei mit einem guten Texteditor zu verfassen (siehe nächster Abschnitt). Wenn unser Programm zum Beispiel test1.py heißt (obwohl es nicht unbedingt erforderlich ist, wird empfohlen, dass Python-Programme die Endung .py haben), öffnen Sie zum Ausführen dieses Programms einfach eine Eingabeaufforderung (oder ein Terminal) und schreiben
+Die Verwendung des interaktiven Interpreters empfiehlt sich nur zum Testen von Befehlen oder kleinen Codestücken oder zum Nachschlagen von Informationen über Befehle, Funktionen, Klassen und Variablentypen. Wenn Sie komplexere Programme schreiben, ist es viel besser, diese in einer Textdatei mit einem guten Texteditor zu schreiben (siehe nächster Abschnitt). Wenn unser Programm zum Beispiel test1.py heisst (obwohl es nicht unbedingt erforderlich ist, wird empfohlen, dass Python-Programme die Endung .py haben), öffnen Sie einfach eine Eingabeaufforderung (oder ein Terminal), um das Programm auszuführen, und geben Sie Folgendes ein
 
 `python test1.py`
 
@@ -126,20 +126,21 @@ oder
 
 `python3 test1.py`
 
-(je nachdem, welche Version(en) von Python Sie auf Ihrem System installiert haben, wie in Abschnitt 1.2 erläutert. Im Rest dieses Buches werden wir in den Beispielen immer python schreiben).
+(je nachdem, welche Version(en) von Python Sie auf Ihrem System installiert haben, wie in Abschnitt 1.2 erläutert. Im Rest dieses Kurses werden wir in den Beispielen in der Regel `python` schreiben).
 
 Es ist wichtig zu beachten, dass sich das Programm in dem Verzeichnis befinden muss, in dem Sie sich gerade befinden. Wenn dies nicht der Fall ist, haben Sie zwei Möglichkeiten:
 
 * Wechseln Sie mit den entsprechenden Befehlen von MS-DOS (unter Windows) oder UNIX (unter Linux und Mac) in das entsprechende Verzeichnis.
-*Geben Sie den vollständigen Pfad zu dem Verzeichnis an, in dem sich das Programm befindet. Wenn sich das Programm zum Beispiel im Ordner examples auf dem Laufwerk C: befindet, müssen wir Folgendes eingeben:
+* Geben Sie den vollständigen Pfad zu dem Verzeichnis an, in dem sich das Programm befindet. Wenn sich das Programm zum Beispiel im Ordner _examples_ auf dem Laufwerk _C:_ befindet, müssen wir Folgendes eingeben:
 
 `python C:\ejemplos\prueba1.py`
 
-Wenn wir auf Linux oder Mac arbeiten und der Benutzername Maria und das Verzeichnis examples ist, müssen wir schreiben
+Wenn wir auf Linux oder Mac arbeiten und der Benutzername _Maria_ und das Verzeichnis _examples_ ist, müssen wir schreiben
 
 `python /home/Maria/examples/test1.py`
 
-Sie können das Programm prueba1.py herunterladen oder es in einen Texteditor schreiben.
+Sie können das Programm [test1.py](https://github.com/mkappus1/DatenmanagementMTHS24/blob/main/Woche1/Skripte/test1.py) herunterladen oder den folgenden Code mit einem geeigneten Texteditor in eine Datei schreiben und unter dem Namen _test1.py_ abspeichern.
+
 ```
 print(„Hallo“)
 
@@ -149,11 +150,19 @@ b=3
 
 print(a+b)
 ```
-1.6. Einen guten Texteditor verwenden
 
-Um unsere Programme zu schreiben, werden wir Texteditoren verwenden. Es ist wichtig, dass Sie einen Texteditor nicht mit einer Textverarbeitung verwechseln. Ein Texteditor ist ein Programm, mit dem Sie Textdateien erstellen und bearbeiten können. Ein Textverarbeitungsprogramm hingegen ermöglicht es Ihnen, Dokumente mit verschiedenen Schriftarten und mit Funktionen wie der Erstellung von Tabellen, dem Einfügen von Bildern usw. zu erstellen. Beispiele für Textverarbeitungsprogramme sind Microsoft Word und Libre/Open Office. 
+Die Ausgabe im Terminal/der Kommandozeie sollte dann folgerndermassen aussehen:
+![grafik](https://github.com/mkappus1/DatenmanagementMTHS24/assets/98317932/cd64c425-e1fb-410e-a0be-577b9d44606a)
 
-Wir sollten es vermeiden, zu einfache Texteditoren zu verwenden, und vor allem niemals Windows Notepad zum Schreiben unserer Python-Programme benutzen. Die folgenden kostenlosen Software-Editoren sind wahrscheinlich die empfehlenswertesten:
+***
+### Exkurs: Was macht das Programm?
+
+***
+## 1.6. Einen guten Texteditor verwenden
+
+Um unsere Programme zu schreiben, verwenden wir Texteditoren. Es ist wichtig, einen Texteditor nicht mit einem Textverarbeitungsprogramm zu verwechseln. Ein Texteditor ist ein Programm, mit dem man Textdateien erstellen und bearbeiten kann. Mit einem Textverarbeitungsprogramm hingegen können Sie Dokumente mit verschiedenen Schriftarten erstellen und Funktionen wie das Erstellen von Tabellen, das Einfügen von Bildern usw. nutzen. Beispiele für Textverarbeitungsprogramme sind Microsoft Word und Libre/Open Office. 
+
+Wir sollten die Verwendung von zu einfachen Texteditoren vermeiden und vor allem niemals Windows Notepad zum Schreiben unserer Python-Programme verwenden. Die folgenden Freeware-Editoren sind wahrscheinlich die empfehlenswertesten:
 
     * Für Windows:
         * Notepad++ (https://notepad-plus-plus.org/) 
