@@ -66,6 +66,7 @@ sehen wir, dass wir sowohl Version 3 als auch Version 2 auf dem System installie
 Wenn Sie keinen Interpreter der Version 3 haben, müssen Sie ihn wie unten beschrieben installieren:
 
 Die Webseite, auf der Sie alle notwendigen Informationen über die Programmiersprache Python finden, den Interpreter herunterladen können usw., ist www.python.org. Sobald wir auf dieser Seite sind, gehen wir auf Download (oder direkt auf den Link [www.python.org/downloads/](www.python.org/downloads/). Als erstes werden Sie aufgefordert, Version 3 oder 2 zu wählen. Wählen Sie Version 3 (die neueste verfügbare Version). Pyhton lässt sich wie jedes andere Programm installieren. Wichtig ist, dass Sie in einem der ersten Bildschirme des Installationsassistenten unbedingt die Option **Python 3.X zum Pfad hinzufügen** aktivieren müssen, wie in der folgenden Abbildung gezeigt.
+
 ![Screenshot des Splashschreen von Python 3, in dem gezeigt wird, wie man Python zu,m "Pafd" in Windows hinzufügt](https://github.com/mkappus1/DatenmanagementMTHS24/blob/main/Woche1/Bilder/Pythonpath.png)
 
 ## 1.4 Der interaktive Interpreter
@@ -154,7 +155,7 @@ Die Ausgabe im Terminal/der Kommandozeie sollte dann folgerndermassen aussehen:
 ***
 ### Exkurs: Was macht das Programm?
 
-Hier noch einmal der Quellcode des Porgramms test1.py:
+Hier noch einmal der Quellcode des Programms _test1.py_:
 
 ```
 print(„Hallo“)
@@ -162,10 +163,10 @@ a=2
 b=3
 print(a+b)
 ```
-* Der Befehl `print` hat zur Folge, dass das was zwischen den Klammern steht ausgegeben wir und zwar - wenn nicht anders angegeben auf dem Bildschirm 
+* Der Befehl  `print` hat in Zeile  1zur Folge, dass das was zwischen den Klammern steht ausgegeben wird und zwar - wenn nicht anders angegeben - auf dem Bildschirm 
 * In der Zeile `a=2 `wird eine Variable `a` erstellt und mit dem Wert _2_ belegt.
 * In der Zeile `b=3 `wird eine Variable `b` erstellt und mit dem Wert _3_ belegt.
-* In der veirten zeile wird wieder der `print`_Befehl aufgerufen. In der Klammer werden der Wert der Variablen _a_ (hier 2, weil oben so zugewiesen) und der Wert der variablen _b_ (hier 3, weil oben zu zugewiesen) addiert und dann wird das Ergebnis (5) über den `print`-befehl auf dem Bildschirm ausgegeben. 
+* In der veirten zeile wird wieder der `print`_Befehl aufgerufen. In der Klammer werden der Wert der Variablen _a_ (hier 2, weil oben so zugewiesen) und der Wert der Variablen _b_ (hier 3, weil oben zu zugewiesen) addiert und dann wird das Ergebnis (5) über den `print`-befehl auf dem Bildschirm ausgegeben. 
 *** 
 
 ## 1.6. Einen guten Texteditor verwenden
