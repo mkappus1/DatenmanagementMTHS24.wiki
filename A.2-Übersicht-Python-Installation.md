@@ -9,6 +9,8 @@ Die folgenden Dateien sind für dieses Kapitel verfügbar:
 * Die Jupyter-Datei: cap1-spa.ipynb (nicht relevant für den Kurs)
 * Link zum Notizbuch in Google Colab: https://colab.research.google.com/github/aoliverg/python/blob/master/notebooks/cap1-spa.ipynb (nicht relevant für den Kurs) 
 
+Ganz unten auf der Seite finden Sie links zu weiteren Anleitungen für die Installation von Python-
+
 ## 1.2 Die verschiedenen Versionen von Python
 
 Derzeit gibt es zwei Hauptversionen von Python, die Versionen 2 und 3. Diese beiden Versionen sind nicht miteinander kompatibel, da es eine Reihe von wichtigen Änderungen gibt. Beide Versionen können problemlos auf demselben Computer koexistieren. Die Version 2 bleibt bestehen, da es eine grosse Anzahl von Bibliotheken gibt, die noch nicht auf die Version 3 portiert wurden. Wenn Sie beide Versionen von Python auf Ihrem Computer installiert haben, müssen Sie wissen, wie Sie die eine und die andere Version ausführen. Dies wird in den Unterabschnitten 1.4 und 1.5 behandelt.
@@ -193,5 +195,5 @@ colab-warning.png
 In diesem Fall klicken Sie einfach auf die Schaltfläche RUN ANYWAY.
 
 ***
-Weitere Quellen für Anleitungen:
+### Weitere Quellen für Anleitungen:
 * Mint-first: [Erste Schritte mit Python – Download und Datei erstellen](https://mint-first.de/python/erste-schritte-mit-python-download-und-datei-erstellen/)
