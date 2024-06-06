@@ -6,7 +6,7 @@
 - [Woche 1: 3. Parallele Korpora](1.3-Parallele-Korpora)
 - [Woche 1: 4. Linux auf Ihrem Computer](1.4-Linux-auf-ihrem-Computer)
 - [Woche 1: 5. Grundlegende UNIX Befehle](1.5-Grundlegende-UNIX-Befehle)
-- [Woche 1: 6. Grundlegende Korpusvorbereitung mit Unix-Befehlen](1.6-Grundlegende-Korpusvorbereitung-mit-Unix-Befehlen)
+- [Woche 1: 6. Grundlegende Korpusvorbereitung mit UNIX-Befehlen](1.6-Grundlegende-Korpusvorbereitung-mit-Unix-Befehlen)
 
 
 ## Woche 2
