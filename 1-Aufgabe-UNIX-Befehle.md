@@ -1,0 +1,19 @@
+### Aufgabe Linux/UNIX Dateisystem
+
+1. Erstellen Sie in Ihrem *home*-Verzeichnis einen neuen Ordner mit dem Namen *Meine Dateien*.
+  
+2. Navigieren Sie in den neu erstellten Ordner *Meine Dateien* und erstellen Sie dort 3 Verzeichnisse mit den Namen: *Technik*, *Recht* und *Medizin*.
+  
+3. Lassen Sie sich den Inhalt des Verzeichnisses *meine Dateien* anzeigen um zu prüfen ob die 3 Verzeichnisse erfolgreich erstellt wurden.
+  
+4. Erstellen Sie im Ordnder *Technik* drei neue, leere Dateien mit den Namen *Hardware.txt*, *Software.txt* und *Sonstiges.txt*.
+  
+5. Lassen Sie sich den Inhalt des Verzeichnisses *Technik* anzeigen um zu prüfen, ob die 3 Dateien erfolgreich erstellt wurden.
+  
+6. Kopieren Sie die 3 Dateien in das Verzeichnis *Medizin*.
+  
+7. Lassen Sie sich den Inhalt des Verzeichnises *Medizin* anzeigen um zu prüfen, ob die 3 Dateien erfolgreich ins Verzeichnis *Medizin* kopiert wurden .
+  
+8. Löschen sie die 3 ursprünglichen Dateien aus dem Verzeichnis *Technik* und löschen Sie dann dann das Verzeichns *Technik* selbst.
+  
+9. Machen Sie einen Screenshot ihres Terminalfesters, der die oben nagegeben Schirtte zeigt und geben Sie diesen auf Moodle ab.
