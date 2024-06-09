@@ -10,9 +10,9 @@ Katze --> cat
 Maus --> mouse
 ```
 
-Dabei soll die Liste alphabetisch nach den verbleibenden deutschen Begriffe sortiert werden, es sollen Duplikate entfern werden und optional soll die Liste in eine zufällige Rhenfolge gesmciht werden. Dazu benötigen Sie die UNIX Befehle, `paste`, `sort` `uniq` und `shuf`die Sie sinnvoll verketten sollten.
+Dabei soll die Liste alphabetisch nach den deutschen Begriffe sortiert werden, es sollen Duplikate entfernt werden und optional soll die Liste in am Schluss in eine zufällige Reihenfolge gemischt werden. Dazu benötigen Sie die UNIX Befehle, `paste`, `sort` `uniq` und `shuf`, die Sie sinnvoll verketten sollten.
 
-Anbzugeben sind die fertige Datei, swoei einScreenshot der terminals, das die durchgeführtern Schritte zeigt (gerne auch mit Fehlversuchen).
+Abzugeben sind die fertige Datei, sowie ein Screenshot des Terminals, der die durchgeführten Schritte zeigt (gerne auch mit Fehlversuchen). Im folgenden finden Sie Erläuterungen zu den benötigten Befehlen. 
 
 ## Was macht der Befehl `paste`?
 
