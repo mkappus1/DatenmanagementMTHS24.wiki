@@ -11,8 +11,12 @@ Maus --> mouse
 ```
 
 Dabei soll die Liste alphabetisch nach den deutschen Begriffe sortiert werden, es sollen Duplikate entfernt werden und optional soll die Liste in am Schluss in eine zufällige Reihenfolge gemischt werden. Dazu benötigen Sie die UNIX Befehle, `paste`, `sort` `uniq` und `shuf`, die Sie sinnvoll verketten sollten.
+Das Ergebnis sollte so aussehen - die Reihenfolge der Begriffe kann abweichen, wenn zufällig gemischt wurde:
+
+![WortlisteErgebnis](https://github.com/mkappus1/DatenmanagementMTHS24/assets/98317932/9166fca0-8532-4d4d-9cec-e859cba201df)
 
 Abzugeben sind die fertige Datei, sowie ein Screenshot des Terminals, der die durchgeführten Schritte zeigt (gerne auch mit Fehlversuchen). Im folgenden finden Sie Erläuterungen zu den benötigten Befehlen. 
+Die gleiche Vorgehensweise kann dann für die Vorbereitung grösserer Korpora verwendet werden, wie im Abschnitt [Grundlegende Korpusvorbereitung mit Unix Befehlen](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/1.6-Grundlegende-Korpusvorbereitung-mit-Unix-Befehlen) besprochen.
 
 ## Was macht der Befehl `paste`?
 
@@ -199,10 +203,7 @@ Es gibt aber auch die Möglichkeit, die Befehle zu verketten und in einer Befehl
 
 - Unser Befehl für die 4 Schritte oben sähe dann folgerndermassen aus
 
-`paste Datei1.txt Datei2.txt | sort | uniq | shuf >
+`paste Datei1.txt Datei2.txt | sort | uniq | shuf > DateiTabelleSortiertKeineDublettenZufall.txt`
 
-```
-DateiTabelleSortiertKeineDublettenZufall.txt`
-```
 
 Das Pipe-Symbol `|` ist also ein leistungsfähiges Werkzeug in der Unix-Shell, das es ermöglicht, die Ausgabe eines Befehls direkt als Eingabe für den nächsten Befehl zu verwenden, ohne dass Zwischendateien benötigt werden.
