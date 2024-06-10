@@ -47,7 +47,7 @@ Dies gibt die Zeilen von `datei1.txt`, `datei2.txt` und `datei3.txt` nebeneinand
 
 Der `paste` Befehl ist sehr nützlich, um die Inhalte mehrerer Dateien zeilenweise nebeneinander anzuordnen. Standardmässig verwendet er Tabulatoren als Trennzeichen, aber man kann auch andere Trennzeichen verwenden. Dies ist besonders praktisch, wenn Sie Daten aus verschiedenen Dateien zusammenfügen und vergleichen oder in ein anderes Format überführen möchten.
 
-## Was macht der Befehl `sort`?
+## Was macht der Befehl `sort`?
 
 Der Befehl `sort` in UNIX wird verwendet, um die Zeilen einer Textdatei oder die Eingaben von der Standardausgabe zu sortieren. Hier sind die Hauptfunktionen und Anwendungsfälle des `sort` Befehls:
 
@@ -55,7 +55,7 @@ Der Befehl `sort` in UNIX wird verwendet, um die Zeilen einer Textdatei oder die
 
 **Datei**: Die Datei, deren Zeilen sortiert werden sollen. Wenn keine Datei angegeben wird, liest `sort` von der Standardeingabe.
 
-### Grundlegende Verwendung
+### Grundlegende Verwendung
 
 Die grundlegende Syntax des `sort` Befehls lautet:
 
@@ -63,7 +63,7 @@ Die grundlegende Syntax des `sort` Befehls lautet:
 
 **Datei**: Die Datei, deren Zeilen sortiert werden sollen. Wenn keine Datei angegeben wird, liest `sort` von der Standardeingabe.
 
-### Beispiel
+### Beispiel
 
 Angenommen, Sie haben eine Datei `unsorted.txt` mit folgendem Inhalt:
 
@@ -101,7 +101,7 @@ Erdbeere
 
 `sort -u datei.txt` (siehe auch Befehl `uniq`gleich hier unten)
 
-## Was macht der Befhle `uniq`?
+## Was macht der Befhle `uniq`?
 
 Der UNIX Befehl `uniq` wird verwendet, um doppelte** aufeinanderfolgende** Zeilen in einer Datei oder einer Eingabe zu entfernen. Der Befehl kann auch verwendet werden, um nur doppelte oder nur eindeutige Zeilen anzuzeigen. Es ist wichtig zu beachten, dass `uniq` nur aufeinanderfolgende doppelte Zeilen entfernt oder bearbeitet, daher wird er oft zusammen mit dem Befehl `sort` verwendet, um die Daten zuerst zu sortieren und so alle doppelten Zeilen nebeneinander zu platzieren.
 
@@ -118,17 +118,17 @@ Der UNIX Befehl `uniq` wird verwendet, um doppelte** aufeinanderfolgende** Zeile
 - **Nur eindeutige Zeilen anzeigen:** Um nur die eindeutigen Zeilen (die nur einmal vorkommen) anzuzeigen, verwendest du die Option `-u
   
 
-### Häufige Kombinationen
+### Häufige Kombinationen
 
 Da `uniq` nur aufeinanderfolgende doppelte Zeilen entfernt, wird er häufig zusammen mit `sort` verwendet, um die Daten zuerst zu sortieren:
 
 `sort file.txt | uniq`
 
-### Zusammenfassung
+### Zusammenfassung
 
 Der `uniq` Befehl ist ein nützliches Werkzeug zur Verarbeitung von Textdateien, um doppelte aufeinanderfolgende Zeilen zu entfernen oder zu bearbeiten. Mit verschiedenen Optionen kann er doppelte Zeilen zählen, nur doppelte oder nur eindeutige Zeilen anzeigen. Er arbeitet am besten, wenn die Eingabedatei zuerst sortiert wird, um alle doppelten Zeilen nebeneinander zu platzieren.
 
-## Und was macht der Befehl `shuf`?
+## Und was macht der Befehl `shuf`?
 
 Der Befehl `shuf` in UNIX wird verwendet, um die Zeilen einer Datei oder einer Liste von Eingaben zufällig zu mischen. Es ist ein nützliches Werkzeug, um Daten in zufälliger Reihenfolge anzuzeigen oder zu verarbeiten.
 
@@ -163,7 +163,7 @@ Um nur eine bestimmte Anzahl zufälliger Zeilen auszugeben, können Sie die Opti
 
 Dies gibt 3 zufällig ausgewählte Zeilen aus `datei.txt` aus.
 
-### Zusammenfassung
+### Zusammenfassung
 
 Der `shuf` Befehl ist sehr vielseitig und kann verwendet werden, um Zeilen in einer Datei zu mischen, eine Liste von Zahlen zufällig anzuordnen oder eine begrenzte Anzahl zufälliger Zeilen auszugeben. Er ist besonders nützlich für Aufgaben wie das Zufallssortieren von Daten oder das zufällige Auswählen von Elementen.
 
@@ -183,7 +183,7 @@ uniq DateiTabelleSoriert.txt > DateiTabelleSortiertKeineDubletten.txt
 shuf DateiTabelleSortiertKeineDubletten > DateiTabelleSortiertKeineDublettenZufall,txt
 ```
 
-Dabei wird jedesmal die neu-entsandene Datei mit dem nächste Befehl weiterbearbeitet.
+Dabei wird jedesmal die neu-entstandene Datei mit dem nächste Befehl weiterbearbeitet.
 
 > Das Zeichen `**>**` in UNIX-Befehlen wird als Ausgabenumleitung oder Output Redirection bezeichnet. Es wird verwendet, um die Ausgabe eines Befehls in eine Datei umzuleiten, anstatt sie auf dem Bildschirm anzuzeigen. Hier sind die Hauptpunkte zur Bedeutung und Verwendung von `>`
 > 
