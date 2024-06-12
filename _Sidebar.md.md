@@ -20,6 +20,9 @@
 ## Woche 3: Erstellung von parallelen Korpora (II): Herunterladen von Websites.
 - [Woche 3: 1. Übersicht](3.1-Übersicht)
 
+## Woche 5: Woche 5 Erstellung von vergleichbaren Korpora
+- [Woche 5: 1. Übersicht](5.1-Übersicht)
+
 ## Anhänge
 - [Anhang 1:  Python, virtuelle Umgebungen und Installationsvoraussetzung](A.1-Python-Virtuelle-Umgebungen-Voraussetzungen)
 - [Anhang 2: Übersicht über die Installation von Python](A.2-Übersicht-Python-Installation)
