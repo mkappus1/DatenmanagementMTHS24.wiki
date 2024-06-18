@@ -217,3 +217,4 @@ In diesem Fall klicken Sie einfach auf die Schaltfläche RUN ANYWAY.
 ***
 ### Weitere Quellen für Anleitungen:
 * Mint-first: [Erste Schritte mit Python – Download und Datei erstellen](https://mint-first.de/python/erste-schritte-mit-python-download-und-datei-erstellen/)
+* [Software Installation](https://gitlab.uzh.ch/noah.bubenhofer/kodup-germanistik/-/tree/master/1._Software-Installation) - Eine Anleitung vom Projekt Korpuslinguistisches Denken und Programmieren im Kontext der Germanistik der UZH
