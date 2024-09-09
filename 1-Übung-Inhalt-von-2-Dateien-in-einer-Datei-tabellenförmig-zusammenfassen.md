@@ -103,7 +103,7 @@ Erdbeere
 
 ## Was macht der Befhle `uniq`?
 
-Der UNIX Befehl `uniq` wird verwendet, um doppelte** aufeinanderfolgende** Zeilen in einer Datei oder einer Eingabe zu entfernen. Der Befehl kann auch verwendet werden, um nur doppelte oder nur eindeutige Zeilen anzuzeigen. Es ist wichtig zu beachten, dass `uniq` nur aufeinanderfolgende doppelte Zeilen entfernt oder bearbeitet, daher wird er oft zusammen mit dem Befehl `sort` verwendet, um die Daten zuerst zu sortieren und so alle doppelten Zeilen nebeneinander zu platzieren.
+Der UNIX Befehl `uniq` wird verwendet, um doppelte **aufeinanderfolgende** Zeilen in einer Datei oder einer Eingabe zu entfernen. Der Befehl kann auch verwendet werden, um nur doppelte oder nur eindeutige Zeilen anzuzeigen. Es ist wichtig zu beachten, dass `uniq` nur aufeinanderfolgende doppelte Zeilen entfernt oder bearbeitet, daher wird er oft zusammen mit dem Befehl `sort` verwendet, um die Daten zuerst zu sortieren und so alle doppelten Zeilen nebeneinander zu platzieren.
 
 `uniq [Optionen] [Eingabedatei] [Ausgabedatei]`
 
