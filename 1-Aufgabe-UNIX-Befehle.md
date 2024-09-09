@@ -1,5 +1,7 @@
 ### Aufgabe Linux/UNIX Dateisystem
 
+`Am Ende soll ein/mehere Screenshots der Terminalfensters mit den notwendigen Befehlen abgegeben werden. Es kann sinnvoll sein, immer wieder kleinere Abschnitte "abzufotografieren".`
+
 1. Erstellen Sie in Ihrem *home*-Verzeichnis einen neuen Ordner mit dem Namen *Meine Dateien*.
   
 2. Navigieren Sie in den neu erstellten Ordner *Meine Dateien* und erstellen Sie dort 3 Verzeichnisse mit den Namen: *Technik*, *Recht* und *Medizin*.
