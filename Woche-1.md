@@ -22,3 +22,5 @@ Zu diesen Materialien gibt es ein zugehöriges Github-Repository: [https://githu
 ## [4 Linux auf Ihrem Computer](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/1.4-Linux-auf-ihrem-Computer)
 
 ## [5 Grundlegende UNIX Befehle](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/1.5-Grundlegende-UNIX-Befehle)
+
+## [6 Grundlegende Korpusvorbereitung mit Unix Befehlen](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/1.6-Grundlegende-Korpusvorbereitung-mit-Unix-Befehlen)
