@@ -15,7 +15,7 @@
 - [Woche 2: 3. Konvertieren von TMX-Dateien in ein Tabellenformat](2.3-Konvertieren-von-TMX-in-Tabelle)
 - [Woche 2: 4. Alignment mit LF Aligner](2.4-Alignment-mit-LF-Aligner)
 - [Woche 2: 5. Automatisches Alignment mit hunalign](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/2.5-Alignment-mit-hunalign)
-- [Woche 2](neue-seite)
+
 
 ## Woche 3: Erstellung von parallelen Korpora (II): Herunterladen von Websites.
 - [Woche 3: 1. Übersicht](3.1-Übersicht)
