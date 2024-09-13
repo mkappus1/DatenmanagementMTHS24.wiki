@@ -2,11 +2,11 @@
 
 > Am Ende soll ein/mehere Screenshots der Terminalfensters mit den notwendigen Befehlen abgegeben werden. Es kann sinnvoll sein, immer wieder kleinere Abschnitte "abzufotografieren".
 
-1. Erstellen Sie in Ihrem *home*-Verzeichnis einen neuen Ordner mit dem Namen *Meine Dateien*.
+1. Erstellen Sie in Ihrem *home*-Verzeichnis einen neuen Ordner mit dem Namen *Meine_Dateien*.
   
-2. Navigieren Sie in den neu erstellten Ordner *Meine Dateien* und erstellen Sie dort 3 Verzeichnisse mit den Namen: *Technik*, *Recht* und *Medizin*.
+2. Navigieren Sie in den neu erstellten Ordner *Meine_Dateien* und erstellen Sie dort 3 Verzeichnisse mit den Namen: *Technik*, *Recht* und *Medizin*.
   
-3. Lassen Sie sich den Inhalt des Verzeichnisses *meine Dateien* anzeigen um zu prüfen ob die 3 Verzeichnisse erfolgreich erstellt wurden.
+3. Lassen Sie sich den Inhalt des Verzeichnisses *Meine_Dateien* anzeigen um zu prüfen ob die 3 Verzeichnisse erfolgreich erstellt wurden.
   
 4. Erstellen Sie im Ordner *Technik* drei neue, leere Dateien mit den Namen *Hardware.txt*, *Software.txt* und *Sonstiges.txt*.
   
