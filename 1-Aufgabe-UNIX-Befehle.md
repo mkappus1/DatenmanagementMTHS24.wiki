@@ -18,4 +18,4 @@
   
 8. Löschen sie die 3 ursprünglichen Dateien aus dem Verzeichnis *Technik* und löschen Sie dann dann das Verzeichnis *Technik* selbst.
   
-9. Machen Sie einen Screenshot ihres Terminalfensters, der die oben angegebenen Schritte zeigt und geben Sie diesen auf Moodle ab.
+9. Machen Sie (einen) Screenshot(s) ihres Terminalfensters, der die oben angegebenen Schritte zeigt und [geben Sie diese(n) auf Moodle ab.](https://moodle.zhaw.ch/mod/assign/view.php?id=1404779).
