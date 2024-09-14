@@ -11,6 +11,8 @@ Maus --> mouse
 ```
 
 Dabei soll die Liste alphabetisch nach den deutschen Begriffe sortiert werden, es sollen Duplikate entfernt werden und optional soll die Liste in am Schluss in eine zufällige Reihenfolge gemischt werden. Dazu benötigen Sie die UNIX Befehle, `paste`, `sort` `uniq` und `shuf`, die Sie sinnvoll verketten sollten.
+
+Ihre 
 Das Ergebnis sollte so aussehen - die Reihenfolge der Begriffe kann abweichen, wenn zufällig gemischt wurde:
 
 ![WortlisteErgebnis](https://github.com/mkappus1/DatenmanagementMTHS24/assets/98317932/9166fca0-8532-4d4d-9cec-e859cba201df)
@@ -207,3 +209,6 @@ Es gibt aber auch die Möglichkeit, die Befehle zu verketten und in einer Befehl
 
 
 Das Pipe-Symbol `|` ist also ein leistungsfähiges Werkzeug in der Unix-Shell, das es ermöglicht, die Ausgabe eines Befehls direkt als Eingabe für den nächsten Befehl zu verwenden, ohne dass Zwischendateien benötigt werden.
+
+*** 
+Ihre fertige Datei können Sie [hier auf Moodle abgeben.](https://moodle.zhaw.ch/mod/assign/view.php?id=1412503)
