@@ -10,7 +10,7 @@ Katze --> cat
 Maus --> mouse
 ```
 
-Dabei soll die Liste alphabetisch nach den deutschen Begriffe sortiert werden, es sollen Duplikate entfernt werden und optional soll die Liste in am Schluss in eine zufällige Reihenfolge gemischt werden. Dazu benötigen Sie die UNIX Befehle, `paste`, `sort` `uniq` und `shuf`, die Sie sinnvoll verketten sollten.
+Dabei soll die Liste alphabetisch nach den deutschen Begriffe sortiert werden, es sollen Duplikate entfernt werden und optional soll die Liste am Schluss in eine zufällige Reihenfolge gemischt werden. Dazu benötigen Sie die UNIX Befehle, `paste`, `sort` `uniq` und `shuf`, die Sie sinnvoll verketten sollten.
 
 Ihre 
 Das Ergebnis sollte so aussehen - die Reihenfolge der Begriffe kann abweichen, wenn zufällig gemischt wurde:
