@@ -1,6 +1,6 @@
 # Übung: Inhalt von 2 Dateien in einer Datei tabellenförmig zusammenfassen
 
-Die Dateien [*Wortliste-de.txt*](https://github.com/mkappus1/DatenmanagementMTHS24/blob/main/Woche1/Aufgaben/Wortliste-de.txt) und [*Wortliste.en.txt*](https://github.com/mkappus1/DatenmanagementMTHS24/blob/main/Woche1/Aufgaben/Wortliste-en.txt) enthalten je eine Wortliste in den Sprachen Deutsch und Englisch. Die Wortlisten umfassen jeweils 20 Zeilen und manche Begriffe kommen mehrfach vor.
+Die Dateien [*Wortliste-de.txt*](https://github.com/mkappus1/DatenmanagementMTHS24/blob/main/Woche1/Aufgaben/Wortliste-de.txt) und [*Wortliste.en.txt*](https://github.com/mkappus1/DatenmanagementMTHS24/blob/main/Woche1/Aufgaben/Wortliste.en.txt) enthalten je eine Wortliste in den Sprachen Deutsch und Englisch. Die Wortlisten umfassen jeweils 20 Zeilen und manche Begriffe kommen mehrfach vor.
 
 Ihre Aufgabe ist es, aus diesen Wortlisten **eine** zweisprachige Wortliste in einem tabellen-artigen Format (Tabulator getrennt) in der Sprachrichtung Deutsch --> Englisch) zu erstellen.
 
