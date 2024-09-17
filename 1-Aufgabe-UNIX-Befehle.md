@@ -9,13 +9,13 @@
 3. Lassen Sie sich den Inhalt des Verzeichnisses *Meine_Dateien* anzeigen um zu prüfen ob die 3 Verzeichnisse erfolgreich erstellt wurden.
   
 4. Erstellen Sie im Ordner *Technik* drei neue, leere Dateien mit den Namen *Hardware.txt*, *Software.txt* und *Sonstiges.txt*.
->> **Rechercheaufgabe**: Den Befehl zum Erstellen von Dateien haben wir hier noch nicht behandelt. Mit Hilfe von Google, ChatGPT & co. sollt der aber relativ einfach gefunden werden können. 
+> **Rechercheaufgabe**: Den Befehl zum Erstellen von Dateien haben wir hier noch nicht behandelt. Mit Hilfe von Google, ChatGPT & co. sollt der aber relativ einfach gefunden werden können. 
   
 5. Lassen Sie sich den Inhalt des Verzeichnisses *Technik* anzeigen um zu prüfen, ob die 3 Dateien erfolgreich erstellt wurden.
   
 6. Kopieren Sie die 3 Dateien in das Verzeichnis *Medizin*.
   
-7. Lassen Sie sich den Inhalt des Verzeichnisses *Medizin* anzeigen um zu prüfen, ob die 3 Dateien erfolgreich ins Verzeichnis *Medizin* kopiert wurden .
+7. Lassen Sie sich den Inhalt des Verzeichnisses *Medizin* anzeigen, um zu prüfen, ob die 3 Dateien erfolgreich ins Verzeichnis *Medizin* kopiert wurden .
   
 8. Löschen sie die 3 ursprünglichen Dateien aus dem Verzeichnis *Technik* und löschen Sie dann dann das Verzeichnis *Technik* selbst.
   
