@@ -9,7 +9,7 @@
 3. Lassen Sie sich den Inhalt des Verzeichnisses *Meine_Dateien* anzeigen um zu prüfen ob die 3 Verzeichnisse erfolgreich erstellt wurden.
   
 4. Erstellen Sie im Ordner *Technik* drei neue, leere Dateien mit den Namen *Hardware.txt*, *Software.txt* und *Sonstiges.txt*.
-> **Rechercheaufgabe**: Den Befehl zum Erstellen von Dateien haben wir hier noch nicht behandelt. Mit Hilfe von Google, ChatGPT & co. sollt der aber relativ einfach gefunden werden können. 
+> **Rechercheaufgabe**: Den Befehl zum Erstellen von Dateien haben wir hier noch nicht behandelt. Mit Hilfe von Google, ChatGPT & co. sollte der aber relativ einfach gefunden werden können. 
   
 5. Lassen Sie sich den Inhalt des Verzeichnisses *Technik* anzeigen um zu prüfen, ob die 3 Dateien erfolgreich erstellt wurden.
   
