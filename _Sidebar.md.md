@@ -8,6 +8,10 @@
 - [Woche 1: 5. Grundlegende UNIX Befehle](1.5-Grundlegende-UNIX-Befehle)
 - [Woche 1: 6. Grundlegende Korpusvorbereitung mit UNIX-Befehlen](1.6-Grundlegende-Korpusvorbereitung-mit-Unix-Befehlen)
 
+### Übungen
+- [Übung: Grundlegende UNIX Befehle](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/1-Aufgabe-UNIX-Befehle)
+- [Aufgabe: Inhalt von zwei Dateien tabellenförmig zusammenfassen](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/1-%C3%9Cbung%3A-Inhalt-von-2-Dateien-in-einer-Datei-tabellenf%C3%B6rmig-zusammenfassen/)
+
 
 ## Woche 2
 - [Woche 2. 1. Übersicht](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2)
