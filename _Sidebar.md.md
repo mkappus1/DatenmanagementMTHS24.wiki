@@ -10,6 +10,7 @@
 
 ### Übungen
 - [Übung: Grundlegende UNIX Befehle](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/1-Aufgabe-UNIX-Befehle)
+> Dateien unter: [https://github.com/mkappus1/DatenmanagementMTHS24/blob/main/Woche1/Aufgaben/Wortliste-de.txt](https://github.com/mkappus1/DatenmanagementMTHS24/blob/main/Woche1/Aufgaben/Wortliste-de.txt) und [https://github.com/mkappus1/DatenmanagementMTHS24/blob/main/Woche1/Aufgaben/Wortliste.en.txt](https://github.com/mkappus1/DatenmanagementMTHS24/blob/main/Woche1/Aufgaben/Wortliste.en.txt)
 - [Aufgabe: Inhalt von zwei Dateien tabellenförmig zusammenfassen](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/1-%C3%9Cbung%3A-Inhalt-von-2-Dateien-in-einer-Datei-tabellenf%C3%B6rmig-zusammenfassen/)
 
 
