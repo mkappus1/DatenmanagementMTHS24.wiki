@@ -4,9 +4,11 @@
 
 Für einige der Aufgaben und Prozesse im aktuellen Block werden wir auf vorgefertigte Python Skripte zugreifen. Daher sollten Sie zuallererst sicherstellen, dass Sie eine funktioierende Python Installation auf Ihrem Rechner haben.
 
-Starten Sie Ihre UNIX/Linux Installation auf Ihrem rechner.
+Starten Sie Ihre UNIX/Linux Installation auf Ihrem Rechner.
 
-![](file://C:\Users\Martin\AppData\Roaming\marktext\images\2024-09-21-18-02-11-image.png)
+
+![2024-09-21-18-02-11-image](https://github.com/user-attachments/assets/1936aad3-a740-4352-a5cd-7f0893fab60b)
+
 
 Legen Sie die Datei "*HalloWeltUndMehr.py"* in einem verezichnis ab und navigieren Sie in dieses Verzeichnis.
 
@@ -14,7 +16,7 @@ Rufen Sie dann Das Skript mit fogendem Cefehl auf:
 
 python3 HalloWeltUndMehr.py`
 
-![](file://C:\Users\Martin\AppData\Roaming\marktext\images\2024-09-21-18-09-01-image.png)
+![2024-09-21-18-09-01-image](https://github.com/user-attachments/assets/36061eb8-a4f4-48a6-abd5-9b454ba27eb2)
 
 #### Was sind TMX Dateien und wie sind sie aufgebaut?
 
@@ -44,7 +46,9 @@ Eine TMX-Datei basiert auf **XML** und folgt einer bestimmten Struktur bestehend
   
   ```
   
-  ![](file://C:\Users\Martin\AppData\Roaming\marktext\images\2024-09-21-18-14-14-image.png)
+![2024-09-21-18-14-14-image](https://github.com/user-attachments/assets/cbd93896-1f4e-40b9-8e42-8f467c90c8ff)
+
+ 
   
 2. **Übersetzungseinheiten (`<tu>`)**:
   
@@ -68,8 +72,9 @@ Eine TMX-Datei basiert auf **XML** und folgt einer bestimmten Struktur bestehend
   
   - Das tatsächliche Textsegment, das übersetzt wurde, befindet sich innerhalb des `<seg>`-Tags.
   
-  ![](file://C:\Users\Martin\AppData\Roaming\marktext\images\2024-09-21-18-14-58-image.png)
+ 
   
+![2024-09-21-18-14-58-image](https://github.com/user-attachments/assets/4309d9a8-fc57-4046-a8ed-265d28fd3b77)
 
 ### Vorteile:
 
