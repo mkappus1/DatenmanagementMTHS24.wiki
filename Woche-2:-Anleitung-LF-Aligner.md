@@ -55,10 +55,22 @@ Danach können Sie auswählen, ob und in welcher Arbeitsumgebung Sie das automat
 
 Sie können entweder die graphische Oberfläche benutzen (siehe Screenshot unten) oder in einer Exceldatei die Anpassungfen durchführen oder auf die Prüfung und Anpassung verzichten (_no review_) 
 
-Die grafische Oberfläche sieht folgerdermassen aus und es stehen Ihnen für die bearbeitung des Aligments, die im Menü _edit_ angegenen Optione zur verfügung.
+Die grafische Oberfläche sieht folgerdermassen aus und es stehen Ihnen für die Bearbeitung des Aligments, die im Menü _edit_ angegenen Optionen zur verfügung.
 
 ![grafik](https://github.com/user-attachments/assets/12a9e3dc-32ee-4d61-a44d-7b679836e03f)
 
+
+
+TMX Ja/Nein?
+![grafik](https://github.com/user-attachments/assets/2970e258-6e11-4e1c-96ee-969b79c9d3ff)
+
+TMX Einstellungen 
+
+![grafik](https://github.com/user-attachments/assets/696e40ff-0ab4-46dd-b001-1b87f5056de9)
+
+Resultierende Dateien
+
+![grafik](https://github.com/user-attachments/assets/fd63c61a-a398-47a2-8886-bc39b5fc5509)
 
 
 
