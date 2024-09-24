@@ -1,0 +1,67 @@
+LF Aligner ist ein kostenloses Open-Source-Tool, das Übersetzern bei der Erstellung von Translation Memories (TMs) durch das Alignment zweisprachiger Texte helfen soll. Es ist besonders nützlich, wenn man Dokumente in zwei verschiedenen Sprachen hat und eine Translation-Memory-Datei erstellen möchte, die später in verschiedenen CAT-Tools (Computer-Aided Translation) wie SDL Trados, OmegaT oder memoQ verwendet werden kann.
+
+Die Software funktioniert, indem sie Sätze aus den Dokumenten in der Ausgangs- und Zielsprache mithilfe von Hunalign, einem Algorithmus, der automatisch entsprechende Textsegmente abgleicht, miteinander verknüpft. Hun Align schauen wir später noch genauer an. LF Aligner unterstützt mehrere Dateiformate, darunter TXT, DOC, DOCX, RTF, PDF und HTML, und kann die abgeglichenen Daten in Formaten wie TMX, tabulatorgetrenntes TXT und XLS ausgeben.
+
+LF Aligner kann von der [Webseite _Sourceforge_ heruntergalden werden.](https://sourceforge.net/projects/aligner/):
+
+![grafik](https://github.com/user-attachments/assets/8ad5ca0f-db54-407c-a89d-ec4385c8cf69)
+
+Nachdem Klick auf die Schaltfläche _Download_ wird die aktuelle Version von LF Aligner als ZIP-Datei für das Betriebssystem heruntergladen, das auf dem Rechner läuft (hier Windows).
+ 
+![grafik](https://github.com/user-attachments/assets/ef4ff7d6-084c-4a34-a41a-9d936adbe464)
+
+***
+Hinweis: Versionen für andere Betriebssysteme (oder ältere Versionen der Software können ber die Liste unter der Registerkarte _Files_ heruntergeladen werden.
+
+![grafik](https://github.com/user-attachments/assets/aefd3d55-5f9a-4940-b5a4-43afc7bc49f0)
+***
+Speichern Sie die ZIP-Datei in einem geeigneten Verzeichnis und entpacken Sie sie.
+
+![grafik](https://github.com/user-attachments/assets/856d13e6-687a-494e-978a-c809d658d22b) 
+![grafik](https://github.com/user-attachments/assets/a6435850-b21d-4da4-a78a-cb477ef38877)
+
+Suchen Sie im Unterverzeichnis _aligner_ die Datei _LF_aligner_X.YZ.exe_ (wobei XYZ  für die Versionsnummern stehen, hier _LF_aligner_4.25.exe_).
+Starten Sie das Programm mit Doppelklick auf die .EXE Datei.
+Wenn alles funktioniert, erscheint zunächst ein Kommandozeilenfenster.
+
+![grafik](https://github.com/user-attachments/assets/18e3a365-9838-4af6-8ff6-496878c33d8a)
+
+Dann erscheint das erste Fenster der eigentlichen Anwendung:
+
+![grafik](https://github.com/user-attachments/assets/0e53a8df-8d6c-41a8-9046-f3860dec3419)
+
+Hir können Sie den Dateityp der Dateien angeben, die Sie alignieren wollen. Einige Formate wie _.docx_ oder _.pdf_ werden dann im Hintergrund in ein Textformat umgewandelt. 
+Bestätigen Sie mit _Next_.
+
+Im nächsten Schritt wählen Sie die Sprachen für die zu alignierenden Dateien aus.
+
+![grafik](https://github.com/user-attachments/assets/f3cfe913-bca9-4103-a564-f9e1c1e1213e)
+
+Bestätigen Sie mit _Next_.
+
+Wählen Sie jeweils über _Browse_ die beiden Dateien aus, die Sie alignieren möchten. 
+
+![grafik](https://github.com/user-attachments/assets/76c7325a-0470-4284-a45e-9379dd413d85)
+
+Bestätigen Sie mit _Next_.
+
+Im Hintergrund werden die Dateien nun satzweise segmentiert. Im folgenden Dialogfenster werden Ihnen die (zahlenmässigen) Ergebnisse dieser Segmentierung  (im Vergleich zur Anzahl der Absätze im Dokument) präsentiert. Wenn die Zahl der Segmente in Ausgangs- und Zieldatei einigermassen übereinstimmen (hier es hier mit _274_ und _266_ Segmenten der Fall ist) können Sie die Segmentierung auf Satzebene übernehmen und mit _next_ bestätigen. Wenn nicht, können Sie über die Option _revert to paragraph segmented versions_ mit den nach Absätzen segmentierten Dateipaaren weiterarbeiten. 
+
+![grafik](https://github.com/user-attachments/assets/3e0d8e77-e0de-4467-92b4-bfe977d5bb5d)
+
+Danach können Sie auswählen, ob und in welcher Arbeitsumgebung Sie das automatische Alignment prüfen und anpassen wollen. 
+
+![grafik](https://github.com/user-attachments/assets/f3c59fa8-c2b5-4970-8415-b270c2fbff70)
+
+Sie können entweder die graphische Oberfläche benutzen (siehe Screenshot unten) oder in einer Exceldatei die Anpassungfen durchführen oder auf die Prüfung und Anpassung verzichten (_no review_) 
+
+Die grafische Oberfläche sieht folgerdermassen aus und es stehen Ihnen für die bearbeitung des Aligments, die im Menü _edit_ angegenen Optione zur verfügung.
+
+![grafik](https://github.com/user-attachments/assets/12a9e3dc-32ee-4d61-a44d-7b679836e03f)
+
+
+
+
+
+
+
