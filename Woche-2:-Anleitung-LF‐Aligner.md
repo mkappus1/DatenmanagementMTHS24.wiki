@@ -1,3 +1,5 @@
+## Woche 2: Anleitung LF-Aligner
+
 LF Aligner ist ein kostenloses Open-Source-Tool, das Übersetzern bei der Erstellung von Translation Memories (TMs) durch das Alignment zweisprachiger Texte helfen soll. Es ist besonders nützlich, wenn man Dokumente in zwei verschiedenen Sprachen hat und eine Translation-Memory-Datei erstellen möchte, die später in verschiedenen CAT-Tools (Computer-Aided Translation) wie SDL Trados, OmegaT oder memoQ verwendet werden kann.
 
 Die Software funktioniert, indem sie Sätze aus den Dokumenten in der Ausgangs- und Zielsprache mithilfe von Hunalign, einem Algorithmus, der automatisch entsprechende Textsegmente abgleicht, miteinander verknüpft. Hun Align schauen wir später noch genauer an. LF Aligner unterstützt mehrere Dateiformate, darunter TXT, DOC, DOCX, RTF, PDF und HTML, und kann die abgeglichenen Daten in Formaten wie TMX, tabulatorgetrenntes TXT und XLS ausgeben.
