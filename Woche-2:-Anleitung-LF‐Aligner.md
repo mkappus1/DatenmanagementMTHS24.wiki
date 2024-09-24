@@ -4,7 +4,7 @@ LF Aligner ist ein kostenloses Open-Source-Tool, das Übersetzern bei der Erstel
 
 Die Software funktioniert, indem sie Sätze aus den Dokumenten in der Ausgangs- und Zielsprache mithilfe von Hunalign, einem Algorithmus, der automatisch entsprechende Textsegmente abgleicht, miteinander verknüpft. Hun Align schauen wir später noch genauer an. LF Aligner unterstützt mehrere Dateiformate, darunter TXT, DOC, DOCX, RTF, PDF und HTML, und kann die abgeglichenen Daten in Formaten wie TMX, tabulatorgetrenntes TXT und XLS ausgeben.
 
-LF Aligner kann von der [Webseite _Sourceforge_ heruntergalden werden.](https://sourceforge.net/projects/aligner/):
+LF Aligner kann von der [Webseite _Sourceforge_ heruntergeladen werden.](https://sourceforge.net/projects/aligner/):
 
 ![grafik](https://github.com/user-attachments/assets/8ad5ca0f-db54-407c-a89d-ec4385c8cf69)
 
