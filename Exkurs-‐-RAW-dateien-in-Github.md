@@ -11,7 +11,7 @@ Wie funktioniert das auf GitHub?
 * Der RAW-Modus ist besonders dan nützlich, wenn Sie die Datei exakt so herunterladen möchten, wie sie im Repository abgelegt wurde, ohne die von GitHub hinzugefügten Formatierungen.
 * Es ist auch hilfreich, um den tatsächlichen Inhalt der Datei zu sehen, zum Beispiel, wenn Sie eine Konfigurationsdatei oder ein Skript lokal verwenden oder weiterverarbeiten möchten.
 
-* Beispiel für eine RAW-Datei:
+### Beispiel für eine RAW-Datei:
 
 * Nehmen wir an, Sie haben ein Python-Skript in einem Repository. Wenn Sie die Datei in GitHub öffnen, wird sie in einem schön formatierten Format mit Farben und Zeilennummern angezeigt.
 * Klicken Sie jedoch auf „RAW“, sehen Sie nur den reinen Code, ohne jegliche zusätzliche Darstellung, so wie er im Repository gespeichert ist.
