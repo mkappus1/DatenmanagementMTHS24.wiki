@@ -57,22 +57,36 @@ Danach können Sie auswählen, ob und in welcher Arbeitsumgebung Sie das automat
 
 Sie können entweder die graphische Oberfläche benutzen (siehe Screenshot unten) oder in einer Exceldatei die Anpassungfen durchführen oder auf die Prüfung und Anpassung verzichten (_no review_) 
 
-Die grafische Oberfläche sieht folgerdermassen aus und es stehen Ihnen für die Bearbeitung des Aligments, die im Menü _edit_ angegenen Optionen zur verfügung.
+Die grafische Oberfläche sieht folgerdermassen aus und es stehen Ihnen für die Bearbeitung des Aligments, die im Menü _edit_ angegebenen Optionen zur Verfügung.
 
 ![grafik](https://github.com/user-attachments/assets/12a9e3dc-32ee-4d61-a44d-7b679836e03f)
 
 
 
-TMX Ja/Nein?
+Wenn Sie die Bearbeitung des Alignments im Editor abgeschlossen haben, können Sie die grafische Oberfläche über _save & exit_ verlassen.
+![grafik](https://github.com/user-attachments/assets/c725bfdd-10ec-4cc6-a436-1c891becccb8)
+
+Im Assistenten können Sie nun einstellen ob Sie (zu den zweisprachigen tabulatorgetrennten Dateien) auch eine TMX-Datei als Ergebnis speicher wollen. 
 ![grafik](https://github.com/user-attachments/assets/2970e258-6e11-4e1c-96ee-969b79c9d3ff)
 
-TMX Einstellungen 
+Wenn Sie eine TMX-Datei erzeugen wollen, können Sie nun weitere Einstellungen vornehmen. Zunächst können Sie die gewünschten Sprachcodes für die verwendeten Sprachen eingeben, die in der TMX-Datei verwendet werden sollen.
+
+![grafik](https://github.com/user-attachments/assets/e4685ada-001f-4d29-843e-39dab7309d21)
+Ausserdem können Sie einstellen ob weitere Informationen in die TMX-Datei aufgenommen werden sollen.
 
 ![grafik](https://github.com/user-attachments/assets/696e40ff-0ab4-46dd-b001-1b87f5056de9)
 
-Resultierende Dateien
+Nach dem Abschluss des Alignmentprozesses sollten Sie im Ordner "align_Datum_Uhrzeit 
+![grafik](https://github.com/user-attachments/assets/27bf998d-1ff7-4250-89dc-483490ab360a)
+die folgenden Dateien finde. 
+
 
 ![grafik](https://github.com/user-attachments/assets/fd63c61a-a398-47a2-8886-bc39b5fc5509)
+Öffnen Sie die TMX-Datei und die Datei "aligned_..." in einem geeigneten Texteditor zur Prüfung.
+
+![grafik](https://github.com/user-attachments/assets/2a6bae53-a41a-43cd-b46a-35ed613727bd)
+
+Geben Sie diese beiden Dateien [auf Moodle](https://moodle.zhaw.ch/mod/assign/view.php?id=1424813) ab.
 
 
 
