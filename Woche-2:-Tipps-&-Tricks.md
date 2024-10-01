@@ -13,7 +13,7 @@ Angenommen, Sie möchten eine Datei namens `test.txt` von `C:\Users\Benutzername
 ## Was hat es mit den Dateien mit der Erweiterung "Zone.Identifier" auf sich?
 
 Eine _Zone.Identifier-Datei_ enthält Metadaten, die Windows verwendet, um zu erkennen, ob eine Datei aus einer potenziell unsicheren Quelle stammt.
-Wenn du zum Beispiel eine Datei aus dem Internet herunterlädst, markiert Windows die Datei mit einer _Zone.Identifier-Datei_, die angibt, dass diese Datei aus dem Internet stammt. Dies hilft dem Betriebssystem, Sicherheitswarnungen anzuzeigen, wenn du versuchst, die Datei zu öffnen (wie die Warnung „Diese Datei wurde aus dem Internet heruntergeladen. Möchten Sie sie wirklich öffnen?“).
+Wenn Sie zum Beispiel eine Datei aus dem Internet herunterladen, markiert Windows die Datei mit einer _Zone.Identifier-Datei_, die angibt, dass diese Datei aus dem Internet stammt. Dies hilft dem Betriebssystem, Sicherheitswarnungen anzuzeigen, wenn du versuchst, die Datei zu öffnen (wie die Warnung „Diese Datei wurde aus dem Internet heruntergeladen. Möchten Sie sie wirklich öffnen?“).
 Die wichtigsten Zonenwerte sind:
 
 *  ZoneId=0: Lokaler Computer (sicher)
