@@ -28,6 +28,10 @@
 ## Woche 5: Woche 5 Erstellung von vergleichbaren Korpora
 - [Woche 5: 1. Übersicht](5.1-Übersicht)
 
+## Tipps & Tricks
+- [Woche 1: Tipps & Tricks]
+- [Woche 2: Tipps & Tricks]
+
 ## Anhänge
 - [Anhang 1:  Python, virtuelle Umgebungen und Installationsvoraussetzung](A.1-Python-Virtuelle-Umgebungen-Voraussetzungen)
 - [Anhang 2: Übersicht über die Installation von Python](A.2-Übersicht-Python-Installation)
