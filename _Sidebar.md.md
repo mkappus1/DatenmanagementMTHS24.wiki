@@ -29,8 +29,8 @@
 - [Woche 5: 1. Übersicht](5.1-Übersicht)
 
 ## Tipps & Tricks
-- [Woche 1: Tipps & Tricks]
-- [Woche 2: Tipps & Tricks]
+- [Woche 1: Tipps & Tricks](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-1:-Tipps-und-Tricks)
+- [Woche 2: Tipps & Tricks](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2:-Tipps-&-Tricks)
 
 ## Anhänge
 - [Anhang 1:  Python, virtuelle Umgebungen und Installationsvoraussetzung](A.1-Python-Virtuelle-Umgebungen-Voraussetzungen)
