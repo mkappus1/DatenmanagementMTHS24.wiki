@@ -16,11 +16,11 @@ Eine _Zone.Identifier-Datei_ enthält Metadaten, die Windows verwendet, um zu er
 Wenn du zum Beispiel eine Datei aus dem Internet herunterlädst, markiert Windows die Datei mit einer _Zone.Identifier-Datei_, die angibt, dass diese Datei aus dem Internet stammt. Dies hilft dem Betriebssystem, Sicherheitswarnungen anzuzeigen, wenn du versuchst, die Datei zu öffnen (wie die Warnung „Diese Datei wurde aus dem Internet heruntergeladen. Möchten Sie sie wirklich öffnen?“).
 Die wichtigsten Zonenwerte sind:
 
-*     ZoneId=0: Lokaler Computer (sicher)
-*     ZoneId=1: Lokales Intranet
-*     ZoneId=2: Vertrauenswürdige Seiten
-*     ZoneId=3: Internet (unsicher)
-*     ZoneId=4: Eingeschränkte Seiten (höchste Sicherheitsstufe)
+*  ZoneId=0: Lokaler Computer (sicher)
+*  ZoneId=1: Lokales Intranet
+*  ZoneId=2: Vertrauenswürdige Seiten
+*  ZoneId=3: Internet (unsicher)
+*  ZoneId=4: Eingeschränkte Seiten (höchste Sicherheitsstufe)
 
 Beispiel:
 
