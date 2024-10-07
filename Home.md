@@ -8,4 +8,4 @@ Der Kurs ist in wöchentliche Sitzungen gegliedert. Die Bearbeitung der Material
 
 2. Woche: [Erstellung von parallelen Korpora (I). Automatische Alignierung von Dokumenten](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2/)
 
-3. Woche [Erstellung von parallelen Korpora (II): Herunterladen von Websites.](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-3/)
+3. Woche [Erstellung von parallelen Korpora (II): Herunterladen von Websites.](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.1-%C3%9Cbersicht)
