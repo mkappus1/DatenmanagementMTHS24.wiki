@@ -1,4 +1,4 @@
-Die Tools **`more`** und **`less`** in Unix-Umgebungen dienen dazu, grosse Textdateien oder die Ausgabe von Befehlen seitenweise anzuzeigen. Sie sind nützlich, wenn Sie eine Datei durchsehen möchten, ohne dass der gesamte Inhalt auf einmal im Terminal erscheint. **`nano`** hingegen ist ein Textedtior mit dem Sie textdateien in UNIX bearbeoten können.
+Die Tools **`more`** und **`less`** in Unix-Umgebungen dienen dazu, grosse Textdateien oder die Ausgabe von Befehlen seitenweise anzuzeigen. Sie sind nützlich, wenn Sie eine Datei durchsehen möchten, ohne dass der gesamte Inhalt auf einmal im Terminal erscheint. **`nano`** hingegen ist ein Textedtior mit dem Sie Textdateien in UNIX bearbeoten können.
 
 ### 1. **`more`**:
 - **`more`** zeigt den Inhalt einer Datei seitenweise an, wobei der Text von oben nach unten durchgeblättert wird. Nachdem eine Seite angezeigt wurde, wartet das Programm auf eine Benutzeraktion, um zur nächsten Seite zu wechseln.
