@@ -16,7 +16,7 @@ Wir werden sehen, dass Systeme zur automatischen Alignment von Dokumenten in der
 Ich empfehle die Lektüre dieses Artikels, der erst nach der Veröffentlichung von Hunalign erschienen ist, um zu zeigen, dass die automatische Alignierung von Texten immer noch Gegenstand der Forschung ist:
 
 Vecalign: [Improved Sentence Alignment in Linear Time and Space](https://aclanthology.org/D19-1136) (Thompson & Koehn, EMNLP-IJCNLP 2019).
-## 2. [Vorarbeiten]()
+## 2. [Vorarbeiten](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/2.2-Vorarbeiten)
 ## 3. [Konvertieren von TMX-Dateien in eine tabellarische Textdatei](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/2.3-Konvertieren-von-TMX-in-Tabelle)
 ## 4. [Automatisches Alignment von (zwei) Dokumenten mit LF-Aligner](2.4-Alignment-mit-LF-Aligner)
 ## 5. [Automatisches Alignment von Dokumenten mit hunalign](2.5-Alignment-mit-hunaling)
