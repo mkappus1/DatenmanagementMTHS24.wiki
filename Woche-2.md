@@ -19,4 +19,4 @@ Vecalign: [Improved Sentence Alignment in Linear Time and Space](https://aclanth
 ## 2. [Vorarbeiten](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/2.2-Vorarbeiten)
 ## 3. [Konvertieren von TMX-Dateien in eine tabellarische Textdatei](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/2.3-Konvertieren-von-TMX-in-Tabelle)
 ## 4. [Automatisches Alignment von (zwei) Dokumenten mit LF-Aligner](2.4-Alignment-mit-LF-Aligner)
-## 5. [Automatisches Alignment von Dokumenten mit hunalign](2.5-Alignment-mit-hunaling)
+## 5. [Automatisches Alignment von Dokumenten mit hunalign](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/2.5-Alignment-mit-hunalign)
