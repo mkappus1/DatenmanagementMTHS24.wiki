@@ -17,7 +17,7 @@
 ## Woche 2
 - [Woche 2. 1. Übersicht](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2)
 - [Woche 2: 2. Vorarbeiten](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/2.2-Vorarbeiten)
-- [Woche 2: 3. Konvertieren von TMX-Dateien in ein Tabellenformat](2.3-Konvertieren-von-TMX-in-Tabelle)
+- [Woche 2: 3. Konvertieren von TMX-Dateien in ein Tabellenformat](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/2.3-Konvertieren-von-TMX-in-Tabelle)
 - [Woche 2: 4. Alignment mit LF Aligner](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/2.4-Alignment-mit-LF-Aligner)
 - [Woche 2: 5. Automatisches Alignment mit hunalign](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/2.5-Alignment-mit-hunalign)
 
