@@ -71,3 +71,7 @@ cat /home/user/documents/file.txt
 - **`./`** gibt an, dass Sie eine Datei aus dem aktuellen Verzeichnis ausführen.
 - **Die PATH-Umgebungsvariable** gibt an, in welchen Verzeichnissen nach ausführbaren Dateien gesucht wird.
 - **Dateien als Argumente** können durch absolute oder relative Pfade an Befehle übergeben werden.
+
+
+***
+Hier gibt es ein kurzes [Anleitungsvideo zu diesem Thema](https://moodle.zhaw.ch/mod/kalvidres/view.php?id=1437371) (ca. 10 Minuten, auf Englisch)
