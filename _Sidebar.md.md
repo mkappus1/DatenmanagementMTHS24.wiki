@@ -24,6 +24,12 @@
 
 ## Woche 3: Erstellung von parallelen Korpora (II): Herunterladen von Websites.
 - [Woche 3: 1. Übersicht](3.1-Übersicht)
+- [Woche 3: 2. Lektüre:](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.1-%C3%9Cbersicht#2-empfohlene-lekt%C3%BCre)
+- [Woche 3: 3. Herunterladen von Websites mit generischen Algorithmen (https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.1-%C3%9Cbersicht#3-herunterladen-von-websites-mit-generischen-algorithmen)
+- [Woche 3: 3.1 Einleitung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.1-%C3%9Cbersicht#31-einleitung)
+- [Woche 3: 3.2 Sitemap erstellen](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.2.-Die-Sitemap-erstellen)
+- [Woche 3: 3.3 Herunterladen der Inhalte der Webbsite](3.3 https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.3-Herunterladen-der-Inhalte-der-Website)
+- [Woche 3: 3.4 Konvertierung in Text](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.4-Konvertierung-in-Text)
 
 ## Woche 5: Woche 5 Erstellung von vergleichbaren Korpora
 - [Woche 5: 1. Übersicht](5.1-Übersicht)
