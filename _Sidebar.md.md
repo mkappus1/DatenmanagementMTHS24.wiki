@@ -28,8 +28,9 @@
 - [Woche 3: 3. Herunterladen von Websites mit generischen Algorithmen](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.1-%C3%9Cbersicht#3-herunterladen-von-websites-mit-generischen-algorithmen)
 - [Woche 3: 3.1 Einleitung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.1-%C3%9Cbersicht#31-einleitung)
 - [Woche 3: 3.2 Sitemap erstellen](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.2.-Die-Sitemap-erstellen)
-- [Woche 3: 3.3 Herunterladen der Inhalte der Webbsite](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.3-Herunterladen-der-Inhalte-der-Website)
-- [Woche 3: 3.4 Konvertierung in Text](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.4-Konvertierung-in-Text)
+- [Woche 3: 3.3 Herunterladen der Inhalte der Website (I)](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.3-Herunterladen-der-Inhalte-der-Website-(I))
+- [Woche 3: 3.3 Herunterladen der Inhalte der Website (II) - Trafilatura](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.3-Herunterladen-der-Inhalte-der-Website-(II))
+- [Woche 3: 3.5 Konvertierung in Text](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.4-Konvertierung-in-Text)
 
 ## Woche 5: Woche 5 Erstellung von vergleichbaren Korpora
 - [Woche 5: 1. Übersicht](5.1-Übersicht)
