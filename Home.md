@@ -9,4 +9,4 @@ Der Kurs ist in wöchentliche Sitzungen gegliedert. Die Bearbeitung der Material
 2. Block: [Erstellung von parallelen Korpora (I). Automatische Alignierung von Dokumenten](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2/)
 
 3. Block: [Erstellung von parallelen Korpora (II): Herunterladen von Websites.](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.1-%C3%9Cbersicht)
-4. Block: [Erstellung paralleler Korpora (III): Alignment der heruntergeladenen Websites](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites.)
+4. Block: [Erstellung paralleler Korpora (III): Alignment der heruntergeladenen Websites](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites)
