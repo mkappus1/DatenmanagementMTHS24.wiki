@@ -4,8 +4,9 @@ Dies ist das Wiki des Kurses *Datenmanagement für die MT* zum Training neuronal
 Der Kurs ist in wöchentliche Sitzungen gegliedert. Die Bearbeitung der Materialien kann zwischen 2 und 3 Stunden in Anspruch nehmen. Am Ende des Seminars werden die Teilnehmer/innen die Möglichkeit haben, ein echtes System zu trainieren und zu bewerten. Die Teilnehmer/innen können das Sprachenpaar und das Thema ihrer Wahl wählen oder mit den vorgeschlagenen Beispielen arbeiten.
 
 
-1. Woche: [Verfügbare parallele Korpora. Verwendung des Terminals und grundlegender Unix-Anweisungen. Grundlegende Vorverarbeitung von parallelen Korpora.](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-1/)
+1. Block: [Verfügbare parallele Korpora. Verwendung des Terminals und grundlegender Unix-Anweisungen. Grundlegende Vorverarbeitung von parallelen Korpora.](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-1/)
 
-2. Woche: [Erstellung von parallelen Korpora (I). Automatische Alignierung von Dokumenten](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2/)
+2. Block: [Erstellung von parallelen Korpora (I). Automatische Alignierung von Dokumenten](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2/)
 
-3. Woche [Erstellung von parallelen Korpora (II): Herunterladen von Websites.](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.1-%C3%9Cbersicht)
+3. Block: [Erstellung von parallelen Korpora (II): Herunterladen von Websites.](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.1-%C3%9Cbersicht)
+4. Block: [Erstellung paralleler Korpora (III): Alignment der heruntergeladenen Websites](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites.)
