@@ -32,12 +32,12 @@
 - [Woche 3: 3.4 Herunterladen der Inhalte der Website (II) - Trafilatura](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.4-Herunterladen-der-Inhalte-der-Website-(II)-%E2%80%90Trafilatura)
 - [Woche 3: 3.5 Konvertierung in Text - NOCH NICHT BEARBEITEN](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.5-Konvertierung-in-Text-%E2%80%90-noch-nicht-zu-bearbeiten)
 ## Woche 4: Erstellung paralleler Korpora (III). Alignment der heruntergeladenen Websites
-- woche 4: [1. Einleitung] (https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites#1-einleitung)
-- Woche 4: [3. Einige Vorüberlegungen](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites#3-einige-vor%C3%BCberlegungen)
-- Woche 4: [4. Alignment](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites#4-alignment)
-- Woch3 4: [4.1. Segmentierung] (https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-%28III%29.-Alignment-der-heruntergeladenen-Websites/#41-segmentierung)
-- Woche 4: [4.2.Alignment mit hunaling](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-%28III%29.-Alignment-der-heruntergeladenen-Websites/#42-alignment)
-- Woche 4: [4.3. Auswahl der Segmente](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-%28III%29.-Alignment-der-heruntergeladenen-Websites/#43-die-auswahl-der-segmente)
+- [Woche 4: 1. Einleitung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites#1-einleitung)
+- [Woche 4: 3. Einige Vorüberlegungen](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites#3-einige-vor%C3%BCberlegungen)
+- [Woche 4: 4. Alignment](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites#4-alignment)
+- [Woche 4: 4.1. Segmentierung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-%28III%29.-Alignment-der-heruntergeladenen-Websites/#41-segmentierung)
+- [Woche 4: 4.2. Alignment mit hunaling](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-%28III%29.-Alignment-der-heruntergeladenen-Websites/#42-alignment)
+- [Woche 4: 4.3. Auswahl der Segmente](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-%28III%29.-Alignment-der-heruntergeladenen-Websites/#43-die-auswahl-der-segmente)
 
 
 ## Woche 5: Woche 5 Erstellung von vergleichbaren Korpora
