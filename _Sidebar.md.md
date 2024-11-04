@@ -31,6 +31,8 @@
 - [Woche 3: 3.3 Herunterladen der Inhalte der Website (I)](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.3-Herunterladen-der-Inhalte-der-Website-(I))
 - [Woche 3: 3.4 Herunterladen der Inhalte der Website (II) - Trafilatura](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.4-Herunterladen-der-Inhalte-der-Website-(II)-%E2%80%90Trafilatura)
 - [Woche 3: 3.5 Konvertierung in Text - NOCH NICHT BEARBEITEN](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.5-Konvertierung-in-Text-%E2%80%90-noch-nicht-zu-bearbeiten)
+## Woche 4: Erstellung paralleler Korpora (III). Alignment der heruntergeladenen Websites
+
 
 ## Woche 5: Woche 5 Erstellung von vergleichbaren Korpora
 - [Woche 5: 1. Übersicht](5.1-Übersicht)
