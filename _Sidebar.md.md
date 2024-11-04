@@ -33,6 +33,7 @@
 - [Woche 3: 3.5 Konvertierung in Text - NOCH NICHT BEARBEITEN](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/3.5-Konvertierung-in-Text-%E2%80%90-noch-nicht-zu-bearbeiten)
 ## Woche 4: Erstellung paralleler Korpora (III). Alignment der heruntergeladenen Websites
 - [Woche 4: 1. Einleitung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites#1-einleitung)
+- [woche 4: 2. empfohlene Lektüre](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites#2-empfohlene-lekt%C3%BCre)
 - [Woche 4: 3. Einige Vorüberlegungen](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites#3-einige-vor%C3%BCberlegungen)
 - [Woche 4: 4. Alignment](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites#4-alignment)
 - [Woche 4: 4.1. Segmentierung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-%28III%29.-Alignment-der-heruntergeladenen-Websites/#41-segmentierung)
