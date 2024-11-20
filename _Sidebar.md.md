@@ -43,6 +43,13 @@
 
 ## Woche 5: Woche 5 Erstellung von vergleichbaren Korpora
 - [Woche 5: 1. Übersicht](5.1-Übersicht)
+- [Woche 5: 2. Empfohlene Lektüre](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/5.1-%C3%9Cbersicht#52-empfohlene-lekt%C3%BCre)
+- [Woche 5: 3. Wikipedia](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/5.1-%C3%9Cbersicht#53-wikipedia)
+- [Woche 5: 4.] Erstellen vergleichbarer Korpora mit CCWikipedia(https://github.com/mkappus1/DatenmanagementMTHS24/wiki/5.1-%C3%9Cbersicht#54-erstellen-vergleichbarer-korpora-mit-ccwikipedia))
+- [Woche 5: 5. Direkte Verwendung von Wikipedia-Dumps](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/5.1-%C3%9Cbersicht#55-direkte-verwendung-von-wikipedia-dumps)
+- [Woche 5: 5.1 Konvertierung des Dumps in Textdateien](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/5.1-%C3%9Cbersicht#551-konvertierung-des-dumps-in-textdateien)
+- [Woche 5: 5.2. Die Kategorien erforschen](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/5.1-%C3%9Cbersicht#552-die-kategorien-erforschen)
+
 
 ## Tipps & Tricks
 - [Woche 1: Tipps & Tricks](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-1:-Tipps-und-Tricks)
