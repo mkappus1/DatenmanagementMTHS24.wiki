@@ -1,4 +1,4 @@
-# Einführung
+## 1. Einführung
 
 Unabhängig davon, ob Sie ein paralleles Korpus aus dem Internet bezogen oder selbst erstellt haben, ist es sehr ratsam, das Koprus zu bereinigne. Parallelkorpora können eine Reihe von Problemen aufweisen:
 * Das Vorhandensein von Zeichen, die durch ihre html/xml-Entität dargestellt werden. Wir können zum Beispiel einige „ oder á zusammen mit einigen Instanzen des entsprechenden Zeichens im Korpus finden.
@@ -15,64 +15,86 @@ Als Beispiel-Koprus für diese Übungen können Sie folgende Korpora verwenden, 
 [BAG Korpus (EN-DE)](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/bag-uniq-en-de.txt) (ca. 16 000 Segmente)
 [BAG Korpus (EN-IT)](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/bag-uniq-en-it.txt) (ca. 11 000 Segment)
 
+In den nächsten Tagen stell ich noch andere Beispielkorpora zur Verfügung, Sie können aber auch die Koropra verwenden, die Sie in den ersten beiden Wochen erstellt haben.
+
 ## 2. Empfohlene Lektüre
-Diese Woche empfehle ich Ihnen die Lektüre von zwei Artikeln über Tools, die ähnliche Operationen durchführen wie die, die wir diese Woche verwenden werden:
+Diese Woche empfehle ich Ihnen eine Blick in die Folien von Janine Aeberhardt aus dem CAS Translation Technology and AI aus dem Jahr 2021 (ab Folie 59) LINK FOLGT
+
+Und als weitere referenz zwei Artikel zu Tools, die ähnliche Operationen durchführen wie die, die wir diese Woche verwenden werden:
+
+[Ramírez‐Sánchez, G., Zaragoza-Bernabeu, J., Bañón, M., & Ortiz-Rojas, S. (2020, November). Bifixer and bicleaner: two open-source tools to clean your parallel data. In Proceedings of the 22nd Annual Conference of the European Association for Machine Translation (pp. 291-298).](https://aclanthology.org/2020.eamt-1.31/)
+
+[Zaragoza-Bernabeu, J., Ramírez‐Sánchez, G., Bañón, M., & Ortiz-Rojas, S. (2022, June). Bicleaner AI: Bicleaner goes neural. In Proceedings of the Thirteenth Language Resources and Evaluation Conference (pp. 824-831).](https://aclanthology.org/2022.lrec-1.87/)
 
 ## 3. Korpusbereinigung
-Im Toolkit des MTUOC-Projekts haben wir [MTUOC-clean-parallel-corpus](https://github.com/mtuoc/MTUOC-clean-parallel-corpus). Dieses Skript hat die Option -h, die die Hilfe anzeigt:
+Die gesmat scktipsammlung können Sie hie herunterladen [https://github.com/mtuoc/MTUOC-clean-parallel-corpus/archive/refs/heads/main.zip](https://github.com/mtuoc/MTUOC-clean-parallel-corpus/archive/refs/heads/main.zip) oder über den Befehl `git clone https://github.com/mtuoc/MTUOC-clean-parallel-corpus.git`. Im verzeichnis _MTUOC-clean-parallel-corpus_ sollten Sie folgenden Prgramme und Skripte finden:
+
+![grafik](https://github.com/user-attachments/assets/55c0a9a3-49e6-48a0-a0f5-08fb40bc3872)
+
+
+Als erste können sie das Skript _MTUOC-clean-parallel-corpus.py_ benutzern.  Lassen Sie sich über hat die Option -h, die verschiedenen Parameter für das Skritp anzeigen `python3 MTUOC-clean-parallel-corpus.py -h`
+
+
 ```
-python3 MTUOC-clean-parallel-corpus.py -h
-Verwendung: MTUOC-clean-parallel-parallel-corpus.py [-h] -i INPUTFILE -o OUTPUTFILE [-a] [--remove_control_characters]
-                                      [--remove_non_printable] [--norm_apos] [--norm_unicode] [--remove_tags] [--remove_tags] [--unescape_html] [--unescape_html] [--unescape_html] [--unescape_html
+ python3 MTUOC-clean-parallel-corpus.py -h
+usage: MTUOC-clean-parallel-corpus.py [-h] -i INPUTFILE -o OUTPUTFILE [-a] [--remove_control_characters]
+                                      [--remove_non_printable] [--norm_apos] [--norm_unicode] [--remove_tags]
                                       [--unescape_html] [--fixencoding] [--remove_empty] [--remove_short REMOVE_SHORT]
                                       [--remove_equal] [--remove_NUMPC REMOVE_NUMPC] [--remove_URLPC REMOVE_URLPC]
-                                      [--remove_URL] [--escapeforMoses] [--stringFromFile STRINGFROMFILE]
-                                      [--regexFromFile REGEXFROMFILE] [--vSL VSL] [--vTL VTL] [--vSetLanguages
-                                      [--vSetLanguages VSETLANGUAGES] [--vTNOTL VTNOTL] [--noUPPER] [--verbose] [--vTNOTL VTNOTL] [--noUPPER] [--verbose] [--verbose] [--vSETLANGUAGES
+                                      [--remove_URL] [--remove_long REMOVE_LONG] [--remove_non_latin]
+                                      [--remove_non_script] [--check_weights] [--escapeforMoses]
+                                      [--stringFromFile STRINGFROMFILE] [--regexFromFile REGEXFROMFILE] [--vSL VSL]
+                                      [--vTL VTL] [--vSetLanguages VSETLANGUAGES] [--vTNOTL VTNOTL] [--noUPPER]
+                                      [--verbose]
 
-MTUOC-Programm zum Bereinigen tabulatorgetrennter Parallelkorpora.
+MTUOC program for cleaning tab separated parallel corpora.
 
-Optionen:
-  -h, --help zeige diese Hilfemeldung und beende das Programm
+options:
+  -h, --help            show this help message and exit
   -i INPUTFILE, --in INPUTFILE
-                        Die Eingabedatei.
+                        The input file.
   -o OUTPUTFILE, --out OUTPUTFILE
-                        Die Ausgabedatei.
-  -a, --all Führt Standardbereinigungsaktionen durch.
+                        The output file.
+  -a, --all             Performs default cleaning actions.
   --remove_control_characters
-                        Entfernt Steuerzeichen.
+                        Remove control characters.
   --remove_non_printable
-                        Entfernt Steuerzeichen.
-  --norm_apos Normalisiere Apostrophe.
-  --norm_unicode Normalisiere Unicode-Zeichen zu NFKC.
-  --remove_tags Entferne html/XML-Tags.
-  --unescape_html Entfernt html-Entities.
-  --unescape_html Hebt die Unterdrückung von html-Entities auf.
-  --remove_empty Entfernt Segmente mit leeren SL- oder TL-Segmenten.
+                        Remove control characters.
+  --norm_apos           Normalize apostrophes.
+  --norm_unicode        Normalize unicode characters to NFC.
+  --remove_tags         Removes html/XML tags.
+  --unescape_html       Unescapes html entities.
+  --fixencoding         Tries to restore errors in encoding.
+  --remove_empty        Removes segments with empty SL or TL segments.
   --remove_short REMOVE_SHORT
-                        Entfernt Segmente mit weniger als der angegebenen Anzahl von Zeichen.
-  --remove_equal Entfernt Segmente mit gleichen SL- oder TL-Segmenten.
+                        Removes segments with less than the given number of characters.
+  --remove_equal        Removes segments with equal SL or TL segments.
   --remove_NUMPC REMOVE_NUMPC
-                        Entfernt Segmente mit einem Prozentsatz an Zahlen, der höher ist als der angegebene.
+                        Removes segments with a percent of numbers higher than the given.
   --remove_URLPC REMOVE_URLPC
-                        Entfernt Segmente mit einem Prozentanteil an URLs, der höher ist als der angegebene Wert.
-  --remove_URL Entfernt Segmente mit URLs.
-  --escapeforMoses Ersetzt [ ] und | durch Entitäten.
+                        Removes segments with a percent of URLs higher than the given.
+  --remove_URL          Removes segments with URLs.
+  --remove_long REMOVE_LONG
+                        Removes segments with more characters than the given number.
+  --remove_non_latin    Removes chars outside the latin extended.
+  --remove_non_script   Removes chars outside the Unicode script chars.
+  --check_weights       Removes segments not having a valid weight.
+  --escapeforMoses      Replaces [ ] and | with entities.
   --stringFromFile STRINGFROMFILE
-                        Entfernt Segmente mit Strings aus der angegebenen Datei (ein String pro Zeile).
+                        Removes segments containing strings from the given file (one string per line).
   --regexFromFile REGEXFROMFILE
-                        Entfernt Segmente, die regulären Ausdrücken entsprechen, aus der angegebenen Datei (ein regulärer Ausdruck pro
-                        Zeile).
-  --vSL VSL Überprüft die Sprache der Quellsprachensegmente.
-  --vTL VTL Überprüft die Sprache der Zielsprachensegmente.
+                        Removes segments matching regular expressions from the given file (one regular expression per
+                        line).
+  --vSL VSL             Verify language of source language segments.
+  --vTL VTL             Verify language of target language segments.
   --vSetLanguages VSETLANGUAGES
-                        Setzt die möglichen Sprachen (getrennt durch „,“, z.B.: en,es,fr,ru,ar,zh.)
-  --vTNOTL VTNOTL Überprüft, ob die Zielsprache eine andere ist (um z.B. SL in TL zu vermeiden).
-  --noUPPER Löscht das Segment, wenn es in Grossbuchstaben geschrieben ist (entweder Quell- oder Zielsegment).
-  --verbose Wenn gesetzt, werden die Aktionen auf der Standardausgabe angezeigt.
+                        Set the possible languages (separated by ",". For example: en,es,fr,ru,ar,zh.)
+  --vTNOTL VTNOTL       Verify target language not being a given one (to avoid having SL in TL, for example).
+  --noUPPER             Deletes the segment if it is uppercased (either source or target segment).
+  --verbose             If set, shows the actions on standard output.
 ```
 
-Wenn Sie sich das Programm ansehen, hat es eine Menge verschiedener Optionen. Der Einfachheit halber hat es auch die Option ``-a --all``, die die häufigsten Bereinigungsoptionen durchführt, nämlich
+Wenn Sie sich das Programm ansehen, gibt es sehr viele Optionen. Der Einfachheit halber hat es auch die Option ``-a --all``, die die häufigsten Bereinigungsoptionen durchführt, nämlich
 * Steuerzeichen entfernen
 * Entfernen von nicht druckbaren Zeichen
 * Normalisierung von Apostrophen
@@ -86,22 +108,47 @@ Wenn Sie sich das Programm ansehen, hat es eine Menge verschiedener Optionen. De
 * Entfernen von Segmenten mit gleichen Quell- und Zielsegmenten
 * Entfernen von Segmenten mit mehr als 10% der Segmente in URLs
 
-Jetzt schauen wir uns ein paar Anwendungsbeispiele mit den Dateien an, die wir in den letzten Wochen erstellt haben,
-Zunächst führen wir eine grundlegende Bereinigung des EMEA eng-spa-Korpus durch, nachdem die Dateien entfernt wurden. Sie können diese Datei von http://lpg.uoc.edu/seminarioTAN/semana_6/corpusEMEA-uniq-eng-spa.txt herunterladen, oder indem Sie im Terminal folgenden Befehl eingeben:
-
-`wget http://lpg.uoc.edu/seminarioTAN/semana_6/corpusEMEA-uniq-eng-spa.txt`
-
+Jetzt schauen wir uns ein paar Anwendungsbeispiele mit den Dateien an, die wir in den letzten Wochen erstellt haben (siehe Links ZU BAG Korpora oben),
+Zunächst führen wir eine grundlegende Bereinigung des Korpus _bag-uniq-en-it.txt_ bzw. `bag-uniq-en-de.txt` durch, Dazu habe ich die beiden Korpora in das gleiche verzeichnis kopiert, wie das Skript _MTUOC-clean-parallel-corpus.py_.
 Um die Bereinigung mit den gängigsten Optionen durchzuführen, verwende die Option `-a`. Sie können den Befehl also folgendermassen anpassen:
 
-`python3 MTUOC-clean-parallel-corpus.py -i corpusEMEA-uniq-eng-spa.txt -o corpusEMEA-uniq-clean-eng-spa.txt -a`
-Jetzt können Sie die Segmente zählen, um zu sehen, ob tatsächlich einige der Segmente entfernt worden sind:
+
+`python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-de.txt t -o clean-bag-uniq-en-de.txt  -a`
+Jetzt können Sie die Segmente in den beiden Dateien zählen und die Anzahl vergleichen, um zu sehen, ob tatsächlich einige der Segmente entfernt worden sind. Dazu verwenden Sie den Befehl `wc -l`, den Sie schon in anderen Lektionen gesehen haben. Sie können die ursprüngliche Datei und die bereinigte Datei nacheinander einzeln zählen.
+
+Erst:
 ```
-wc -l corpusEMEA-uniq-*                                      
-1111327 corpusEMEA-uniq-clean-eng-spa.txt                                                                              
-1144260 corpusEMEA-uniq-eng-spa.txt                                                                                 
-2255587 insgesamt
-``
-Sie können die Datei, die aus der Bereinigung resultiert, unter folgendem Link herunterladen: http://lpg.uoc.edu/seminarioTAN/semana_6/corpusEMEA-uniq-clean-eng-spa.txt
+wc -l bag-uniq-en-de.txt
+11476 bag-uniq-en-de.txt
+```
+und dann:
+```
+wc -l clean-bag-uniq-en-de.txt
+11157 clean-bag-uniq-en-de.txt
+
+```
+Oder Sie können über einen regulären Ausdruck die Segmente in beiden Dateien mit einem einzigen Befehl zu Zählen:
+ wc -l *bag-uniq-en-de.txt
+  11476 bag-uniq-en-de.txt
+  11157 clean-bag-uniq-en-de.txt
+  22633 total
+```
+Sie sehen, dass ca 300 Segmente auf diese Art entfernt wurden.
+Hier die Segemntzählung für die Italienische Version:
+
+```
+wc -l *bag-uniq-en-it.txt
+  11851 bag-uniq-en-it.txt
+  10960 clean-bag-uniq-en-it.txt
+  22811 total
+```
+
+Sie können die Dateien, die aus der Bereinigung resultiert, unter folgenden Links herunterladen: 
+* http://lpg.uoc.edu/seminarioTAN/semana_6/corpusEMEA-uniq-clean-eng-spa.txt
+* 
+
+
+
 Das Bereinigungsprogramm ermöglicht es Ihnen auch, die Sprachen der Segmente zu überprüfen und sie zu löschen, wenn die Segmente nicht in der richtigen Sprache sind. 
 Jetzt können Sie die aus dem Alignment resultierende Datei mit SBERT aliSBERT-uniq-brut-eng-spa.txt bereinigen, die Sie unter folgendem Link abrufen kannst: [http://lpg.uoc.edu/seminarioTAN/semana_4/aliSBERT-uniq-brut-eng-spa.txt.](http://lpg.uoc.edu/seminarioTAN/semana_4/aliSBERT-uniq-brut-eng-spa.txt) Wir können schreiben
 python3 MTUOC-clean-parallel-corpus.py -i aliSBERT-uniq-brut-eng-spa.txt -o aliSBERT-uniq-clean-eng-spa.txt -a --vSL en --vTL en --vSetLanguages en,en --verbose
@@ -110,6 +157,7 @@ Mit der Option `--vSL` geben wir die Ausgangssprache und mit --vTL die Zielsprac
 TARGET NOT MATCHING: ist in 'MEDWATCH ALERT'.
 TARGET NOT MATCHING: befindet sich in 'Acute Supplementation of Yerba Mate Extract Did Not Change Muscle Strength in Physically Active Men Following the Strength Muscle Test:'
 TARGET NOT MATCHING: ist auf 'Senokot Package Labeling, Purdue Products, L.'
+
 Wie Sie sehen, wird das Segment im ersten Fall als englisch erkannt, obwohl es in Wirklichkeit spanisch ist. Tatsächlich sind ALERT und DE spanisch, aber MEDWATCH ist ein Produkt- oder Dienstleistungsname, der auf Englisch ist. Es kommt sehr häufig vor, dass die Spracherkennung bei kurzen Segmenten nicht richtig funktioniert. Im zweiten Fall wird der Satz korrekt auf Englisch erkannt, obwohl er auf Spanisch sein sollte. Es scheint, dass dieses Segment ein Verweis auf den Titel eines Artikels auf Englisch ist. Und im dritten Fall handelt es sich um den Namen eines Unternehmens, der zwar auf Englisch ist, aber auf Spanisch bleibt.
 Mit anderen Worten: Die Spracherkennung ist bei kurzen Segmenten nicht zuverlässig, und wir können korrekte Segmente ausschliessen. Aber wenn das Korpus gross genug ist, ist es in der Regel besser, zu viele richtige Dinge fälschlicherweise zu entfernen, als falsche Dinge übrig zu haben.
 Sie können die resultierende Bereinigungsdatei unter folgendem Link herunterladen: http://lpg.uoc.edu/seminarioTAN/semana_6/aliSBERT-uniq-clean-eng-spa.txt
