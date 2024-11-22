@@ -8,14 +8,15 @@ Unabhängig davon, ob Sie ein paralleles Korpus aus dem Internet bezogen oder se
 * Segmente mit XML/HTML-Tags. Systeme werden normalerweise mit Korpora trainiert, aus denen diese Tags entfernt wurden.
 * Fehler in der Zeichenkodierung.
 * Segmente mit nicht druckbaren Zeichen.
-* und eine lange usw.
-* Ausserdem ist es möglich, dass selbst wenn das Ausgangssegment in der Ausgangssprache und das Zielsegment in der Zielsprache ist, es sich nicht wirklich um Übersetzungsäquivalente handelt.
+* und viele mehr
+
+Ausserdem ist es möglich, dass selbst wenn das Ausgangssegment in der Ausgangssprache und das Zielsegment in der Zielsprache ist, es sich nicht wirklich um Übersetzungsäquivalente handelt.
 In dieser Woche lernen Sie, wie man verschiedene Bereinigungsoperationen an Parallelkorpora automatisiert durchführen kann.
 Als Beispiel-Koprus für diese Übungen können Sie folgende Korpora verwenden, die durch die in Woche 4 beschriebenen Schritte mit Daten von der Webseite des BAG erstellt wurden. 
 [BAG Korpus (EN-DE)](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/bag-uniq-en-de.txt) (ca. 16 000 Segmente)
 [BAG Korpus (EN-IT)](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/bag-uniq-en-it.txt) (ca. 11 000 Segment)
 
-In den nächsten Tagen stell ich noch andere Beispielkorpora zur Verfügung, Sie können aber auch die Koropra verwenden, die Sie in den ersten beiden Wochen erstellt haben.
+In den nächsten Tagen stelle ich noch andere Beispielkorpora zur Verfügung, Sie können aber auch die Koropra verwenden, die Sie in den ersten beiden Wochen erstellt haben.
 
 ## 2. Empfohlene Lektüre
 Diese Woche empfehle ich Ihnen eine Blick in die Folien von Janine Aeberhardt aus dem CAS Translation Technology and AI aus dem Jahr 2021 (ab Folie 59) LINK FOLGT
