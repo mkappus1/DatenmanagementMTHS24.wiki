@@ -1,3 +1,23 @@
+# Einführung
+
+Unabhängig davon, ob Sie ein paralleles Korpus aus dem Internet bezogen oder selbst erstellt haben, ist es sehr ratsam, das Koprus zu bereinigne. Parallelkorpora können eine Reihe von Problemen aufweisen:
+* Das Vorhandensein von Zeichen, die durch ihre html/xml-Entität dargestellt werden. Wir können zum Beispiel einige „ oder á zusammen mit einigen Instanzen des entsprechenden Zeichens im Korpus finden.
+* Leere Segmente in einigen der Sprachen.
+* Segmente in anderen als den gewünschten Sprachen.
+* Segmente mit einem hohen Anteil an numerischen Ausdrücken.
+* Segmente mit XML/HTML-Tags. Systeme werden normalerweise mit Korpora trainiert, aus denen diese Tags entfernt wurden.
+* Fehler in der Zeichenkodierung.
+* Segmente mit nicht druckbaren Zeichen.
+* und eine lange usw.
+* Ausserdem ist es möglich, dass selbst wenn das Ausgangssegment in der Ausgangssprache und das Zielsegment in der Zielsprache ist, es sich nicht wirklich um Übersetzungsäquivalente handelt.
+In dieser Woche lernen Sie, wie man verschiedene Bereinigungsoperationen an Parallelkorpora automatisiert durchführen kann.
+Als Beispiel-Koprus für diese Übungen können Sie folgende Korpora verwenden, die durch die in Woche 4 beschriebenen Schritte mit Daten von der Webseite des BAG erstellt wurden. 
+[BAG Korpus (EN-DE)](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/bag-uniq-en-de.txt) (ca. 16 000 Segmente)
+[BAG Korpus (EN-IT)](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/bag-uniq-en-it.txt) (ca. 11 000 Segment)
+
+## 2. Empfohlene Lektüre
+Diese Woche empfehle ich Ihnen die Lektüre von zwei Artikeln über Tools, die ähnliche Operationen durchführen wie die, die wir diese Woche verwenden werden:
+
 ## 3. Korpusbereinigung
 Im Toolkit des MTUOC-Projekts haben wir [MTUOC-clean-parallel-corpus](https://github.com/mtuoc/MTUOC-clean-parallel-corpus). Dieses Skript hat die Option -h, die die Hilfe anzeigt:
 ```
