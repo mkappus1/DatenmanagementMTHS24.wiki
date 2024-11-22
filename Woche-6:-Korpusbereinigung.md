@@ -109,11 +109,15 @@ Wenn Sie sich das Programm ansehen, gibt es sehr viele Optionen. Der Einfachheit
 * Entfernen von Segmenten mit mehr als 10% der Segmente in URLs
 
 Jetzt schauen wir uns ein paar Anwendungsbeispiele mit den Dateien an, die wir in den letzten Wochen erstellt haben (siehe Links ZU BAG Korpora oben),
-Zunächst führen wir eine grundlegende Bereinigung des Korpus _bag-uniq-en-it.txt_ bzw. `bag-uniq-en-de.txt` durch, Dazu habe ich die beiden Korpora in das gleiche verzeichnis kopiert, wie das Skript _MTUOC-clean-parallel-corpus.py_.
-Um die Bereinigung mit den gängigsten Optionen durchzuführen, verwende die Option `-a`. Sie können den Befehl also folgendermassen anpassen:
+Zunächst führen wir eine grundlegende Bereinigung des Korpus _bag-uniq-en-it.txt_ bzw. `bag-uniq-en-de.txt` durch, Dazu habe ich die beiden Korpora in das gleiche Verzeichnis kopiert, wie das Skript _MTUOC-clean-parallel-corpus.py_.
+> Denken sie daran die in der datei requirements.txte aufgeführten modul zu importieren `pip install -r requirements.txt` bzw. 
+`pip3 install -r requirements.txt`
+
+Um die Bereinigung mit den gängigsten Optionen durchzuführen, verwenden Sie die Option `-a`. Sie können den Befehl also folgendermassen anpassen:
 
 
 `python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-de.txt t -o clean-bag-uniq-en-de.txt  -a`
+
 Jetzt können Sie die Segmente in den beiden Dateien zählen und die Anzahl vergleichen, um zu sehen, ob tatsächlich einige der Segmente entfernt worden sind. Dazu verwenden Sie den Befehl `wc -l`, den Sie schon in anderen Lektionen gesehen haben. Sie können die ursprüngliche Datei und die bereinigte Datei nacheinander einzeln zählen.
 
 Erst:
@@ -125,16 +129,16 @@ und dann:
 ```
 wc -l clean-bag-uniq-en-de.txt
 11157 clean-bag-uniq-en-de.txt
-
 ```
 Oder Sie können über einen regulären Ausdruck die Segmente in beiden Dateien mit einem einzigen Befehl zu Zählen:
+```
  wc -l *bag-uniq-en-de.txt
   11476 bag-uniq-en-de.txt
   11157 clean-bag-uniq-en-de.txt
   22633 total
 ```
 Sie sehen, dass ca 300 Segmente auf diese Art entfernt wurden.
-Hier die Segemntzählung für die Italienische Version:
+Hier die Segmentzählung für die Italienische Version:
 
 ```
 wc -l *bag-uniq-en-it.txt
@@ -142,41 +146,56 @@ wc -l *bag-uniq-en-it.txt
   10960 clean-bag-uniq-en-it.txt
   22811 total
 ```
+> Aufgabe 1: Machen Sie einen Screenshot der die Zeilenzahlen der ursprünglichen Datei und der bereinigten Datei zeigt, und laden Sie ihn auf Moodle hoch. 
 
 Sie können die Dateien, die aus der Bereinigung resultiert, unter folgenden Links herunterladen: 
-* http://lpg.uoc.edu/seminarioTAN/semana_6/corpusEMEA-uniq-clean-eng-spa.txt
-* 
+* XXXX
+* XXXXX
 
-Jetzt wäre es vielleicht interessant einen Blick auf die Segmete zu werfen, die bereinigt wurden (also aus der Datei entfernt wurden). Das Üythonript _MTUOC-clean-parallel-corpus.py_ bietet leider keine Möglichkeit, eine Datei mit den entfernten Inhalte zu erstellen. Das Unix-Tool _grep_ bietet uns aber doi Möglichhkeit die ursprüngliche datei mit der breinigten zu vergelichen und die segmente (zeilen) die nur in der ursprünglichen Datei vorkommen in eine neue datei zu schrieben.
+Jetzt wäre es vielleicht interessant einen Blick auf die Segmente zu werfen, die bereinigt wurden (also aus der Datei entfernt wurden) um zu sehen, was das Skript eigentlich gemacht hat. Das Pythonskript _MTUOC-clean-parallel-corpus.py_ bietet leider keine direkte Möglichkeit, eine Datei mit den entfernten Inhalte zu erstellen. Das Unix-Tool _grep_ bietet uns aber die Möglichkeit die ursprüngliche Datei mit der bereinigten zu vergleichen und die Segmente (Zeilen) die nur in der ursprünglichen Datei vorkommen in eine neue Datei zu schrieben.
 Der entsprecnehde Befehl sieht schematisch so aus: 
 
 `grep -Fxv -f kleinere_datei.txt groessere_datei.txt > unterschiede.txt`
 
-Wobei _kleinere_datei.txt_ für die bereinigte Datei steht und groessere_datei.txt für die ursürüngliche datei. Die Segmente, die in der kleineren atie nicht mehr vorhalden sin werden in die Datei unterschiede.txt gecshireben.
-Das sind die paramteeter für grep, die hier benutz werden:
+Wobei _kleinere_datei.txt_ für die bereinigte Datei steht und _groessere_datei.txt_ für die ursprüngliche Datei. Die Segmente, die in der kleineren Datei nicht mehr vorhanden sind, werden in die Datei _unterschiede.txt_ geschrieben.
+Das sind die Parameter für grep, die hier benutz werden:
 
 * `-F`: Behandelt die Muster als feste Strings (kein Regex).
-*`-x`: Nur Zeilen, die genau übereinstimmen.
-*`-v`: Gibt die Zeilen aus, die nicht übereinstimmen.
-*`-f kleinere_datei.txt`: Nutzt die kleinere Datei als Vergleichsmuster.
+* `-x`: Nur Zeilen, die genau übereinstimmen.
+* `-v`: Gibt die Zeilen aus, die nicht übereinstimmen.
+* `-f kleinere_datei.txt`: Nutzt die kleinere Datei als Vergleichsmuster.
 
-In unserem fall kö
+In unserem Fall könnte der Befehl folgendermassen aussehen:
 
-Das Bereinigungsprogramm ermöglicht es Ihnen auch, die Sprachen der Segmente zu überprüfen und sie zu löschen, wenn die Segmente nicht in der richtigen Sprache sind. 
-Jetzt können Sie die aus dem Alignment resultierende Datei mit SBERT aliSBERT-uniq-brut-eng-spa.txt bereinigen, die Sie unter folgendem Link abrufen kannst: [http://lpg.uoc.edu/seminarioTAN/semana_4/aliSBERT-uniq-brut-eng-spa.txt.](http://lpg.uoc.edu/seminarioTAN/semana_4/aliSBERT-uniq-brut-eng-spa.txt) Wir können schreiben
-python3 MTUOC-clean-parallel-corpus.py -i aliSBERT-uniq-brut-eng-spa.txt -o aliSBERT-uniq-clean-eng-spa.txt -a --vSL en --vTL en --vSetLanguages en,en --verbose
+` grep -Fxv -f clean-bag-uniq-en-de.txt bag-uniq-en-de.txt > unterschiede-de.txt`
 
-Mit der Option `--vSL` geben wir die Ausgangssprache und mit --vTL die Zielsprache an. Mit --vSetLanguages können wir die Anzahl der zu erkennenden Sprachen begrenzen. Das kann sehr nützlich sein, wenn wir uns sehr sicher sind, dass keine anderen Sprachen im Spiel sein können. Mit der Option --verbose können wir uns die Aktionen des Bereinigungsprogramms auf dem Bildschirm ansehen. Wenn wir sie uns ansehen, sehen wir etwa so aus:
-TARGET NOT MATCHING: ist in 'MEDWATCH ALERT'.
-TARGET NOT MATCHING: befindet sich in 'Acute Supplementation of Yerba Mate Extract Did Not Change Muscle Strength in Physically Active Men Following the Strength Muscle Test:'
-TARGET NOT MATCHING: ist auf 'Senokot Package Labeling, Purdue Products, L.'
+oder folgendermassen für italiensich:
 
-Wie Sie sehen, wird das Segment im ersten Fall als englisch erkannt, obwohl es in Wirklichkeit spanisch ist. Tatsächlich sind ALERT und DE spanisch, aber MEDWATCH ist ein Produkt- oder Dienstleistungsname, der auf Englisch ist. Es kommt sehr häufig vor, dass die Spracherkennung bei kurzen Segmenten nicht richtig funktioniert. Im zweiten Fall wird der Satz korrekt auf Englisch erkannt, obwohl er auf Spanisch sein sollte. Es scheint, dass dieses Segment ein Verweis auf den Titel eines Artikels auf Englisch ist. Und im dritten Fall handelt es sich um den Namen eines Unternehmens, der zwar auf Englisch ist, aber auf Spanisch bleibt.
-Mit anderen Worten: Die Spracherkennung ist bei kurzen Segmenten nicht zuverlässig, und wir können korrekte Segmente ausschliessen. Aber wenn das Korpus gross genug ist, ist es in der Regel besser, zu viele richtige Dinge fälschlicherweise zu entfernen, als falsche Dinge übrig zu haben.
-Sie können die resultierende Bereinigungsdatei unter folgendem Link herunterladen: http://lpg.uoc.edu/seminarioTAN/semana_6/aliSBERT-uniq-clean-eng-spa.txt
-Schliesslich bereinigen wir auf die gleiche Weise den Korpus, der durch das Alignieren des BAG-Downloads mit hunalign entstanden ist: medline-uniq-eng-spa.txt, die Sie unter folgendem Link abrufen können: http://lpg.uoc.edu/seminarioTAN/semana_6/medline-uniq-eng-spa.txt
-python3 MTUOC-clean-parallel-corpus.py -i medline-uniq-eng-spa.txt -o medline-uniq-clean-eng-spa.txt -a --vSL en --vTL en --vSetLanguages en,es
-Sie können das Ergebnis der Bereinigung von http://lpg.uoc.edu/seminarioTAN/semana_6/medline-uniq-clean-eng-spa.txt herunterladen [.](http://lpg.uoc.edu/seminarioTAN/semana_6/medline-uniq-clean-eng-spa.txt)
+` grep -Fxv -f clean-bag-uniq-en-it.txt bag-uniq-en-it.txt > unterschiede-it.txt`
+
+> Aufgabe 2: Erstellen Sie eine solche Datei mit den entfernten Segmenten (Zeilen). Öffnen Sie sie in einem geeigneten Texteditor (in wsl/UNIX oder Windows). Entsrpicht das Ergebnis Ihren Erwartunegen? Was für Segmente wurden entfernt? Notieren Sie Ihre Beobachtungen stichwprtartug und laden sie si (zusammen mit der Datei mit den unterschiden) in Moodle hoch. 
+
+
+Das Bereinigungsprogramm ermöglicht es Ihnen auch, die Sprachen der Segmente zu überprüfen und sie zu löschen, wenn die Segmente nicht in der richtigen Sprache sind. Sie können das auch anhand der bereits oben verwendeten BAG-Korpora ausprobieren. Dazu führen wir das Skript _MTUOC-clean-parallel-corpus.py _ noch einmal - aber mit zusätzlichen Parattern aus.
+> Stellen Sie sicher, dass Sie Ihre bisherigen Ergebnisse und bereinigten Dateien im folgenden nicht überschrieben. Kopieren Sie die bisherigen ergebnisse in ein anderens Verzeichnis oder stellen Sie ganz sicher, dass Sie bei der nächsten Ausfühtrung des Bereinigunskskripts MTUOC-clean-parallel-corpus.py einen anderen dateinamen für die bereinigte datei angeben. 
+
+
+
+` python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-de.txt -o clean-neu-bag-uniq-en-de.txt --vSL en --vTL de --vSetLanguages en,de --verbose > test.txt`
+
+Mit der Option `--vSL` geben wir die Ausgangssprache und mit --vTL die Zielsprache an. Mit --vSetLanguages können wir die Anzahl der zu erkennenden Sprachen begrenzen. Das kann sehr nützlich sein, wenn wir uns sehr sicher sind, dass keine anderen Sprachen im Spiel sein können. Mit der Option --verbose können wir uns die Aktionen bzw. Ergebnisse des Bereinigungsprogramms auf dem Bildschirm ansehen. Über den Befehl > text.txt lassen wir das was am Bildschirm ausgegebn wwürde in eine textdatei mit dem Namen text.txt geshrieben. Die wir d
+Wenn wir sie uns ansehen, sehen wir etwa so aus:
+
+![grafik](https://github.com/user-attachments/assets/8fd47571-e094-49dd-902b-a6a34fab491c)
+
+Die Ausgabe des Skripts ist folgendermassen zu interpretieren:
+`TARGET NOT MATCHING: de en - Palliative Care` - Hier wurde in der Zielsprache ein deutsches Segment erwarte, das Skript hat das Zielsegment als Englisch erkannt bzw. eingestuft.
+`SOURCE NOT MATCHING: en de - Faktenblatt: KVG-Solvenztest 2024 (in German) (PDF, 273 kB, 26.09.2024)` - Hier wurde in dr Ausgangssprache ein Englisches Segment erwartet, das Segment wurde vom Skript aber als Duetsch interpretiert. 
+ 
+Die Spracherkennung ist bei kurzen Segmenten oft nicht zuverlässig, und wir können damit fälschlicherweise korrekte Segmente ausschliessen. Aber wenn das Korpus gross genug ist, ist es in der Regel besser, fälschlicherweise richtige Inhalte zu entfernen, als falsche Inhlate übrig zu haben.
+
+> Aufgabe 3: Suchen Sie in der datei text.txt 3 Beispiele, bei denen Sie Spracherkennung (also hier die Erkennung der falschen Sprache) gut funktioniiert hat und 3 Segmente bei denen sie ein falsches Ergebnis geliefert hat. Erklärt, warum die Spracherkennung sich geirrt hat. Ladet Eure beobachtungen auf Moodle hoch. 
+
 
 ## 4. Korpus-Re-Scoring
 
