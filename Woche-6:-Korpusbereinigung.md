@@ -152,8 +152,8 @@ Sie können die Dateien, die aus der Bereinigung resultiert, unter folgenden Lin
 * XXXX
 * XXXXX
 
-Jetzt wäre es vielleicht interessant einen Blick auf die Segmente zu werfen, die bereinigt wurden (also aus der Datei entfernt wurden) um zu sehen, was das Skript eigentlich gemacht hat. Das Pythonskript _MTUOC-clean-parallel-corpus.py_ bietet leider keine direkte Möglichkeit, eine Datei mit den entfernten Inhalte zu erstellen. Das Unix-Tool _grep_ bietet uns aber die Möglichkeit die ursprüngliche Datei mit der bereinigten zu vergleichen und die Segmente (Zeilen) die nur in der ursprünglichen Datei vorkommen in eine neue Datei zu schrieben.
-Der entsprecnehde Befehl sieht schematisch so aus: 
+Jetzt wäre es vielleicht interessant einen Blick auf die Segmente zu werfen, die bereinigt wurden (also aus der Datei entfernt wurden) um zu sehen, was das Skript eigentlich gemacht hat. Das Pythonskript _MTUOC-clean-parallel-corpus.py_ bietet leider keine direkte Möglichkeit, eine Datei mit den entfernten Inhalte zu erstellen. Das Unix-Tool _[grep](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-Das-Dienstprogramm-_grep_)_ bietet uns aber die Möglichkeit die ursprüngliche Datei mit der bereinigten zu vergleichen und die Segmente (Zeilen) die nur in der ursprünglichen Datei vorkommen in eine neue Datei zu schrieben.
+Der entsprechende Befehl sieht schematisch so aus: 
 
 `grep -Fxv -f kleinere_datei.txt groessere_datei.txt > unterschiede.txt`
 
