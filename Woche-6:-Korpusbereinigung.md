@@ -147,7 +147,20 @@ Sie können die Dateien, die aus der Bereinigung resultiert, unter folgenden Lin
 * http://lpg.uoc.edu/seminarioTAN/semana_6/corpusEMEA-uniq-clean-eng-spa.txt
 * 
 
+Jetzt wäre es vielleicht interessant einen Blick auf die Segmete zu werfen, die bereinigt wurden (also aus der Datei entfernt wurden). Das Üythonript _MTUOC-clean-parallel-corpus.py_ bietet leider keine Möglichkeit, eine Datei mit den entfernten Inhalte zu erstellen. Das Unix-Tool _grep_ bietet uns aber doi Möglichhkeit die ursprüngliche datei mit der breinigten zu vergelichen und die segmente (zeilen) die nur in der ursprünglichen Datei vorkommen in eine neue datei zu schrieben.
+Der entsprecnehde Befehl sieht schematisch so aus: 
 
+`grep -Fxv -f kleinere_datei.txt groessere_datei.txt > unterschiede.txt`
+
+Wobei _kleinere_datei.txt_ für die bereinigte Datei steht und groessere_datei.txt für die ursürüngliche datei. Die Segmente, die in der kleineren atie nicht mehr vorhalden sin werden in die Datei unterschiede.txt gecshireben.
+Das sind die paramteeter für grep, die hier benutz werden:
+
+* `-F`: Behandelt die Muster als feste Strings (kein Regex).
+*`-x`: Nur Zeilen, die genau übereinstimmen.
+*`-v`: Gibt die Zeilen aus, die nicht übereinstimmen.
+*`-f kleinere_datei.txt`: Nutzt die kleinere Datei als Vergleichsmuster.
+
+In unserem fall kö
 
 Das Bereinigungsprogramm ermöglicht es Ihnen auch, die Sprachen der Segmente zu überprüfen und sie zu löschen, wenn die Segmente nicht in der richtigen Sprache sind. 
 Jetzt können Sie die aus dem Alignment resultierende Datei mit SBERT aliSBERT-uniq-brut-eng-spa.txt bereinigen, die Sie unter folgendem Link abrufen kannst: [http://lpg.uoc.edu/seminarioTAN/semana_4/aliSBERT-uniq-brut-eng-spa.txt.](http://lpg.uoc.edu/seminarioTAN/semana_4/aliSBERT-uniq-brut-eng-spa.txt) Wir können schreiben
