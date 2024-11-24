@@ -19,21 +19,21 @@ Als Beispiel-Koprus für diese Übungen können Sie folgende Korpora verwenden, 
 In den nächsten Tagen stelle ich noch andere Beispielkorpora zur Verfügung, Sie können aber auch die Koropra verwenden, die Sie in den ersten beiden Wochen erstellt haben.
 
 ## 2. Empfohlene Lektüre
-Diese Woche empfehle ich Ihnen eine Blick in die Folien von Janine Aeberhardt aus dem CAS Translation Technology and AI aus dem Jahr 2021 (ab Folie 59) LINK FOLGT
+Diese Woche empfehle ich Ihnen eine Blick in die [Folien von Janine Aeberhardt aus dem CAS Translation Technology and AI](https://moodle.zhaw.ch/mod/resource/view.php?id=1472810) aus dem Jahr 2021 (ab Folie 59). Mehr zu den dort erwähnten Tools in der kommenden Woche. 
 
-Und als weitere referenz zwei Artikel zu Tools, die ähnliche Operationen durchführen wie die, die wir diese Woche verwenden werden:
+Und als weitere Referenz zwei Artikel zu Tools, die ähnliche Operationen durchführen wie die, die wir diese Woche verwenden werden:
 
 [Ramírez‐Sánchez, G., Zaragoza-Bernabeu, J., Bañón, M., & Ortiz-Rojas, S. (2020, November). Bifixer and bicleaner: two open-source tools to clean your parallel data. In Proceedings of the 22nd Annual Conference of the European Association for Machine Translation (pp. 291-298).](https://aclanthology.org/2020.eamt-1.31/)
 
 [Zaragoza-Bernabeu, J., Ramírez‐Sánchez, G., Bañón, M., & Ortiz-Rojas, S. (2022, June). Bicleaner AI: Bicleaner goes neural. In Proceedings of the Thirteenth Language Resources and Evaluation Conference (pp. 824-831).](https://aclanthology.org/2022.lrec-1.87/)
 
 ## 3. Korpusbereinigung
-Die gesmat scktipsammlung können Sie hie herunterladen [https://github.com/mtuoc/MTUOC-clean-parallel-corpus/archive/refs/heads/main.zip](https://github.com/mtuoc/MTUOC-clean-parallel-corpus/archive/refs/heads/main.zip) oder über den Befehl `git clone https://github.com/mtuoc/MTUOC-clean-parallel-corpus.git`. Im verzeichnis _MTUOC-clean-parallel-corpus_ sollten Sie folgenden Prgramme und Skripte finden:
+Die gesamte Skriptsammlung können Sie hier herunterladen [https://github.com/mtuoc/MTUOC-clean-parallel-corpus/archive/refs/heads/main.zip](https://github.com/mtuoc/MTUOC-clean-parallel-corpus/archive/refs/heads/main.zip) oder über den Befehl `git clone https://github.com/mtuoc/MTUOC-clean-parallel-corpus.git`. Im Verzeichnis _MTUOC-clean-parallel-corpus_ sollten Sie folgenden Programme und Skripte finden:
 
 ![grafik](https://github.com/user-attachments/assets/55c0a9a3-49e6-48a0-a0f5-08fb40bc3872)
 
 
-Als erste können sie das Skript _MTUOC-clean-parallel-corpus.py_ benutzern.  Lassen Sie sich über hat die Option -h, die verschiedenen Parameter für das Skritp anzeigen `python3 MTUOC-clean-parallel-corpus.py -h`
+Als erste können sie das Skript _MTUOC-clean-parallel-corpus.py_ benutzern.  Lassen Sie sich über hat die Option -h, die verschiedenen Parameter für das Skriptanzeigen `python3 MTUOC-clean-parallel-corpus.py -h`
 
 
 ```
@@ -95,7 +95,8 @@ options:
   --verbose             If set, shows the actions on standard output.
 ```
 
-Wenn Sie sich das Programm ansehen, gibt es sehr viele Optionen. Der Einfachheit halber hat es auch die Option ``-a --all``, die die häufigsten Bereinigungsoptionen durchführt, nämlich
+Wenn Sie sich das Programm ansehen, gibt es sehr viele Optionen. Der Einfachheit halber hat es auch die Option `-a --all`, die die häufigsten Bereinigungsoptionen durchführt, nämlich doe folgenden:
+
 * Steuerzeichen entfernen
 * Entfernen von nicht druckbaren Zeichen
 * Normalisierung von Apostrophen
@@ -111,13 +112,14 @@ Wenn Sie sich das Programm ansehen, gibt es sehr viele Optionen. Der Einfachheit
 
 Jetzt schauen wir uns ein paar Anwendungsbeispiele mit den Dateien an, die wir in den letzten Wochen erstellt haben (siehe Links ZU BAG Korpora oben),
 Zunächst führen wir eine grundlegende Bereinigung des Korpus _bag-uniq-en-it.txt_ bzw. `bag-uniq-en-de.txt` durch, Dazu habe ich die beiden Korpora in das gleiche Verzeichnis kopiert, wie das Skript _MTUOC-clean-parallel-corpus.py_.
-> Denken sie daran die in der datei requirements.txte aufgeführten modul zu importieren `pip install -r requirements.txt` bzw. 
+
+> Denken sie daran die in der Datei _requirements.txt _aufgeführten Module zu importieren `pip install -r requirements.txt` bzw. 
 `pip3 install -r requirements.txt`
 
 Um die Bereinigung mit den gängigsten Optionen durchzuführen, verwenden Sie die Option `-a`. Sie können den Befehl also folgendermassen anpassen:
 
-
 `python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-de.txt t -o clean-bag-uniq-en-de.txt  -a`
+`python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-it.txt t -o clean-bag-uniq-en-it.txt  -a`
 
 Jetzt können Sie die Segmente in den beiden Dateien zählen und die Anzahl vergleichen, um zu sehen, ob tatsächlich einige der Segmente entfernt worden sind. Dazu verwenden Sie den Befehl `wc -l`, den Sie schon in anderen Lektionen gesehen haben. Sie können die ursprüngliche Datei und die bereinigte Datei nacheinander einzeln zählen.
 
@@ -147,26 +149,26 @@ wc -l *bag-uniq-en-it.txt
   10960 clean-bag-uniq-en-it.txt
   22811 total
 ```
-> Aufgabe 1: Machen Sie einen Screenshot der die Zeilenzahlen der ursprünglichen Datei und der bereinigten Datei zeigt, und laden Sie ihn auf Moodle hoch. 
+> Aufgabe 1: Machen Sie einen Screenshot, der die Zeilenzahlen der ursprünglichen Datei und der bereinigten Datei zeigt, und laden Sie ihn [unter Aufgabe 1 auf Moodle hoch](https://moodle.zhaw.ch/mod/assign/view.php?id=1472812). 
 
-Sie können die Dateien, die aus der Bereinigung resultiert, unter folgenden Links herunterladen: 
-* XXXX
-* XXXXX
+Sie können die Dateien, die aus der Bereinigung resultieren, unter folgenden Links herunterladen: 
+* [bag-uniq-en-de.txt](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/clean-bag-uniq-en-de.txt)
+* [bag-uniq-en-it.txt](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/clean-bag-uniq-en-it.txt)
 
-Jetzt wäre es vielleicht interessant einen Blick auf die Segmente zu werfen, die bereinigt wurden (also aus der Datei entfernt wurden) um zu sehen, was das Skript eigentlich gemacht hat. Das Pythonskript _MTUOC-clean-parallel-corpus.py_ bietet leider keine direkte Möglichkeit, eine Datei mit den entfernten Inhalte zu erstellen. Das Unix-Tool _[grep](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-Das-Dienstprogramm-_grep_)_ bietet uns aber die Möglichkeit die ursprüngliche Datei mit der bereinigten zu vergleichen und die Segmente (Zeilen) die nur in der ursprünglichen Datei vorkommen in eine neue Datei zu schrieben.
+Jetzt könnte es interessant sein, einen Blick auf die Segmente zu werfen, die bereinigt wurden (also aus der Datei entfernt wurden) um zu sehen, was das Skript eigentlich gemacht hat. Das Pythonskript _MTUOC-clean-parallel-corpus.py_ bietet leider keine direkte Möglichkeit, eine Datei mit den entfernten Inhalte zu erstellen. Das Unix-Tool _[grep](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-Das-Dienstprogramm-_grep_)_ bietet uns aber die Möglichkeit die ursprüngliche Datei mit der bereinigten Datei zu vergleichen und die Segmente (Zeilen), die nur in der ursprünglichen Datei vorkommen. in eine neue Datei zu schrieben.
 Der entsprechende Befehl sieht schematisch so aus: 
 
 `grep -Fxv -f kleinere_datei.txt groessere_datei.txt > unterschiede.txt`
 
 Wobei _kleinere_datei.txt_ für die bereinigte Datei steht und _groessere_datei.txt_ für die ursprüngliche Datei. Die Segmente, die in der kleineren Datei nicht mehr vorhanden sind, werden in die Datei _unterschiede.txt_ geschrieben.
-Das sind die Parameter für grep, die hier benutz werden:
+Das sind die Parameter für grep, die hier benutzt werden:
 
 * `-F`: Behandelt die Muster als feste Strings (kein Regex).
 * `-x`: Nur Zeilen, die genau übereinstimmen.
 * `-v`: Gibt die Zeilen aus, die nicht übereinstimmen.
 * `-f kleinere_datei.txt`: Nutzt die kleinere Datei als Vergleichsmuster.
 
-In unserem Fall könnte der Befehl folgendermassen aussehen:
+In unserem Fall könnte der Befehl so aussehen:
 
 ` grep -Fxv -f clean-bag-uniq-en-de.txt bag-uniq-en-de.txt > unterschiede-de.txt`
 
@@ -174,31 +176,29 @@ oder folgendermassen für italiensich:
 
 ` grep -Fxv -f clean-bag-uniq-en-it.txt bag-uniq-en-it.txt > unterschiede-it.txt`
 
-> Aufgabe 2: Erstellen Sie eine solche Datei mit den entfernten Segmenten (Zeilen). Öffnen Sie sie in einem geeigneten Texteditor (in wsl/UNIX oder Windows). Entsrpicht das Ergebnis Ihren Erwartunegen? Was für Segmente wurden entfernt? Notieren Sie Ihre Beobachtungen stichwprtartug und laden sie si (zusammen mit der Datei mit den unterschiden) in Moodle hoch. 
+> Aufgabe 2: Erstellen Sie eine solche Datei mit den entfernten Segmenten (Zeilen). Öffnen Sie sie in einem geeigneten Texteditor (in wsl/UNIX oder Windows). Entspricht das Ergebnis Ihren Erwartungen? Was für Segmente wurden entfernt? Notieren Sie Ihre Beobachtungen stichwortartig und laden Sie sie (zusammen mit der Datei mit den Unterschieden) [unter Aufgabe 2 auf Moodle hoch.](https://moodle.zhaw.ch/mod/assign/view.php?id=1472813). 
 
 
-Das Bereinigungsprogramm ermöglicht es Ihnen auch, die Sprachen der Segmente zu überprüfen und sie zu löschen, wenn die Segmente nicht in der richtigen Sprache sind. Sie können das auch anhand der bereits oben verwendeten BAG-Korpora ausprobieren. Dazu führen wir das Skript _MTUOC-clean-parallel-corpus.py _ noch einmal - aber mit zusätzlichen Parattern aus.
-> Stellen Sie sicher, dass Sie Ihre bisherigen Ergebnisse und bereinigten Dateien im folgenden nicht überschrieben. Kopieren Sie die bisherigen ergebnisse in ein anderens Verzeichnis oder stellen Sie ganz sicher, dass Sie bei der nächsten Ausfühtrung des Bereinigunskskripts MTUOC-clean-parallel-corpus.py einen anderen dateinamen für die bereinigte datei angeben. 
-
-
+Das Bereinigungsprogramm ermöglicht es Ihnen auch, die Sprachen der Segmente zu überprüfen und Segmente zu löschen, wenn sie nicht in der richtigen Sprache sind. Sie können auch das anhand der bereits oben verwendeten BAG-Korpora ausprobieren. Dazu führen wir das Skript _MTUOC-clean-parallel-corpus.py _ noch einmal - aber mit zusätzlichen Paramtern - aus.
+> Stellen Sie sicher, dass Sie Ihre bisherigen Ergebnisse und bereinigten Dateien im folgenden nicht überschrieben. Kopieren Sie die bisherigen Ergebnisse in ein anderens Verzeichnis oder stellen Sie ganz sicher, dass Sie bei der nächsten Ausführung des Bereinigungskripts _MTUOC-clean-parallel-corpus.py_ einen anderen Dateinamen für die bereinigte Datei angeben als vorher. 
 
 ` python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-de.txt -o clean-neu-bag-uniq-en-de.txt --vSL en --vTL de --vSetLanguages en,de --verbose > test.txt`
 
-Mit der Option `--vSL` geben wir die Ausgangssprache und mit --vTL die Zielsprache an. Mit --vSetLanguages können wir die Anzahl der zu erkennenden Sprachen begrenzen. Das kann sehr nützlich sein, wenn wir uns sehr sicher sind, dass keine anderen Sprachen im Spiel sein können. Mit der Option --verbose können wir uns die Aktionen bzw. Ergebnisse des Bereinigungsprogramms auf dem Bildschirm ansehen. Über den Befehl > text.txt lassen wir das was am Bildschirm ausgegebn wwürde in eine textdatei mit dem Namen text.txt geshrieben. Die wir d
-Wenn wir sie uns ansehen, sehen wir etwa so aus:
+Mit der Option `--vSL` geben wir die Ausgangssprache und mit --vTL die Zielsprache an. Mit --vSetLanguages können wir die Anzahl der zu erkennenden Sprachen begrenzen. Das kann  nützlich sein, wenn wir uns sehr sicher sind, dass keine anderen Sprachen im Spiel sein können. Mit der Option `--verbose` können wir uns die Aktionen bzw. Ergebnisse des Bereinigungsprogramms auf dem Bildschirm ansehen. Über den Befehl `> text.txt` lassen wir das, was am Bildschirm ausgegeben würde, in eine Textdatei mit dem Namen _text.txt_ schrieben. 
+Wenn wir sie uns ansehen (`more`. `less`, ...), sieht das etwa so aus:
 
 ![grafik](https://github.com/user-attachments/assets/8fd47571-e094-49dd-902b-a6a34fab491c)
 
 Die Ausgabe des Skripts ist folgendermassen zu interpretieren:
-`TARGET NOT MATCHING: de en - Palliative Care` - Hier wurde in der Zielsprache ein deutsches Segment erwarte, das Skript hat das Zielsegment als Englisch erkannt bzw. eingestuft.
-`SOURCE NOT MATCHING: en de - Faktenblatt: KVG-Solvenztest 2024 (in German) (PDF, 273 kB, 26.09.2024)` - Hier wurde in dr Ausgangssprache ein Englisches Segment erwartet, das Segment wurde vom Skript aber als Duetsch interpretiert. 
+`TARGET NOT MATCHING: de en - Palliative Care` - Hier wurde in der Zielsprache ein deutsches Segment erwartet, das Skript hat das Zielsegment als Englisch erkannt bzw. eingestuft.
+`SOURCE NOT MATCHING: en de - Faktenblatt: KVG-Solvenztest 2024 (in German) (PDF, 273 kB, 26.09.2024)` - Hier wurde in der Ausgangssprache ein Englisches Segment erwartet, das Segment wurde vom Skript aber als Duetsch interpretiert. 
  
-Die Spracherkennung ist bei kurzen Segmenten oft nicht zuverlässig, und wir können damit -- fälschlicherweise -- korrekte Segmente ausschliessen. Wjedoch enn das Korpus gross genug ist, ist es in der Regel besser, fälschlicherweise richtige Inhalte zu entfernen, als falsche Inhlate im Korpus zu belassen.
+Die Spracherkennung ist bei kurzen Segmenten oft nicht zuverlässig, und wir können damit -- fälschlicherweise -- korrekte Segmente ausschliessen. Wenn das Korpus jedoch gross genug ist, ist es in der Regel besser, fälschlicherweise richtige Inhalte zu entfernen, als falsche Inhlate im Korpus zu belassen.
 
-> Aufgabe 3: Suchen Sie in *Ihrer* Datei _text.txt_ 3 Beispiele, bei denen die Spracherkennung (also hier die Erkennung der falschen Sprache) gut funktioniert hat und 3 Segmente bei denen sie ein falsches Ergebnis geliefert hat. Erklären Sie, warum die Spracherkennung sich geirrt hat. Ladeen Sie Ihre Beobachtungen auf Moodle hoch. 
+> Aufgabe 3: Suchen Sie in *Ihrer* Datei _text.txt_ 3 Beispiele, bei denen die Spracherkennung (also hier die Erkennung der falschen Sprache) gut funktioniert hat und 3 Segmente bei denen sie ein falsches Ergebnis geliefert hat. Erklären Sie, warum die Spracherkennung sich geirrt hat. Laden Sie Ihre Beobachtungen [unter Aufgabe 3 auf Moodle hoch.](https://moodle.zhaw.ch/mod/assign/view.php?id=1472815). 
 
 
-## 4. Korpus-Re-Scoring - wird noch aufbereitet
+## 4. Korpus-Re-Scoring - wird gerade barbeitet
 
 Im vorherigen Abschnitt haben wir eine Reihe von Bereinigungsoperationen für parallele Korpora gesehen. Unter anderem gibt es die Möglichkeit, die Sprachen der Segmente zu überprüfen, um sicherzustellen, dass es sich um die richtigen Sprachen handelt. Aber bei keinem dieser Vorgänge wird überprüft, ob das ursprüngliche Segment und das übersetzte Segment wirklich übersetzungsgleich sind. Es ist möglich, dass die Sprachen des Ausgangs- und des Zielsegments zwar korrekt sind, die beiden Segmente aber keine Übersetzungsäquivalente darstellen.
 In diesem Abschnitt erläutern wir einen Algorithmus, der die Ausgangs- und die Zielsprache wiederherstellt und ausserdem prüft, ob das ursprüngliche und das übersetzte Segment übersetzungsäquivalent sind. Für diese Prüfung werden die ursprünglichen und die übersetzten Segmente mit demselben mehrsprachigen Satzeinbettungsmodell dargestellt. Sobald die beiden Segmente durch ihre Satzeinbettungen repräsentiert sind, befinden sie sich im gleichen Vektorraum und wir können ein Ähnlichkeitsmass berechnen, das z. B. auf dem Kosinus zwischen den Vektoren basiert. Wenn dieses Ähnlichkeitsmass ausreichend hoch ist, können wir daraus schliessen, dass die Segmente übersetzungsmässig äquivalent sind. Ist die Ähnlichkeit hingegen gering, können wir daraus schliessen, dass sie nicht translatorisch äquivalent sind. Es gibt keinen konkreten Wert, der unterscheidet, was übersetzungsmässig äquivalent ist und was nicht. Wir müssen also einen Kompromiss finden, um sicher zu sein, dass sie äquivalent sind, und um nicht zu viele parallele Segmente zu eliminieren.
