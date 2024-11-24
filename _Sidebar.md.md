@@ -50,6 +50,17 @@
 - [Woche 5: 5.1 Konvertierung des Dumps in Textdateien](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/5.1-%C3%9Cbersicht#551-konvertierung-des-dumps-in-textdateien)
 - [Woche 5: 5.2. Die Kategorien erforschen](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/5.1-%C3%9Cbersicht#552-die-kategorien-erforschen)
 
+## Woche 6: Korpusbereinigung
+
+
+- [Woche 6: 1. Einführung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-6:-Korpusbereinigung#1-einf%C3%BChrung)
+- [Woche 6: 2. empfohlene Lektüre](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-6:-Korpusbereinigung#2-empfohlene-lekt%C3%BCre)
+- [Woche 6: 3. Koprusbereinigung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-6:-Korpusbereinigung#2-empfohlene-lekt%C3%BCre)
+- Woche 6: Re-scoring
+
+
+
+
 
 ## Tipps & Tricks
 - [Woche 1: Tipps & Tricks](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-1:-Tipps-und-Tricks)
