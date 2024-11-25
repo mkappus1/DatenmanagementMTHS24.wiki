@@ -1,6 +1,6 @@
 ## 1. Einführung
 
-Unabhängig davon, ob Sie ein paralleles Korpus aus dem Internet bezogen oder selbst erstellt haben, ist es sehr ratsam, das Koprus zu bereinigne. Parallelkorpora können eine Reihe von Problemen aufweisen:
+Unabhängig davon, ob Sie ein paralleles Korpus aus dem Internet bezogen oder selbst erstellt haben, ist es sehr ratsam, das Korpus zu bereinigen. Parallelkorpora können eine Reihe von Problemen aufweisen:
 * Das Vorhandensein von Zeichen, die durch ihre html/xml-Entität dargestellt werden. Wir können zum Beispiel einige „ oder á zusammen mit einigen Instanzen des entsprechenden Zeichens im Korpus finden.
 * Leere Segmente in einigen der Sprachen.
 * Segmente in anderen als den gewünschten Sprachen.
@@ -12,11 +12,11 @@ Unabhängig davon, ob Sie ein paralleles Korpus aus dem Internet bezogen oder se
 
 Ausserdem ist es möglich, dass selbst wenn das Ausgangssegment in der Ausgangssprache und das Zielsegment in der Zielsprache ist, es sich nicht wirklich um Übersetzungsäquivalente handelt.
 In dieser Woche lernen Sie, wie man verschiedene Bereinigungsoperationen an Parallelkorpora automatisiert durchführen kann.
-Als Beispiel-Koprus für diese Übungen können Sie folgende Korpora verwenden, die durch die in Woche 4 beschriebenen Schritte mit Daten von der Webseite des BAG erstellt wurden. 
+Als Beispiel-Korpus für diese Übungen können Sie folgende Korpora verwenden, die durch die in Woche 4 beschriebenen Schritte mit Daten von der Webseite des BAG erstellt wurden. 
 [BAG Korpus (EN-DE)](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/bag-uniq-en-de.txt) (ca. 16 000 Segmente)
 [BAG Korpus (EN-IT)](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/bag-uniq-en-it.txt) (ca. 11 000 Segmente)
 
-In den nächsten Tagen stelle ich noch andere Beispielkorpora zur Verfügung, Sie können aber auch die Koropra verwenden, die Sie in den ersten beiden Wochen erstellt haben.
+In den nächsten Tagen stelle ich noch andere Beispielkorpora zur Verfügung, Sie können aber auch die Korpora verwenden, die Sie in den ersten beiden Wochen erstellt haben.
 
 ## 2. Empfohlene Lektüre
 Diese Woche empfehle ich Ihnen eine Blick in die [Folien von Janine Aeberhardt aus dem CAS Translation Technology and AI](https://moodle.zhaw.ch/mod/resource/view.php?id=1472810) aus dem Jahr 2021 (ab Folie 59). Mehr zu den dort erwähnten Tools in der kommenden Woche. 
@@ -95,7 +95,7 @@ options:
   --verbose             If set, shows the actions on standard output.
 ```
 
-Wenn Sie sich das Programm ansehen, gibt es sehr viele Optionen. Der Einfachheit halber hat es auch die Option `-a --all`, die die häufigsten Bereinigungsoptionen durchführt, nämlich doe folgenden:
+Wenn Sie sich das Programm ansehen, gibt es sehr viele Optionen. Der Einfachheit halber hat es auch die Option `-a --all`, die die häufigsten Bereinigungsoptionen durchführt, nämlich die folgenden:
 
 * Steuerzeichen entfernen
 * Entfernen von nicht druckbaren Zeichen
@@ -172,15 +172,15 @@ In unserem Fall könnte der Befehl so aussehen:
 
 ` grep -Fxv -f clean-bag-uniq-en-de.txt bag-uniq-en-de.txt > unterschiede-de.txt`
 
-oder folgendermassen für italiensich:
+oder folgendermassen für Italienisch:
 
 ` grep -Fxv -f clean-bag-uniq-en-it.txt bag-uniq-en-it.txt > unterschiede-it.txt`
 
 > Aufgabe 2: Erstellen Sie eine solche Datei mit den entfernten Segmenten (Zeilen). Öffnen Sie sie in einem geeigneten Texteditor (in wsl/UNIX oder Windows). Entspricht das Ergebnis Ihren Erwartungen? Was für Segmente wurden entfernt? Notieren Sie Ihre Beobachtungen stichwortartig und laden Sie sie (zusammen mit der Datei mit den Unterschieden) [unter Aufgabe 2 auf Moodle hoch.](https://moodle.zhaw.ch/mod/assign/view.php?id=1472813). 
 
 
-Das Bereinigungsprogramm ermöglicht es Ihnen auch, die Sprachen der Segmente zu überprüfen und Segmente zu löschen, wenn sie nicht in der richtigen Sprache sind. Sie können auch das anhand der bereits oben verwendeten BAG-Korpora ausprobieren. Dazu führen wir das Skript _MTUOC-clean-parallel-corpus.py _ noch einmal - aber mit zusätzlichen Paramtern - aus.
-> Stellen Sie sicher, dass Sie Ihre bisherigen Ergebnisse und bereinigten Dateien im folgenden nicht überschrieben. Kopieren Sie die bisherigen Ergebnisse in ein anderens Verzeichnis oder stellen Sie ganz sicher, dass Sie bei der nächsten Ausführung des Bereinigungskripts _MTUOC-clean-parallel-corpus.py_ einen anderen Dateinamen für die bereinigte Datei angeben als vorher. 
+Das Bereinigungsprogramm ermöglicht es Ihnen auch, die Sprachen der Segmente zu überprüfen und Segmente zu löschen, wenn sie nicht in der richtigen Sprache sind. Sie können auch das anhand der bereits oben verwendeten BAG-Korpora ausprobieren. Dazu führen wir das Skript _MTUOC-clean-parallel-corpus.py _ noch einmal - aber mit zusätzlichen Parametern - aus.
+> Stellen Sie sicher, dass Sie Ihre bisherigen Ergebnisse und bereinigten Dateien im folgenden nicht überschrieben. Kopieren Sie die bisherigen Ergebnisse in ein anderes Verzeichnis oder stellen Sie ganz sicher, dass Sie bei der nächsten Ausführung des Bereinigungskripts _MTUOC-clean-parallel-corpus.py_ einen anderen Dateinamen für die bereinigte Datei angeben als vorher. 
 
 ` python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-de.txt -o clean-neu-bag-uniq-en-de.txt --vSL en --vTL de --vSetLanguages en,de --verbose > test.txt`
 
