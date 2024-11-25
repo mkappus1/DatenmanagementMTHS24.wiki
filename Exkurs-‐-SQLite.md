@@ -30,8 +30,8 @@ In SQLite3 direkt SQL-Befehle eingeben, um Datenbanken zu verwalten:
 
 Wichtige Befehle im SQLite3-Tool:
 
-*     .tables: Zeigt alle Tabellen in der Datenbank an.
-*     .schema [table_name]: Zeigt die Struktur einer Tabelle an.
-*     .mode [mode_name]: Wechselt den Ausgabeformatmodus (z. B. csv, column).
-*     .headers on/off: Aktiviert oder deaktiviert Spaltenüberschriften in der Ausgabe.
-*     .help: Zeigt eine Liste aller verfügbaren Befehle. 
+* .tables: Zeigt alle Tabellen in der Datenbank an.
+* .schema [table_name]: Zeigt die Struktur einer Tabelle an.
+*  .mode [mode_name]: Wechselt den Ausgabeformatmodus (z. B. csv, column).
+*  .headers on/off: Aktiviert oder deaktiviert Spaltenüberschriften in der Ausgabe.
+*  .help: Zeigt eine Liste aller verfügbaren Befehle. 
