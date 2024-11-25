@@ -33,7 +33,7 @@ Die gesamte Skriptsammlung können Sie hier herunterladen [https://github.com/mt
 ![grafik](https://github.com/user-attachments/assets/55c0a9a3-49e6-48a0-a0f5-08fb40bc3872)
 
 
-Als erste können sie das Skript _MTUOC-clean-parallel-corpus.py_ benutzern.  Lassen Sie sich über hat die Option -h, die verschiedenen Parameter für das Skriptanzeigen `python3 MTUOC-clean-parallel-corpus.py -h`
+Als erste können sie das Skript _MTUOC-clean-parallel-corpus.py_ benutzen.  Lassen Sie sich über die Option -h, die verschiedenen Parameter für das Skript anzeigen `python3 MTUOC-clean-parallel-corpus.py -h`
 
 
 ```
