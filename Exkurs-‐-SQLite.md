@@ -25,7 +25,7 @@ Für die bearbeitung von SQLite Datenbanken gibt es das Kommandozeilen-Tool _SQL
 In SQLite3 direkt SQL-Befehle eingeben, um Datenbanken zu verwalten:
 * Tabelle erstellen: `CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);`
 * Daten einfügen: INSERT `INTO users (name) VALUES ('Alice');`
-* Daten abfragen: SELECT * FROM users;
+* Daten abfragen: `SELECT * FROM users;`
 * Beenden: Um das Tool zu verlassen, geben Sie folgendes ein: `.quit`
 
 Wichtige Befehle im SQLite3-Tool:
