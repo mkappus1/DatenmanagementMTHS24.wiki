@@ -33,7 +33,10 @@ Die gesamte Skriptsammlung können Sie hier herunterladen [https://github.com/mt
 ![grafik](https://github.com/user-attachments/assets/55c0a9a3-49e6-48a0-a0f5-08fb40bc3872)
 
 
-Als erste können sie das Skript _MTUOC-clean-parallel-corpus.py_ benutzen.  Lassen Sie sich über die Option -h, die verschiedenen Parameter für das Skript anzeigen `python3 MTUOC-clean-parallel-corpus.py -h`
+Als erstes können sie das Skript _MTUOC-clean-parallel-corpus.py_ benutzen.  
+> Denken sie daran die in der Datei _requirements.txt _aufgeführten Module zu importieren `pip install -r requirements.txt` bzw.  `pip3 install -r requirements.txt`
+
+Lassen Sie sich über die Option -h, die verschiedenen Parameter für das Skript anzeigen `python3 MTUOC-clean-parallel-corpus.py -h`
 
 
 ```
@@ -113,13 +116,11 @@ Wenn Sie sich das Programm ansehen, gibt es sehr viele Optionen. Der Einfachheit
 Jetzt schauen wir uns ein paar Anwendungsbeispiele mit den Dateien an, die wir in den letzten Wochen erstellt haben (siehe Links ZU BAG Korpora oben),
 Zunächst führen wir eine grundlegende Bereinigung des Korpus _bag-uniq-en-it.txt_ bzw. `bag-uniq-en-de.txt` durch, Dazu habe ich die beiden Korpora in das gleiche Verzeichnis kopiert, wie das Skript _MTUOC-clean-parallel-corpus.py_.
 
-> Denken sie daran die in der Datei _requirements.txt _aufgeführten Module zu importieren `pip install -r requirements.txt` bzw. 
-`pip3 install -r requirements.txt`
 
 Um die Bereinigung mit den gängigsten Optionen durchzuführen, verwenden Sie die Option `-a`. Sie können den Befehl also folgendermassen anpassen:
 
-`python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-de.txt t -o clean-bag-uniq-en-de.txt  -a`
-`python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-it.txt t -o clean-bag-uniq-en-it.txt  -a`
+`python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-de.txt -o clean-bag-uniq-en-de.txt  -a`
+`python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-it.txt -o clean-bag-uniq-en-it.txt  -a`
 
 Jetzt können Sie die Segmente in den beiden Dateien zählen und die Anzahl vergleichen, um zu sehen, ob tatsächlich einige der Segmente entfernt worden sind. Dazu verwenden Sie den Befehl `wc -l`, den Sie schon in anderen Lektionen gesehen haben. Sie können die ursprüngliche Datei und die bereinigte Datei nacheinander einzeln zählen.
 
@@ -214,74 +215,87 @@ Der folgende Artikel beschreibt die Funktionsweise dieses Algorithmus genauer (f
 Laden Sie die Dafür benötigte Skriptsammlung mit dem Befehl `git clone https://github.com/mtuoc/MTUOC-PCorpus-rescorer.git` herunter.
 
 Der Rescoring-Prozess kann langsam sein und bei sehr grossen Korpora ist Geduld gefragt. Um den Algorithmus zu testen, haben ich (basierend auf die Dateien von Anotoni Oliver) eine Datei mit **100 Segmenten** erstellt, die etwa die Hälfte der Segmentpaare enthält, die übersetzungsäquivalent sind, und die Hälfte, die es nicht sind: 
-* [medline-part-toscore-en-de.txt](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/medline-part-toscore-en-de.txt)
-* [medline-part-toscore-en-it.txt](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/medline-part-toscore-en-it.txt)
+* [medline-part-toscore-en-de-neu.txt](https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche6/medline-part-toscore-en-de-neu.txt)
+* [medline-part-toscore-en-it-neu.txt](https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche6/medline-part-toscore-en-it-neu.txt)
 
-Aufgabe 4: Laden Sie die beiden Dateien herunter und sucht 3 Segmente, die tatsächlich _übersetzungäquivalent_ und 3 Segmente, die es nicht sind. 
+Aufgabe 4: Laden Sie die beiden Dateien herunter und suche Sie 3 Segmente, die tatsächlich _übersetzungäquivalent_ und 3 Segmente, die es nicht sind. 
 
-Geben Sie dan folegnden Befehl ein, um das Programm _MTUOC-PCorpus-rescorer.py_ auszuführen:
+Geben Sie dann folgenden Befehl ein, um das Programm _MTUOC-PCorpus-rescorer.py_ auszuführen:
 
 > Vorher muss das  Spracherkennungsmodell herunter geladen werden - diese Operation kann eine Weile dauern
 > `wget https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.bin`
 
 ![grafik](https://github.com/user-attachments/assets/f1eeeaef-3fbd-4502-9734-340bf5fd2f51)
 
-> Denken sie daran die in der Datei _requirements.txt _aufgeführten Module zu importieren `pip install -r requirements.txt` bzw. `pip3 install -r requirements.txt` - das kann in diesem Fall **länger**  dauern. 
+> Denken sie daran die in der Datei _requirements.txt _aufgeführten Module zu importieren `pip install -r requirements.txt` bzw. `pip3 install -r requirements.txt` - das kann in diesem Fall **länger**  dauern (bei mir waren es ca. 20 Minuten). 
+> Möglicherwiese kann es notwenig sein, den Befehl `pip3 install -r requirements.txt` zu verwenden
 
-`python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore.txt -d medline-part-rescore-database.sqlite`
+`python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-de.txt -d medline-part-rescore-database.sqlite`
+`python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-it.txt -d medline-part-rescore-database.sqlite`
 
 Möglicherweise erhalten Sie einige Warnungen, die Sie jedoch ignorieren können.
-Sobald der Vorgang abgeschlossen ist, wird die SQLite-Datenbank _medline-part-rescore-database.sqlite_ erstellt, die alle Informationen enthält.
+Sobald der Vorgang abgeschlossen ist, wird die [SQLite](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-SQLite)-Datenbank _medline-part-rescore-database.sqlite_ erstellt, die alle Informationen enthält.
+
+![grafik](https://github.com/user-attachments/assets/3446549f-e5d3-472f-b53e-936e5bb24b8c)
+
 Da es sich um eine SQLite-Datenbank handelt, kann sie direkt mit sqlite3 durchsucht werden. Um die Verwendung dieses Programms zu erleichtern, wird das Skript _MTUOC-PCorpus-selector.py _bereitgestellt, das auch die Option -h hat, um die Hilfe zu erhalten:
 ```
-python3 _MTUOC-PCorpus-selector.py_ -h
-Verwendung: MTUOC-PCorpus-selector.py [-h] -d DATABASE --sl SL --sldc SLDC --tl TL --tldc TLDC [-m MINSBERT] [-l LIMIT] -o
+python3 MTUOC-PCorpus-selector.py -h
+usage: MTUOC-PCorpus-selector.py [-h] -d DATABASE --sl SL --sldc SLDC --tl TL --tldc TLDC [-m MINSBERT] [-l LIMIT] -o
                                  OUTFILE
 
-MTUOC-PCorpus-selector: ein Skript zur Auswahl paralleler Segmente aus einer Rescorer-Datenbank, die mit MTUOC_PCorpus-
-rescorer erstellt wurde.
+MTUOC-PCorpus-selector: a script to select parallel segments from a rescorer database created with MTUOC_PCorpus-
+rescorer.
 
-Optionen:
-  -h, --help zeigt diese Hilfemeldung an und beendet sich
+options:
+  -h, --help            show this help message and exit
   -d DATABASE, --database DATABASE
-                        Die SQLITE-Datenbankdatei.
-  --sl SL Der Quellsprachencode.
-  --sldc SLDC Die minimale Erkennungswahrscheinlichkeit der Ausgangssprache.
-  --tl TL Der Code der Zielsprache.
-  --tldc TLDC Die minimale Erkennungswahrscheinlichkeit für die Zielsprache.
-  -m MINSBERT, --minSBERT MINSBERT MINSBERT MINSBERT
-                        Der Mindestwert für den SBERT-Score.
+                        The SQLITE database file.
+  --sl SL               The source language code.
+  --sldc SLDC           The minimum source language detection confidence.
+  --tl TL               The target language code.
+  --tldc TLDC           The minimum target language detection confidence.
+  -m MINSBERT, --minSBERT MINSBERT
+                        The minimum value for SBERT score.
   -l LIMIT, --limit LIMIT
-                        Die Anzahl der auszuwählenden Segmente.
+                        The number of segments to be selected.
   -o OUTFILE, --outfile OUTFILE
-                        Die Ausgabedatei, die den Parallelkorpus enthält.
+                        The output file containing the parallel corpus.
 
 ```
-Wenn wir nur die Segmente erhalten wollen, die Englisch als Ausgangssprache und Spanisch als Zielsprache haben und die mit einer Konfidenz von 0,75 für die Spracherkennung übersetzungsäquivalent sind, schreiben wir:
+Wenn wir nur die Segmente erhalten wollen, die Englisch als Ausgangssprache und Deutsch bzw. Italienisch als Zielsprache haben und die mit einer Konfidenz von 0,75 für die Spracherkennung übersetzungsäquivalent sind, schreiben wir:
 
-`python3 MTUOC-PCorpus-selector.py -d medline-part-rescore-database.sqlite --sl en --sldc 0.75 --tl en --tldc 0.75 -m 0.75 -o medline-part-rescored.txt`
-Das Programm zeigt die Anzahl der resultierenden Segmente in der Ausgabe an, in diesem Fall 38, und erstellt die Ausgabedatei _medline-part-rescored.txt_.
+`python3 MTUOC-PCorpus-selector.py -d medline-part-rescore-database.sqlite --sl en --sldc 0.75 --tl de --tldc 0.75 -m 0.75 -o medline-part-rescored-de.txt`
+`python3 MTUOC-PCorpus-selector.py -d medline-part-rescore-database.sqlite --sl en --sldc 0.75 --tl it --tldc 0.75 -m 0.75 -o medline-part-rescored-it.txt`
+Das Programm zeigt die Anzahl der resultierenden Segmente in der Ausgabe an (für Deutsch z.B. 35) und erstellt die Ausgabedatei _medline-part-rescored-de.txt_ oder _medline-part-rescored-it.txt_.    
+
+> Aufgbe 5 - optional:  Schauen Sie sich die Ausgabedatei _medline-part-rescored-de.txt_ oder _medline-part-rescored-it.txt_ an und prüfen Sie ob es sich tatsächlich um _Übersetzungsequivalente_ handelt. Laden Sie Ihre _medline-part-rescored-de.txt_ oder _medline-part-rescored-it.txt_ dateien Dateien mit den "echten" Überstezungen auf Moodle hoch.
 
 
 ## 5. Training eines Spracherkennungsmodells - nicht zu bearbeiten 
 
 In den vorherigen Beispielen haben wir ein Spracherkennungsmodell verwendet, das mit dem fasttext-Tool geliefert wird. Dieses Modell ist in der Lage, zwischen vielen verschiedenen Sprachen zu unterscheiden. In diesen mehrsprachigen Modellen sind „kleinere“ Sprachen in der Regel weniger vertreten. Wenn ein Satz in zwei ähnlichen Sprachen vorliegt, zum Beispiel Spanisch und Asturisch, neigt der Algorithmus dazu, ihn als Spanisch zu klassifizieren. Es kann sinnvoll sein, ein eigenes Modell zu trainieren, das nur eine Gruppe von Arbeitssprachen enthält, vor allem wenn diese Sprachen weniger Ressourcen haben. In diesen Fällen kann es interessant sein, die Grösse des verwendeten Korpus für die kleinere Sprache zu kompensieren.
+
 Hier erklären wir, wie man ein Fasttext-Modell für zwei Sprachen trainiert, aber das Verfahren ist für eine grössere Anzahl von Sprachen dasselbe. Hier werden wir einen kleinen Korpus verwenden, zum Beispiel den [Wikimedia-Korpus](https://opus.nlpl.eu/wikimedia/es&ast/v20230407/wikimedia) für Asturisch und Spanisch, der etwa 45.000 Segmente enthält.
-Wir können den Korpus direkt herunterladen, indem Sie
+Sie können das Korpus direkt herunterladen, indem Sie
 `wget https://object.pouta.csc.fi/OPUS-wikimedia/v20230407/moses/ast-es.txt.zip`
 herunterladen und nach dem Entpacken die folgenden Schritte durchführen:
-Fügen Sie den Sätzen in jeder Sprache eine bestimmte Vorsilbe hinzu. Dieses Präfix muss, in unserem Beispiel, __label__ast für Asturisch und __label_es für Spanisch sein. Für weitere Sprachen würden wir das Gleiche tun. Unter Linux können wir jeder Zeile ein Präfix hinzufügen, indem wir Folgendes eingeben
-sed 's/^/__label__ast /' wikimedia.ast-es.ast > wikimedia-prefix-ast.txt
-sed 's/^/__label__ast /' wikimedia.ast-en.ast > wikimedia-prefix-ast.txt
+Fügen Sie den Sätzen in jeder Sprache eine bestimmte Vorsilbe hinzu. Dieses Präfix muss, in unserem Beispiel, __label__ast für Asturisch und __label_es für Spanisch sein. Für weitere Sprachen würden wir das Gleiche tun. Unter Linux können wir jeder Zeile ein Präfix hinzufügen, indem wir Folgendes eingeben:
+
+`sed 's/^/__label__ast /' wikimedia.ast-es.ast > wikimedia-prefix-ast.txt`
+`sed 's/^/__label__ast /' wikimedia.ast-en.ast > wikimedia-prefix-ast.txt`
+
 Alternativ können wir auch das Skript addPrefix.py verwenden, das mit MTUOC-PCorpus-rescorer verteilt wird, indem wir Folgendes eingeben
 `python3 addPrefix.py wikimedia.ast-en.ast wikimedia-prefix-ast.txt ast`
 `python3 addPrefix.py wikimedia.ast-es.es wikimedia-prefix-es.txt es`
+
 Jetzt fügen wir die Dateien zusammen und verbinden sie:
+ 
 `cat wikimedia-prefix-ast.txt wikimedia-prefix-en.txt | shuf > korpus-training.txt`
 In _corpus-training.txt_ befindet sich unser Trainingskorpus.
 Trainiere das Modell:
-Um das Modell zu trainieren, müssen SieFolgendes schreiben:
+Um das Modell zu trainieren, müssen Sie Folgendes schreiben:
 `python3 trainFasttextModel.py corpus-training.txt model-ast-de.bin`
-Das Modell wird in der Datei model-ast-de.bin gespeichert.
-Wenn Sie die Trainingsparameter ändern möchten, Können Sie die folgende Zeile des Skripts trainFasttextModel.py bearbeiten:
+Das Modell wird in der Datei _model-ast-de.bin_ gespeichert.
+Wenn Sie die Trainingsparameter ändern möchten, Können Sie die folgende Zeile des Skripts _trainFasttextModel.py_ bearbeiten:
 model = fasttext.train_supervised(input=training_data, epoch=25, lr=1.0, wordNgrams=2, verbose=2, minCount=1)
