@@ -1,9 +1,9 @@
 ## 1. Einführung
 
 
-**- [Kurzübersicht/Check-Liste für Block 6](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Kurz%C3%BCbersicht--Check%E2%80%90Liste-Block-6)**
+**- Hier gib es eine [Kurzübersicht/Check-Liste für Block 6](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Kurz%C3%BCbersicht--Check%E2%80%90Liste-Block-6)**
 
-
+---
 Unabhängig davon, ob Sie ein paralleles Korpus aus dem Internet bezogen oder selbst erstellt haben, ist es sehr ratsam, das Korpus zu bereinigen. Parallelkorpora können eine Reihe von Problemen aufweisen:
 * Das Vorhandensein von Zeichen, die durch ihre html/xml-Entität dargestellt werden. Wir können zum Beispiel einige „ oder á zusammen mit einigen Instanzen des entsprechenden Zeichens im Korpus finden.
 * Leere Segmente in einigen der Sprachen.
