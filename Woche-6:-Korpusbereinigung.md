@@ -1,7 +1,7 @@
 ## 1. Einführung
 
 
-**- Hier gibt es eine [Kurzübersicht/Check-Liste für Block 6](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Kurz%C3%BCbersicht--Check%E2%80%90Liste-Block-6)**
+** * Hier gibt es eine [Kurzübersicht/Check-Liste für Block 6](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Kurz%C3%BCbersicht--Check%E2%80%90Liste-Block-6)**
 
 ---
 Unabhängig davon, ob Sie ein paralleles Korpus aus dem Internet bezogen oder selbst erstellt haben, ist es sehr ratsam, das Korpus zu bereinigen. Parallelkorpora können eine Reihe von Problemen aufweisen:
