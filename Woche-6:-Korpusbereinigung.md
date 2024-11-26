@@ -16,7 +16,7 @@ Als Beispiel-Korpus für diese Übungen können Sie folgende Korpora verwenden, 
 [BAG Korpus (EN-DE)](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/bag-uniq-en-de.txt) (ca. 16 000 Segmente)
 [BAG Korpus (EN-IT)](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/bag-uniq-en-it.txt) (ca. 11 000 Segmente)
 
-In den nächsten Tagen stelle ich noch andere Beispielkorpora zur Verfügung, Sie können aber auch die Korpora verwenden, die Sie in den ersten beiden Wochen erstellt haben.
+In den nächsten Tagen stelle ich noch weitere Beispielkorpora zur Verfügung, Sie können aber auch die Korpora verwenden, die Sie in den ersten beiden Wochen erstellt haben.
 
 ## 2. Empfohlene Lektüre
 Diese Woche empfehle ich Ihnen eine Blick in die [Folien von Janine Aeberhardt aus dem CAS Translation Technology and AI](https://moodle.zhaw.ch/mod/resource/view.php?id=1472810) aus dem Jahr 2021 (ab Folie 59). Mehr zu den dort erwähnten Tools in der kommenden Woche. 
@@ -28,7 +28,9 @@ Und als weitere Referenz zwei Artikel zu Tools, die ähnliche Operationen durchf
 [Zaragoza-Bernabeu, J., Ramírez‐Sánchez, G., Bañón, M., & Ortiz-Rojas, S. (2022, June). Bicleaner AI: Bicleaner goes neural. In Proceedings of the Thirteenth Language Resources and Evaluation Conference (pp. 824-831).](https://aclanthology.org/2022.lrec-1.87/)
 
 ## 3. Korpusbereinigung
-Die gesamte Skriptsammlung können Sie hier herunterladen [https://github.com/mtuoc/MTUOC-clean-parallel-corpus/archive/refs/heads/main.zip](https://github.com/mtuoc/MTUOC-clean-parallel-corpus/archive/refs/heads/main.zip) oder über den Befehl `git clone https://github.com/mtuoc/MTUOC-clean-parallel-corpus.git`. Im Verzeichnis _MTUOC-clean-parallel-corpus_ sollten Sie folgenden Programme und Skripte finden:
+Die gesamte Skriptsammlung können Sie hier herunterladen [https://github.com/mtuoc/MTUOC-clean-parallel-corpus/archive/refs/heads/main.zip](https://github.com/mtuoc/MTUOC-clean-parallel-corpus/archive/refs/heads/main.zip) oder über den Befehl `git clone https://github.com/mtuoc/MTUOC-clean-parallel-corpus.git`. 
+
+Im Verzeichnis _MTUOC-clean-parallel-corpus_ sollten Sie folgenden Programme und Skripte finden:
 
 ![grafik](https://github.com/user-attachments/assets/55c0a9a3-49e6-48a0-a0f5-08fb40bc3872)
 
@@ -114,7 +116,7 @@ Wenn Sie sich das Programm ansehen, gibt es sehr viele Optionen. Der Einfachheit
 * Entfernen von Segmenten mit mehr als 10% der Segmente in URLs
 
 Jetzt schauen wir uns ein paar Anwendungsbeispiele mit den Dateien an, die wir in den letzten Wochen erstellt haben (siehe Links ZU BAG Korpora oben),
-Zunächst führen wir eine grundlegende Bereinigung des Korpus _bag-uniq-en-it.txt_ bzw. `bag-uniq-en-de.txt` durch, Dazu habe ich die beiden Korpora in das gleiche Verzeichnis kopiert, wie das Skript _MTUOC-clean-parallel-corpus.py_.
+Zunächst führen wir eine grundlegende Bereinigung des Korpus _bag-uniq-en-it.txt_ bzw. _bag-uniq-en-de.txt_ durch, Dazu habe ich die beiden Korpora in das gleiche Verzeichnis kopiert, wie das Skript _MTUOC-clean-parallel-corpus.py_.
 
 
 Um die Bereinigung mit den gängigsten Optionen durchzuführen, verwenden Sie die Option `-a`. Sie können den Befehl also folgendermassen anpassen:
@@ -122,7 +124,7 @@ Um die Bereinigung mit den gängigsten Optionen durchzuführen, verwenden Sie di
 `python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-de.txt -o clean-bag-uniq-en-de.txt  -a`
 `python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-it.txt -o clean-bag-uniq-en-it.txt  -a`
 
-Jetzt können Sie die Segmente in den beiden Dateien zählen und die Anzahl vergleichen, um zu sehen, ob tatsächlich einige der Segmente entfernt worden sind. Dazu verwenden Sie den Befehl `wc -l`, den Sie schon in anderen Lektionen gesehen haben. Sie können die ursprüngliche Datei und die bereinigte Datei nacheinander einzeln zählen.
+Jetzt können Sie die Segmente in den beiden Dateien zählen und die Anzahl vergleichen, um zu sehen, ob tatsächlich Segmente entfernt worden sind. Dazu verwenden Sie den Befehl `wc -l`, den Sie schon in anderen Lektionen gesehen haben. Sie können die ursprüngliche Datei und die bereinigte Datei nacheinander einzeln zählen.
 
 Erst:
 ```
@@ -199,7 +201,9 @@ Die Spracherkennung ist bei kurzen Segmenten oft nicht zuverlässig, und wir kö
 > Aufgabe 3: Suchen Sie in *Ihrer* Datei _text.txt_ 3 Beispiele, bei denen die Spracherkennung (also hier die Erkennung der falschen Sprache) gut funktioniert hat und 3 Segmente bei denen sie ein falsches Ergebnis geliefert hat. Erklären Sie, warum die Spracherkennung sich geirrt hat. Laden Sie Ihre Beobachtungen [unter Aufgabe 3 auf Moodle hoch.](https://moodle.zhaw.ch/mod/assign/view.php?id=1472815). 
 
 
-## 4. Korpus-Re-Scoring - wird gerade barbeitet
+## 4. Korpus-Re-Scoring
+
+> Bitte lesen Sie diesen Abschnitt (_4. Korpus-Re-Scoring_) aufmekrsam durch. Nach Möglichkeit sollten Sie die Skripte und Porzesse auch durchfüren, es kann jedoch sein, dass einzelne Schritte mehr Zeit ins Anspruch nehmen als die Übungen in den voherigen Abschnitten. 
 
 Im vorherigen Abschnitt haben wir eine Reihe von Bereinigungsoperationen für parallele Korpora gesehen. Unter anderem gibt es die Möglichkeit, die Sprachen der Segmente zu überprüfen, um sicherzustellen, dass es sich um die richtigen Sprachen handelt. Aber bei keinem dieser Vorgänge wird überprüft, ob das ursprüngliche Segment und das übersetzte Segment wirklich übersetzungsgleich sind. Es ist möglich, dass die Sprachen des Ausgangs- und des Zielsegments zwar korrekt sind, die beiden Segmente aber keine Übersetzungsäquivalente darstellen.
 
