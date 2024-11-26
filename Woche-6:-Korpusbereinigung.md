@@ -218,7 +218,7 @@ Der Rescoring-Prozess kann langsam sein und bei sehr grossen Korpora ist Geduld 
 * [medline-part-toscore-en-de-neu.txt](https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche6/medline-part-toscore-en-de-neu.txt)
 * [medline-part-toscore-en-it-neu.txt](https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche6/medline-part-toscore-en-it-neu.txt)
 
-Aufgabe 4: Laden Sie die beiden Dateien herunter und suche Sie 3 Segmente, die tatsächlich _übersetzungäquivalent_ und 3 Segmente, die es nicht sind. 
+> Aufgabe 4: Laden Sie die beiden Dateien herunter und suche Sie 3 Segmente, die tatsächlich _übersetzungäquivalent_ und 3 Segmente, die es nicht sind. 
 
 Geben Sie dann folgenden Befehl ein, um das Programm _MTUOC-PCorpus-rescorer.py_ auszuführen:
 
@@ -227,11 +227,11 @@ Geben Sie dann folgenden Befehl ein, um das Programm _MTUOC-PCorpus-rescorer.py_
 
 ![grafik](https://github.com/user-attachments/assets/f1eeeaef-3fbd-4502-9734-340bf5fd2f51)
 
-> Denken sie daran die in der Datei _requirements.txt _aufgeführten Module zu importieren `pip install -r requirements.txt` bzw. `pip3 install -r requirements.txt` - das kann in diesem Fall **länger**  dauern (bei mir waren es ca. 20 Minuten). 
-> Möglicherwiese kann es notwenig sein, den Befehl `pip3 install -r requirements.txt` zu verwenden
+> Denken sie daran die in der Datei _requirements.txt _aufgeführten Module zu importieren `pip install -r requirements.txt` bzw. `pip3 install -r requirements.txt` - das kann in diesem Fall **länger** dauern (bei mir waren es ca. 20 Minuten). 
+> Wahrscheinlich ist es sinnvoll, den Befehl `pip3 install -r requirements.txt` zu verwenden
 
-`python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-de.txt -d medline-part-rescore-database.sqlite`
-`python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-it.txt -d medline-part-rescore-database.sqlite`
+* `python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-de.txt -d medline-part-rescore-database.sqlite`
+* `python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-it.txt -d medline-part-rescore-database.sqlite`
 
 Möglicherweise erhalten Sie einige Warnungen, die Sie jedoch ignorieren können.
 Sobald der Vorgang abgeschlossen ist, wird die [SQLite](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-SQLite)-Datenbank _medline-part-rescore-database.sqlite_ erstellt, die alle Informationen enthält.
@@ -285,9 +285,10 @@ herunterladen und nach dem Entpacken die folgenden Schritte durchführen:
 Fügen Sie den Sätzen in jeder Sprache eine bestimmte Vorsilbe hinzu. Dieses Präfix muss, in unserem Beispiel, __label__ast für Asturisch und __label_es für Spanisch sein. Für weitere Sprachen würden wir das Gleiche tun. Unter Linux können wir jeder Zeile ein Präfix hinzufügen, indem wir Folgendes eingeben:
 
 `sed 's/^/__label__ast /' wikimedia.ast-es.ast > wikimedia-prefix-ast.txt`
+
 `sed 's/^/__label__ast /' wikimedia.ast-en.ast > wikimedia-prefix-ast.txt`
 
-Alternativ können wir auch das Skript addPrefix.py verwenden, das mit MTUOC-PCorpus-rescorer verteilt wird, indem wir Folgendes eingeben
+Alternativ können Sie auch das Skript addPrefix.py verwenden, das mit MTUOC-PCorpus-rescorer verteilt wird, indem wir Folgendes eingeben:
 `python3 addPrefix.py wikimedia.ast-en.ast wikimedia-prefix-ast.txt ast`
 `python3 addPrefix.py wikimedia.ast-es.es wikimedia-prefix-es.txt es`
 
