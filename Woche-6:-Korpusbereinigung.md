@@ -263,13 +263,15 @@ options:
                         The output file containing the parallel corpus.
 
 ```
-Wenn wir nur die Segmente erhalten wollen, die Englisch als Ausgangssprache und Deutsch bzw. Italienisch als Zielsprache haben und die mit einer Konfidenz von 0,75 für die Spracherkennung übersetzungsäquivalent sind, schreiben wir:
+Wenn Sie nur die Segmente erhalten wollen, die Englisch als Ausgangssprache und Deutsch bzw. Italienisch als Zielsprache haben und die mit einer Konfidenz von 0,75 für die Spracherkennung übersetzungsäquivalent sind, schreiben Sie:
 
-`python3 MTUOC-PCorpus-selector.py -d medline-part-rescore-database.sqlite --sl en --sldc 0.75 --tl de --tldc 0.75 -m 0.75 -o medline-part-rescored-de.txt`
-`python3 MTUOC-PCorpus-selector.py -d medline-part-rescore-database.sqlite --sl en --sldc 0.75 --tl it --tldc 0.75 -m 0.75 -o medline-part-rescored-it.txt`
+* `python3 MTUOC-PCorpus-selector.py -d medline-part-rescore-database.sqlite --sl en --sldc 0.75 --tl de --tldc 0.75 -m 0.75 -o medline-part-rescored-de.txt`
+
+* `python3 MTUOC-PCorpus-selector.py -d medline-part-rescore-database.sqlite --sl en --sldc 0.75 --tl it --tldc 0.75 -m 0.75 -o medline-part-rescored-it.txt`
+
 Das Programm zeigt die Anzahl der resultierenden Segmente in der Ausgabe an (für Deutsch z.B. 35) und erstellt die Ausgabedatei _medline-part-rescored-de.txt_ oder _medline-part-rescored-it.txt_.    
 
-> Aufgbe 5 - optional:  Schauen Sie sich die Ausgabedatei _medline-part-rescored-de.txt_ oder _medline-part-rescored-it.txt_ an und prüfen Sie ob es sich tatsächlich um _Übersetzungsequivalente_ handelt. Laden Sie Ihre _medline-part-rescored-de.txt_ oder _medline-part-rescored-it.txt_ dateien Dateien mit den "echten" Überstezungen auf Moodle hoch.
+> Aufgbe 5 - optional:  Schauen Sie sich die Ausgabedatei _medline-part-rescored-de.txt_ oder _medline-part-rescored-it.txt_ an und prüfen Sie ob es sich tatsächlich um _Übersetzungsequivalente_ handelt. Laden Sie Ihre _medline-part-rescored-de.txt_ oder _medline-part-rescored-it.txt_ Dateien mit den "echten" Überstezungen [unter Aufgabe 5 auf Moodle hoch.](https://moodle.zhaw.ch/mod/assign/view.php?id=1473873).
 
 
 ## 5. Training eines Spracherkennungsmodells - nicht zu bearbeiten 
