@@ -55,7 +55,7 @@
 - [Woche 6: 1. Einführung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-6:-Korpusbereinigung#1-einf%C3%BChrung)
 - [Woche 6: 2. empfohlene Lektüre](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-6:-Korpusbereinigung#2-empfohlene-lekt%C3%BCre)
 - [Woche 6: 3. Koprusbereinigung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-6:-Korpusbereinigung#2-empfohlene-lekt%C3%BCre)
-- [Woche 6: 4. Re-scoring](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-6:-Korpusbereinigung#4-korpus-re-scoring)
+- [Woche 6: 4. Korpus-Re-Scoring](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-6:-Korpusbereinigung#4-korpus-re-scoring)
 
 ## Tipps & Tricks
 - [Woche 1: Tipps & Tricks](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-1:-Tipps-und-Tricks)
