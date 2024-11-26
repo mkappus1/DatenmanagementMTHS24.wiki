@@ -237,8 +237,9 @@ Geben Sie dann folgenden Befehl ein, um das Programm _MTUOC-PCorpus-rescorer.py_
 > Denken sie daran die in der Datei _requirements.txt _aufgeführten Module zu importieren `pip install -r requirements.txt` bzw. `pip3 install -r requirements.txt` - das kann in diesem Fall **länger** dauern (bei mir waren es ca. 20 Minuten). 
 > Wahrscheinlich ist es sinnvoll, den Befehl `pip3 install -r requirements.txt` zu verwenden
 
-* `python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-de.txt -d medline-part-rescore-database.sqlite`
-* `python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-it.txt -d medline-part-rescore-database.sqlite`
+* `python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-de-neu.txt -d medline-part-rescore-database.sqlite`
+• `python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-it-neu.txt -d medline-part-rescore-database.sqlite`
+
 
 Möglicherweise erhalten Sie einige Warnungen, die Sie jedoch ignorieren können.
 Sobald der Vorgang abgeschlossen ist, wird die [SQLite](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-SQLite)-Datenbank _medline-part-rescore-database.sqlite_ erstellt, die alle Informationen enthält.
