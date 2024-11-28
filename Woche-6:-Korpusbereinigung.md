@@ -206,7 +206,7 @@ Die Spracherkennung ist bei kurzen Segmenten oft nicht zuverlässig, und wir kö
 
 ## 4. Korpus-Re-Scoring
 
-> Bitte lesen Sie diesen Abschnitt (_4. Korpus-Re-Scoring_) aufmekrsam durch. Nach Möglichkeit sollten Sie die Skripte und Porzesse auch durchfüren, es kann jedoch sein, dass einzelne Schritte mehr Zeit ins Anspruch nehmen als die Übungen in den voherigen Abschnitten. 
+> Bitte lesen Sie diesen Abschnitt (_4. Korpus-Re-Scoring_) aufmerksam durch. Nach Möglichkeit sollten Sie die Skripte und Prozesse auch durchführen, es kann jedoch sein, dass einzelne Schritte mehr Zeit ins Anspruch nehmen als die Übungen in den vorherigen Abschnitten. 
 
 Im vorherigen Abschnitt haben wir eine Reihe von Bereinigungsoperationen für parallele Korpora gesehen. Unter anderem gibt es die Möglichkeit, die Sprachen der Segmente zu überprüfen, um sicherzustellen, dass es sich um die richtigen Sprachen handelt. Aber bei keinem dieser Vorgänge wird überprüft, ob das ursprüngliche Segment und das übersetzte Segment wirklich übersetzungsgleich sind. Es ist möglich, dass die Sprachen des Ausgangs- und des Zielsegments zwar korrekt sind, die beiden Segmente aber keine Übersetzungsäquivalente darstellen.
 
