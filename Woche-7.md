@@ -1,39 +1,38 @@
-[Zum Inhalt springen](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-7.-Preprocesamiento-de-corpus-paralelos-para-el-entrenamiento-de-motores-de-traducci%C3%B3n-autom%C3%A1tica-neuronal.#start-of-content)   
+
  
 
 
  
 Woche 7. Vorverarbeitung paralleler Korpora für das Training neuronaler Maschinenübersetzungssysteme.
 
-1. einleitung
+### 1. Einleitung
 In dieser Woche werden wir uns mit den verschiedenen Schritten der Korpusvorverarbeitung für das Training von statistischen und neuronalen maschinellen Übersetzungssystemen beschäftigen. Obwohl der Schwerpunkt des Seminars auf neuronalen Maschinen liegt, gibt es einige Vorverarbeitungsschritte, die für beide Arten von Systemen gleich sind.
-Ein wichtiger Aspekt, den du beachten solltest, ist, dass die Vorverarbeitung nicht einzigartig ist und dass du aus einer Vielzahl von Optionen wählen kannst, indem du einige der Schritte nach deinen Bedürfnissen ausführst.
-In den Materialien dieser Woche gibt es einen theoretischen Teil, den du sorgfältig lesen und befolgen solltest, um den praktischen Teil zu verstehen.
-2. Empfohlene Lektüre
+Ein wichtiger Aspekt, den Sie beachten sollten, ist, dass die Vorverarbeitung nicht einzigartig ist und dass man aus einer Vielzahl von Optionen wählen kann´, indem man einige der Schritte nach eigenen Bedürfnissen anpasst und ausführt.
+In den Materialien dieser Woche gibt es einen theoretischen Teil, den Sie sorgfältig lesen und befolgen sollten, um den praktischen Teil zu verstehen.
+### 2. Empfohlene Lektüre
 In dieser Woche empfehle ich dir die Lektüre von Sentencepiece, einem der am weitesten verbreiteten Algorithmen zur Korpusvorverarbeitung für das Training neuronaler Maschinenübersetzungssysteme.
 [Kudo, T., & Richardson, J. (2018).](https://aclanthology.org/D18-2012/) [SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing.](https://aclanthology.org/D18-2012/) [In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing: System Demonstrations (S. 66-71).](https://aclanthology.org/D18-2012/)
-3. Allgemeine Vorverarbeitungsschritte
-3.1 Tokenisierung
+###3. Allgemeine Vorverarbeitungsschritte
+####3.1 Tokenisierung
 Die Tokenisierung besteht darin, den Eingabetext in lexikalische Einheiten zu zerlegen.
 Das MTUOC-Projekt bietet Tokenisierer für mehrere Sprachen an:
-Aragonesisch (arg)
-Asturisch (ast)
-Katalanisch (cat)
-Deutsch (deu)
-Englisch (eng)
-Französisch (fra)
-Galicisch (gal)
-Kroatisch (hrv)
-Italienisch (ita)
-Portugiesisch (por)
-Russisch (rus)
-Sardisch (srd)
-Spanisch (spa)
+* Aragonesisch (arg)
+* Asturisch (ast)
+* Katalanisch (cat)
+* Deutsch (deu)
+* Englisch (eng)
+* Französisch (fra)
+* Galicisch (gal)
+* Kroatisch (hrv)
+* Italienisch (ita)
+* Portugiesisch (por)
+* Russisch (rus)
+* Sardisch (srd)
+* Spanisch (spa)
 Es gibt auch einen generischen Tokenisierer (gen), der für andere Sprachen verwendet werden kann, bis ein spezifischer Tokenisierer entwickelt wird.
-Außerdem bietet es einen Pseudo-Tokenisierer für Chinesisch (zho-pseudo), der einfach alle Zeichen in der Datei durch Leerzeichen trennt.
-Bietet einen chinesischen Tokenisierer, der auf der jieba-Bibliothek basiert (zho_jieba).
-Bietet einen japanischen Tokenisierer, der auf der fugashi-Bibliothek basiert (jap_fugashi)
-Die Tokenisierer des MTUOC-Projekts können heruntergeladen werden von: https://github.com/mtuoc/MTUOC-tokenizers
+Ausserdem bietet es einen Pseudo-Tokenisierer für Chinesisch (zho-pseudo), der einfach alle Zeichen in der Datei durch Leerzeichen trennt.
+
+Die Tokenisierer des MTUOC-Projekts können heruntergeladen werden von: `https://github.com/mtuoc/MTUOC-tokenizers`
 Obwohl Tokenisierer normalerweise in Bash-Skripten verwendet werden, können sie auch direkt im Terminal benutzt werden.
 Wir können einen Satz tokenisieren, indem wir
 echo „Sie sind die besten Schüler des Lehrers.“ | python3 MTUOC_tokenizer_eng.py
@@ -47,14 +46,7 @@ Das Ergebnis ist:
 Sie sind die besten Schüler des Lehrers.
 Du kannst diese Operation auch für eine ganze Datei durchführen:
 python3 MTUOC_tokenizer_eng.py detokenize < input.txt > output.txt
-Der chinesische Pseudotokenizer macht Folgendes:
-echo „澤東思想、馬克思主義可戰 勝新冠肺炎？中共狂灌輸中小學生“ | python3 MTUOC_tokenizer_zho_pseudo.py tokenize
-und gibt zurück:
-毛 澤 東 思 想 、 馬 克 思 主 義 可 戰 勝 新 冠 肺 肺 炎 ？ 中 共 狂 灌 輸 中 小 學 生 輸 小 學 生 生
-Für Chinesisch bietet MTUOC auch einen Tokenizer an, der auf der Python-Bibliothek jieba basiert: MTUOC_tokenizer_zho_jieba.py
-echo „毛澤東思想、馬克思主 義可戰 勝新冠肺炎？中共狂灌輸中小學生“ | python3 MTUOC_tokenizer_zho-jieba.py tokenize
-was zurückgibt:
-毛澤東思想 、 馬克思 主 義可戰 義可戰 勝新冠 勝新冠 肺炎 ？ 中共 狂 灌輸 中小學生
+
 In der aktuellen Version sind verschiedene Tokenize- und Detokenize-Modi verfügbar:
 tokenize / detokenize: normale Tokenisierung und Detokenisierung, wie in den Beispielen oben dargestellt.
 tokenize_j / detokenize_j: Tokenisierung mit Joiner-Flags und die entsprechende Detokenisierung:
@@ -74,57 +66,57 @@ L' àvia ▁ha ▁guanyat ▁1 4 5 . 7 5 6 ▁euros ▁a ▁la ▁Loteria .
 3.2 Truecasing
 Bei der Getrennt- und Zusammenschreibung werden jedem Token die Groß- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Großschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
 Es ist wichtig, daran zu denken, dass die Groß- und Kleinschreibung nur für Sprachen sinnvoll ist, die Groß- und Kleinbuchstaben haben. Nur Sprachen, die die folgenden Alphabete verwenden, haben Groß- und Kleinbuchstaben:
-Armenisch
-Kyrillisch
-Griechisch
-Latein
+* Armenisch
+* Kyrillisch
+* Griechisch
+* Latein
 Daher wird bei den folgenden Sprachen NICHT zwischen Groß- und Kleinschreibung unterschieden (Liste übersetzt von https://www.quora.com/Which-languages-have-no-capitalized-letter):
-Amharisch
-Arabisch
-Assamisch
-Aserbaidschanisch
-Brahui
-Balinesisch
-Baluchi
-Batak (Toba)
-Baybayin
-Bengalisch
-Bolen
-Birmanisch
-Chinesisch
-Georgisch
-Gujarati
-Gurmuji
-Hebräisch
-Hindi
-Japanisch
-Kannada oder Kannada
-Kashmiri
-Khmer
-Koreanisch
-Kurdisch
-Laotisch
-Lontara
-Malayalam
-Mittleres Brahmi
-Hass
-Paschtu
-Persisch
-Punjabi
-Sindhi
-Singhalesisch
-Sundanisch
-sylheti
-Tamilisch
-Telugu
-Thailändisch
-Tibetisch
-tigré
-Tigrinya
-tirhuta
-Urdu
-Uyghurisch
-Jiddisch
+* Amharisch
+* Arabisch
+* Assamisch
+* Aserbaidschanisch
+* Brahui
+* Balinesisch
+* Baluchi
+* Batak (Toba)
+* Baybayin
+* Bengalisch
+* Bolen
+* Birmanisch
+* Chinesisch
+* Georgisch
+* Gujarati
+* Gurmuji
+* Hebräisch
+* Hindi
+* Japanisch
+* Kannada oder Kannada
+* Kashmiri
+* Khmer
+* Koreanisch
+* Kurdisch
+* Laotisch
+* Lontara
+* Malayalam
+* Mittleres Brahmi
+* Hass
+* Paschtu
+* Persisch
+* Punjabi
+* Sindhi
+* Singhalesisch
+* Sundanisch
+* sylheti
+* Tamilisch
+* Telugu
+* Thailändisch
+* Tibetisch
+* tigré
+* Tigrinya
+* tirhuta
+* Urdu
+* Uyghurisch
+* Jiddisch
 Der Truecasing-Prozess wird normalerweise in zwei Schritten durchgeführt: das Training eines Truecasing-Modells und das Truecasing des Korpus oder Satzes. Das MTUOC-Projekt stellt Programme sowohl für das Training des Modells als auch für das Truecasing zur Verfügung. Wir werden diese Programme in den Skripten zur Vorverarbeitung des Korpus verwenden.
 Wenn wir zum Beispiel einen Satz haben wie:
 Der Frühling wird bald in Barcelona ankommen (wobei aus stilistischen Gründen der erste Buchstabe groß geschrieben wurde). Der entsprechende Satz mit richtiger Großschreibung lautet:
@@ -132,7 +124,7 @@ Der Frühling wird bald in Barcelona ankommen.
 Das Gegenteil davon ist die Getrenntschreibung, bei der in der Regel nur das erste Wort des Satzes großgeschrieben wird (wenn die orthotypografischen Regeln der betreffenden Sprache dies erfordern). Es ist jedoch sehr wichtig zu beachten, dass die Regeln für die Großschreibung von der jeweiligen Sprache abhängen. Im Deutschen werden zum Beispiel alle Substantive mit dem ersten Buchstaben großgeschrieben, während dies im Spanischen nur bei Eigennamen der Fall ist.
 Das Verfahren der Großschreibung ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die SentencePiece verwenden (ein Algorithmus, auf den wir später noch eingehen werden), ist die Groß-/Kleinschreibung optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Groß- und Kleinbuchstaben zu verarbeiten.
 Es ist wichtig, dass wir die Groß- und Kleinschreibung sowohl auf den Trainingskorpus anwenden, bevor wir das System trainieren, als auch, wenn das trainierte System läuft, um den Eingabesatz für das System zu korrigieren und den übersetzten Ausgabesatz zu entzerren.
-3.3 Behandlung von numerischen Ausdrücken
+#### 3.3 Behandlung von numerischen Ausdrücken
 Numerische Ausdrücke müssen sowohl in statistischen als auch in neuronalen Systemen besonders behandelt werden. Es ist zu bedenken, dass es eine unendliche Anzahl verschiedener numerischer Ausdrücke gibt, so dass es unmöglich wäre, die Übersetzung jedes einzelnen zu lernen. Die Strategie für die Verarbeitung numerischer Ausdrücke ist für statistische und neuronale Systeme unterschiedlich:
 Statistische Systeme: Numerische Ausdrücke werden in den Trainingskorpora und in den vom System zu übersetzenden Sätzen durch einen Code (@NUM@) ersetzt und in den übersetzten Sätzen wiederhergestellt.
 Neuronale Systeme: Ziffern werden im Trainingskorpus und in den zu übersetzenden Sätzen durch Leerzeichen von numerischen Ausdrücken getrennt. Die Leerzeichen zwischen den Ziffern werden entfernt, wenn eine Übersetzung empfangen wird.
@@ -140,8 +132,8 @@ Neuronale Systeme: Ziffern werden im Trainingskorpus und in den zu übersetzende
 Diese beiden Elemente, E-Mails und URLs, sind in der Regel nicht übersetzbar und erfordern eine besondere Behandlung. Sie werden normalerweise sowohl im Trainingskorpus als auch im zu übersetzenden Satz durch Codes ersetzt und nach der Übersetzung des Satzes durch die entsprechenden Originale wiederhergestellt:
 Ersetzen von E-Mails durch einen Code (standardmäßig @EMAIL@).
 Ersetzen von URLs durch einen Code (standardmäßig @URL@).
-3.5. Unterwörter
-3.5.a. Einführung
+#### 3.5. Unterwörter
+#####3.5.a. Einführung
 Frühe neuronale Systeme hatten ein großes Problem mit der Erweiterung des Wortschatzes, d.h. mit der Anzahl der verschiedenen Wörter (eigentlich Formen, d.h. flektierte Wörter), die sie übersetzen konnten. Da jedes Wort (eigentlich eine Form) zu einem Vektor wird und das System mit diesen Vektoren arbeitet, war die Anzahl der Wörter endlich. Wenn die Zahl der möglichen Wörter zu groß war, benötigte das System zu viel Speicherplatz, und wenn sie klein war, war die Zahl der unbekannten Wörter zu groß.
 Bei diesen Systemen kam es oft vor, dass ein Satz wie „Ich habe meine Ferien in Spanien verbracht“ in einem System, das „Spanien“ nicht im Wörterbuch hatte, aber z. B. „Frankreich“, als „Ich habe meine Ferien in Frankreich verbracht“ übersetzt wurde. Eine Strategie bestand darin, die unbekannten Wörter durch eine Markierung zu ersetzen, z. B. <unk>, so dass der Ausgangssatz „Ich habe meine Ferien in <unk> verbracht“ lautete, was mit „Ich habe meine Ferien in <unk> verbracht“ übersetzt wurde. Sobald die Übersetzung feststand, wurde das Original des unbekannten Wortes gesucht und in die Übersetzung eingesetzt, entweder direkt, was zu „Ich habe meine Ferien in Spanien verbracht“ führte, oder durch Nachschlagen in einem Wörterbuch, das, wenn es das Wort Spanien-Spanien enthielt, die richtige Übersetzung ergab: „Ich habe meine Ferien in Spanien verbracht“.
 Seit ein paar Jahren besteht die am weitesten verbreitete Strategie zur Lösung des Problems des begrenzten Wortschatzes darin, mit Teilwörtern, also mit Wortfragmenten, zu arbeiten. Auf diese Weise werden die häufigsten Wörter (eigentlich Formen) in ihrer Gesamtheit verwendet, aber die weniger häufigen werden in häufige Brocken zerlegt. Auf diese Weise können alle Wörter entweder als Ganzes oder in Fragmenten dargestellt werden. Das System übersetzt Wörter und Teilwörter, was zu einer Übersetzung mit Wörtern und Teilwörtern führt. Am Ende des Prozesses werden die Teile der übersetzten Teilwörter zusammengefügt.
