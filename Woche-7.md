@@ -1,0 +1,362 @@
+[Zum Inhalt springen](https://github.com/mtuoc/seminario_online_TAN/wiki/Semana-7.-Preprocesamiento-de-corpus-paralelos-para-el-entrenamiento-de-motores-de-traducci%C3%B3n-autom%C3%A1tica-neuronal.#start-of-content)   
+ 
+
+
+ 
+Woche 7. Vorverarbeitung paralleler Korpora für das Training neuronaler Maschinenübersetzungssysteme.
+
+1. einleitung
+In dieser Woche werden wir uns mit den verschiedenen Schritten der Korpusvorverarbeitung für das Training von statistischen und neuronalen maschinellen Übersetzungssystemen beschäftigen. Obwohl der Schwerpunkt des Seminars auf neuronalen Maschinen liegt, gibt es einige Vorverarbeitungsschritte, die für beide Arten von Systemen gleich sind.
+Ein wichtiger Aspekt, den du beachten solltest, ist, dass die Vorverarbeitung nicht einzigartig ist und dass du aus einer Vielzahl von Optionen wählen kannst, indem du einige der Schritte nach deinen Bedürfnissen ausführst.
+In den Materialien dieser Woche gibt es einen theoretischen Teil, den du sorgfältig lesen und befolgen solltest, um den praktischen Teil zu verstehen.
+2. Empfohlene Lektüre
+In dieser Woche empfehle ich dir die Lektüre von Sentencepiece, einem der am weitesten verbreiteten Algorithmen zur Korpusvorverarbeitung für das Training neuronaler Maschinenübersetzungssysteme.
+[Kudo, T., & Richardson, J. (2018).](https://aclanthology.org/D18-2012/) [SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing.](https://aclanthology.org/D18-2012/) [In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing: System Demonstrations (S. 66-71).](https://aclanthology.org/D18-2012/)
+3. Allgemeine Vorverarbeitungsschritte
+3.1 Tokenisierung
+Die Tokenisierung besteht darin, den Eingabetext in lexikalische Einheiten zu zerlegen.
+Das MTUOC-Projekt bietet Tokenisierer für mehrere Sprachen an:
+Aragonesisch (arg)
+Asturisch (ast)
+Katalanisch (cat)
+Deutsch (deu)
+Englisch (eng)
+Französisch (fra)
+Galicisch (gal)
+Kroatisch (hrv)
+Italienisch (ita)
+Portugiesisch (por)
+Russisch (rus)
+Sardisch (srd)
+Spanisch (spa)
+Es gibt auch einen generischen Tokenisierer (gen), der für andere Sprachen verwendet werden kann, bis ein spezifischer Tokenisierer entwickelt wird.
+Außerdem bietet es einen Pseudo-Tokenisierer für Chinesisch (zho-pseudo), der einfach alle Zeichen in der Datei durch Leerzeichen trennt.
+Bietet einen chinesischen Tokenisierer, der auf der jieba-Bibliothek basiert (zho_jieba).
+Bietet einen japanischen Tokenisierer, der auf der fugashi-Bibliothek basiert (jap_fugashi)
+Die Tokenisierer des MTUOC-Projekts können heruntergeladen werden von: https://github.com/mtuoc/MTUOC-tokenizers
+Obwohl Tokenisierer normalerweise in Bash-Skripten verwendet werden, können sie auch direkt im Terminal benutzt werden.
+Wir können einen Satz tokenisieren, indem wir
+echo „Sie sind die besten Schüler des Lehrers.“ | python3 MTUOC_tokenizer_eng.py
+und wir erhalten:
+They 're the teacher 's best students .
+Wir können eine ganze Datei tokenisieren und sie an eine andere Datei senden, indem wir
+python3 MTUOC_tokenizer_eng.py < input.txt > output.txt
+Die Umkehrung von tokenize wird detokenize genannt:
+echo „Sie sind die besten Schüler des Lehrers .“ | python3 MTUOC_tokenizer_eng.py detokenize
+Das Ergebnis ist:
+Sie sind die besten Schüler des Lehrers.
+Du kannst diese Operation auch für eine ganze Datei durchführen:
+python3 MTUOC_tokenizer_eng.py detokenize < input.txt > output.txt
+Der chinesische Pseudotokenizer macht Folgendes:
+echo „澤東思想、馬克思主義可戰 勝新冠肺炎？中共狂灌輸中小學生“ | python3 MTUOC_tokenizer_zho_pseudo.py tokenize
+und gibt zurück:
+毛 澤 東 思 想 、 馬 克 思 主 義 可 戰 勝 新 冠 肺 肺 炎 ？ 中 共 狂 灌 輸 中 小 學 生 輸 小 學 生 生
+Für Chinesisch bietet MTUOC auch einen Tokenizer an, der auf der Python-Bibliothek jieba basiert: MTUOC_tokenizer_zho_jieba.py
+echo „毛澤東思想、馬克思主 義可戰 勝新冠肺炎？中共狂灌輸中小學生“ | python3 MTUOC_tokenizer_zho-jieba.py tokenize
+was zurückgibt:
+毛澤東思想 、 馬克思 主 義可戰 義可戰 勝新冠 勝新冠 肺炎 ？ 中共 狂 灌輸 中小學生
+In der aktuellen Version sind verschiedene Tokenize- und Detokenize-Modi verfügbar:
+tokenize / detokenize: normale Tokenisierung und Detokenisierung, wie in den Beispielen oben dargestellt.
+tokenize_j / detokenize_j: Tokenisierung mit Joiner-Flags und die entsprechende Detokenisierung:
+echo „Sie sind die besten Schüler des Lehrers.“ | python3 MTUOC_tokenizer_eng.py tokenize_j
+Sie ￭ sind die besten Schüler ￭ des Lehrers ￭.
+echo „Sie ￭ sind die besten Schüler ￭ des Lehrers ￭.“ | python3 MTUOC_tokenizer_eng.py detokenize_j
+Sie sind die besten Schüler des Lehrers.
+Diese Tokenisierungsmarkierung erleichtert die anschließende Detokenisierung.
+tokenize_jn / detokenize_jn: Tokenisierung mit „Joiner“-Marken und die Trennung der Ziffern von numerischen Ausdrücken und die entsprechende Detokenisierung:
+echo „L'àvia ha guanyat 145.765 euros a la Loteria.“ | python3 MTUOC_tokenizer_cat.py tokenize_jn
+L'￭ àvia ha guanyat 1￭ 4￭ 5 ￭.￭ 7￭ 6￭ 5 euros a la Loteria ￭.
+echo „L'￭ àvia ha guanyat 1￭ 4￭ 5 ￭.￭ 7￭ 6￭ 5 euros a la Loteria ￭.“  | python3 MTUOC_tokenizer_cat.py detokenize_jn
+L'àvia ha guanyat 145.765 euros a la Loteria.
+tokenize_s/detokenizer_s/tokenize_sn/detokenize_sn: verwendet „Splitter“-Flags
+echo „L'àvia ha guanyat 145.756 euros a la Loteria.“ | python3 MTUOC_tokenizer_cat.py tokenize_sn
+L' àvia ▁ha ▁guanyat ▁1 4 5 . 7 5 6 ▁euros ▁a ▁la ▁Loteria .
+3.2 Truecasing
+Bei der Getrennt- und Zusammenschreibung werden jedem Token die Groß- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Großschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
+Es ist wichtig, daran zu denken, dass die Groß- und Kleinschreibung nur für Sprachen sinnvoll ist, die Groß- und Kleinbuchstaben haben. Nur Sprachen, die die folgenden Alphabete verwenden, haben Groß- und Kleinbuchstaben:
+Armenisch
+Kyrillisch
+Griechisch
+Latein
+Daher wird bei den folgenden Sprachen NICHT zwischen Groß- und Kleinschreibung unterschieden (Liste übersetzt von https://www.quora.com/Which-languages-have-no-capitalized-letter):
+Amharisch
+Arabisch
+Assamisch
+Aserbaidschanisch
+Brahui
+Balinesisch
+Baluchi
+Batak (Toba)
+Baybayin
+Bengalisch
+Bolen
+Birmanisch
+Chinesisch
+Georgisch
+Gujarati
+Gurmuji
+Hebräisch
+Hindi
+Japanisch
+Kannada oder Kannada
+Kashmiri
+Khmer
+Koreanisch
+Kurdisch
+Laotisch
+Lontara
+Malayalam
+Mittleres Brahmi
+Hass
+Paschtu
+Persisch
+Punjabi
+Sindhi
+Singhalesisch
+Sundanisch
+sylheti
+Tamilisch
+Telugu
+Thailändisch
+Tibetisch
+tigré
+Tigrinya
+tirhuta
+Urdu
+Uyghurisch
+Jiddisch
+Der Truecasing-Prozess wird normalerweise in zwei Schritten durchgeführt: das Training eines Truecasing-Modells und das Truecasing des Korpus oder Satzes. Das MTUOC-Projekt stellt Programme sowohl für das Training des Modells als auch für das Truecasing zur Verfügung. Wir werden diese Programme in den Skripten zur Vorverarbeitung des Korpus verwenden.
+Wenn wir zum Beispiel einen Satz haben wie:
+Der Frühling wird bald in Barcelona ankommen (wobei aus stilistischen Gründen der erste Buchstabe groß geschrieben wurde). Der entsprechende Satz mit richtiger Großschreibung lautet:
+Der Frühling wird bald in Barcelona ankommen.
+Das Gegenteil davon ist die Getrenntschreibung, bei der in der Regel nur das erste Wort des Satzes großgeschrieben wird (wenn die orthotypografischen Regeln der betreffenden Sprache dies erfordern). Es ist jedoch sehr wichtig zu beachten, dass die Regeln für die Großschreibung von der jeweiligen Sprache abhängen. Im Deutschen werden zum Beispiel alle Substantive mit dem ersten Buchstaben großgeschrieben, während dies im Spanischen nur bei Eigennamen der Fall ist.
+Das Verfahren der Großschreibung ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die SentencePiece verwenden (ein Algorithmus, auf den wir später noch eingehen werden), ist die Groß-/Kleinschreibung optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Groß- und Kleinbuchstaben zu verarbeiten.
+Es ist wichtig, dass wir die Groß- und Kleinschreibung sowohl auf den Trainingskorpus anwenden, bevor wir das System trainieren, als auch, wenn das trainierte System läuft, um den Eingabesatz für das System zu korrigieren und den übersetzten Ausgabesatz zu entzerren.
+3.3 Behandlung von numerischen Ausdrücken
+Numerische Ausdrücke müssen sowohl in statistischen als auch in neuronalen Systemen besonders behandelt werden. Es ist zu bedenken, dass es eine unendliche Anzahl verschiedener numerischer Ausdrücke gibt, so dass es unmöglich wäre, die Übersetzung jedes einzelnen zu lernen. Die Strategie für die Verarbeitung numerischer Ausdrücke ist für statistische und neuronale Systeme unterschiedlich:
+Statistische Systeme: Numerische Ausdrücke werden in den Trainingskorpora und in den vom System zu übersetzenden Sätzen durch einen Code (@NUM@) ersetzt und in den übersetzten Sätzen wiederhergestellt.
+Neuronale Systeme: Ziffern werden im Trainingskorpus und in den zu übersetzenden Sätzen durch Leerzeichen von numerischen Ausdrücken getrennt. Die Leerzeichen zwischen den Ziffern werden entfernt, wenn eine Übersetzung empfangen wird.
+3.4. verarbeitung von e-mails und URLs
+Diese beiden Elemente, E-Mails und URLs, sind in der Regel nicht übersetzbar und erfordern eine besondere Behandlung. Sie werden normalerweise sowohl im Trainingskorpus als auch im zu übersetzenden Satz durch Codes ersetzt und nach der Übersetzung des Satzes durch die entsprechenden Originale wiederhergestellt:
+Ersetzen von E-Mails durch einen Code (standardmäßig @EMAIL@).
+Ersetzen von URLs durch einen Code (standardmäßig @URL@).
+3.5. Unterwörter
+3.5.a. Einführung
+Frühe neuronale Systeme hatten ein großes Problem mit der Erweiterung des Wortschatzes, d.h. mit der Anzahl der verschiedenen Wörter (eigentlich Formen, d.h. flektierte Wörter), die sie übersetzen konnten. Da jedes Wort (eigentlich eine Form) zu einem Vektor wird und das System mit diesen Vektoren arbeitet, war die Anzahl der Wörter endlich. Wenn die Zahl der möglichen Wörter zu groß war, benötigte das System zu viel Speicherplatz, und wenn sie klein war, war die Zahl der unbekannten Wörter zu groß.
+Bei diesen Systemen kam es oft vor, dass ein Satz wie „Ich habe meine Ferien in Spanien verbracht“ in einem System, das „Spanien“ nicht im Wörterbuch hatte, aber z. B. „Frankreich“, als „Ich habe meine Ferien in Frankreich verbracht“ übersetzt wurde. Eine Strategie bestand darin, die unbekannten Wörter durch eine Markierung zu ersetzen, z. B. <unk>, so dass der Ausgangssatz „Ich habe meine Ferien in <unk> verbracht“ lautete, was mit „Ich habe meine Ferien in <unk> verbracht“ übersetzt wurde. Sobald die Übersetzung feststand, wurde das Original des unbekannten Wortes gesucht und in die Übersetzung eingesetzt, entweder direkt, was zu „Ich habe meine Ferien in Spanien verbracht“ führte, oder durch Nachschlagen in einem Wörterbuch, das, wenn es das Wort Spanien-Spanien enthielt, die richtige Übersetzung ergab: „Ich habe meine Ferien in Spanien verbracht“.
+Seit ein paar Jahren besteht die am weitesten verbreitete Strategie zur Lösung des Problems des begrenzten Wortschatzes darin, mit Teilwörtern, also mit Wortfragmenten, zu arbeiten. Auf diese Weise werden die häufigsten Wörter (eigentlich Formen) in ihrer Gesamtheit verwendet, aber die weniger häufigen werden in häufige Brocken zerlegt. Auf diese Weise können alle Wörter entweder als Ganzes oder in Fragmenten dargestellt werden. Das System übersetzt Wörter und Teilwörter, was zu einer Übersetzung mit Wörtern und Teilwörtern führt. Am Ende des Prozesses werden die Teile der übersetzten Teilwörter zusammengefügt.
+In diesem Abschnitt werden wir uns zwei der Algorithmen ansehen, die für die Berechnung und Verwendung von Teilwörtern verwendet werden: subword-nmt und sentencepiece. Wie wir später noch sehen werden, geht sentencepiece über die Berechnung und Verwendung von Teilwörtern hinaus und zielt darauf ab, ein unüberwachter universeller Tokenisierer und Detokenisierer zu sein.
+3.1.5.b. subword-nmt
+Alle Details zu diesem Algorithmus findest du auf Github: [https://github.com/rsennrich/subword-nmt](https://github.com/rsennrich/subword-nmt%C2%A0)
+Es könnte auch interessant sein, den Artikel zu lesen:
+[Sennrich, R., Haddow, B., & Birke, A. (2015).](https://arxiv.org/abs/1508.07909) [Neuronale maschinelle Übersetzung von seltenen Wörtern mit Teilworteinheiten. arXiv preprint arXiv:1508.07909.](https://arxiv.org/abs/1508.07909)
+Um subword-nmt zu verwenden, musst du es installieren:
+sudo pip3 install subword-nmt
+Dann können wir es benutzen, indem wir zuerst das trainierte Modell trainieren und dann anwenden (das brauchst du jetzt nicht zu tun, da wir es im praktischen Teil mit Skripten machen werden.
+subword-nmt learn-bpe -s {num_operations} < {train_file} > {codes_file}
+subword-nmt apply-bpe -c {codes_file} < {test_file} > {out_file}
+Zum Beispiel für den Satz
+Die Türkei diskriminiert die Pharmahersteller in der EU, indem sie sie zwingt, ihre Produktion dorthin zu verlagern.
+Wenn diskriminieren ein seltenes Wort im Korpus ist, würde der Algorithmus folgendes ergeben:
+Die Türkei diskriminiert die Pharmaproduzenten in der EU, indem sie sie zwingt, ihre Produktion dorthin zu verlagern.
+Wie wir sehen, wurden die weniger häufigen Wörter mit Hilfe des @@-Symbols aufgeteilt. Die ursprüngliche Segmentierung kann mit einer einfachen Ersetzung wiederhergestellt werden:
+sed -r 's/(@@ )|(@@ ?$)//g'
+Wenn wir also tun:
+echo „Die Türkei diskrimin@@ atiert EU-Pharmaproduzenten, indem sie sie zwingt, ihre Produktion dorthin zu verlagern.“ | sed -r 's/(@@ )|(@@ ?$)//g'
+Wir erhalten
+Die Türkei diskriminiert die Pharmaproduzenten in der EU, indem sie sie zwingt, ihre Produktion dorthin zu verlagern.
+Es ist interessant, den Abschnitt „BEST PRACTICE ADVICE FOR BYTE PAIR ENCODING IN NMT“ im [Github des Projekts](https://github.com/rsennrich/subword-nmt) zu lesen. Es sollte daran erinnert werden, dass als Standardpraxis Unterworteinheiten berechnet werden:
+für Sprachen, die dasselbe Alphabet verwenden: gleichzeitig (d. h. durch Verkettung der Korpora) für die Ausgangs- und die Zielsprache.
+für Sprachen, die nicht dasselbe Alphabet verwenden: für jede Sprache separat.
+Wichtig ist auch, dass bei der Verwendung von subword-nmt die Korpora tokenisiert und truecased werden müssen.
+3.5.c. sentencepiece
+Alle Details zu sentencepiece findest du auf Github: https://github.com/google/sentencepiece
+Um sentencepiece auf deinem Computer zu installieren, musst du die folgenden Schritte ausführen:
+sudo apt-get install cmake build-essential pkg-config libgoogle-perftools-dev
+git clone https://github.com/google/sentencepiece.git
+cd sentencepiece
+mkdir build
+cd build
+cmake ..
+make -j $(nproc)
+sudo make install
+sudo ldconfig -v
+sudo pip3 install sentencepiece
+Wichtig zu wissen ist, dass sentencepiece ein unüberwachter Tokenisierer und Detokenisierer ist und sowohl als Algorithmus zur Berechnung und Anwendung von Teilwörtern als auch als einzelner Korpusprozessor verwendet werden kann, der weder Tokenisierung noch Truecasing benötigt. Wie die Autoren sagen:
+SentencePiece ermöglicht es uns, ein reines End-to-End-System zu entwickeln, das nicht von sprachspezifischen Vor- und Nachbearbeitungen abhängig ist. *
+Es liegt also in unserem Ermessen, ob wir uns für:
+Tokenisierung und Truecasing vor der Anwendung von SentencePiece.
+Nur sentencepiece verwenden.
+Obwohl es keine allgemeingültige Regel gibt, um sich für die eine oder andere Option zu entscheiden, hier ein paar Tipps:
+Wenn die zu übersetzenden Texte sehr frei in der Verwendung von großgeschriebenen Sätzen sind (z. B. in Literatur, in der Kapitelüberschriften großgeschrieben werden können), ist es besser, sich für Tokenisierung, Truecase und Sentencing zu entscheiden.
+In Fällen, in denen die Verwendung von großgeschriebenen Wörtern oder Sätzen auf einige wenige, sich wiederholende Fälle beschränkt ist (z. B. in offiziellen Zeitungstexten der Regierung), ist es besser, nur sentencepiece zu verwenden.
+Wir können sentencepiece auf den tokenisierten und True-Case-Korpus anwenden, indem wir Folgendes tun (du brauchst diese Befehle nicht zu wiederholen):
+spm_train --input=corpus.true.en --model_prefix=spmodel-de --vocab_size=32000 --character_coverage=1.0 --model_type=bpe spm_encode --model=spmodel-en.model --output_format=piece <corpus100K.true.en> corpus.sp.en
+Und wir beobachten die Ergebnisse:
+▁the ▁us ▁liebt ▁ly n ch ings ▁, ▁besonders ▁von ▁the ▁air ▁, ▁wissend ▁dass ▁sie ▁sind ▁more ▁powerful ▁powerful ▁than ▁principles ▁.
+Das Gleiche machen wir zum Beispiel für Katalanisch:
+spm_train --input=corpus.true.ca --model_prefix=spmodel-ca --vocab_size=32000 --character_coverage=1.0 --model_type=bpe
+spm_encode --model=spmodel-ca.model --output_format=piece <korpus100K.true.ca> corpus100K.SP.ca
+Und wir beobachten die Ergebnisse:
+▁un ▁radi òleg ▁o ▁un ▁altre ▁metge ▁estarà ▁disponible ▁per ▁a ▁ajuda ▁immediata ▁.
+Du kannst das Verfahren auch ohne Vorverarbeitung auf den Korpus anwenden, indem du Folgendes tust:
+spm_train --input=corpus100K.de --model_prefix=spmodel-de --vocab_size=32000 --character_coverage=1.0 --model_type=bpe
+spm_encode --model=spmodel-de.model --output_format=piece <korpus100K.de> corpus100K.SP.de
+▁Die ▁US ▁liebt ▁l yn ch ings , ▁besonders ▁von ▁der ▁Luft , ▁wissend, dass ▁they ▁are ▁are ▁more ▁powerful ▁powerful ▁than ▁principles .
+spm_train --input=corpus100K.ca --model_prefix=spmodel-ca --vocab_size=32000 --character_coverage=1.0 --model_type=bpe
+spm_encode --model=spmodel-ca.model --output_format=piece <korpus100K.ca> corpus100K.SP.ca
+▁Un ▁radi òleg ▁o ▁un ▁altre ▁metge ▁estarà ▁disponible ▁per ▁a ▁ajuda ▁immediata .
+Um einen Satz zu entschlüsseln, kannst du schreiben:
+echo „The ▁US ▁loves ▁l yn ch ings , ▁especially ▁from ▁the ▁air , ▁knowing ▁that ▁they ▁are ▁are ▁more ▁powerful ▁powerful ▁than ▁principles .“ | spm_decode --model spmodel-de.model --input_format=piece
+und wir erhalten:
+Die USA lieben Lynchmorde, besonders aus der Luft, denn sie wissen, dass sie mächtiger sind als Prinzipien.
+In sentencepiece wird das gleiche Kriterium normalerweise auf die Verkettung der Korpora von Ausgangs- und Zielsprache angewendet. Es ist zu beachten, dass in der Praxis Teilworteinheiten berechnet werden:
+für Sprachen, die dasselbe Alphabet verwenden: gleichzeitig (d. h. durch Verkettung der Korpora) für die Ausgangs- und die Zielsprache.
+für Sprachen, die nicht das gleiche Alphabet verwenden: für jede Sprache separat.
+3.6 Aufteilung des Korpus in train, val und eval
+Der parallele Trainingskorpus wird in drei Fragmente unterteilt:
+train: wird das Fragment sein, das zum Trainieren des Systems verwendet wird.
+val: Das ist das Fragment, das in jeder Iteration von train verwendet wird.
+eval: wird das Fragment sein, das verwendet wird, um das System nach dem Training zu bewerten.
+Wie wir später sehen werden, kann diese Trennung mit dem Preprocessing-Skript vorgenommen werden. Es ist sehr wichtig, dass es in diesen drei Sub-Korpora keine gemeinsamen Segmente gibt. Daher ist es sehr ratsam, die sich wiederholenden Segmente aus unserem Korpus zu entfernen (wie wir es in den vergangenen Wochen gelernt haben), bevor wir die Vorverarbeitungsschritte durchführen.
+4. MTUOC-Korpus-Vorverarbeitung
+Die Vorverarbeitung des Korpus wird mit MTUOC-corpus-preprocessing durchgeführt: https://github.com/mtuoc/MTUOC-corpus-preprocessing. Die Bedienung ist sehr einfach, denn wie wir sehen werden, handelt es sich um ein Programm, das über eine YAML-Datei konfiguriert wird. Doch bevor du das Programm nutzen kannst, musst du unbedingt die Voraussetzungen installieren, denen wir weiter unten einen Unterabschnitt widmen.
+4.1. voraussetzungen
+Zusätzlich zu den Voraussetzungen von MTUOC-corpus-preprocessing.py, die wir etwas später sehen werden, benötigt das Programm eine ganze Reihe von Hilfsprogrammen, die sich in einem Verzeichnis auf deinem Computer befinden müssen. Sie können sich in einem beliebigen Verzeichnis befinden, aber wenn du unter Linux arbeitest, empfehle ich dir, sie direkt im Stammverzeichnis des Systems abzulegen, und zwar in einem Verzeichnis namens MTUOC (d.h. in /MTUOC).
+Alle diese Hilfsprogramme findest du im Repository https://github.com/mtuoc/MTUOC. Die Programme, die in diesem Repository enthalten sind, haben Anforderungen in der Datei requierements.txt.
+Um dieses Verzeichnis in das Stammverzeichnis (/) zu verschieben, wenn du Linux verwendest, kannst du Folgendes tun
+git clone https://github.com/mtuoc/MTUOC.git
+sudo mv /MTUOC /
+Wenn du auf einem Mac arbeitest, kopiere vorher alle Dateien aus dem MacOs-Verzeichnis in das obere Verzeichnis, um die Linux-Binärdateien durch die Mac-Binärdateien zu ersetzen.
+Es ist außerdem wichtig, dass du die vollständige SentencePiece-Installation durchführst, wie unter https://github.com/google/sentencepiece beschrieben:
+Das Python-Modul SentencePiece bietet einen Python-Wrapper, der sowohl das Training als auch die Segmentierung von SentencePiece unterstützt. Du kannst das Python-Binärpaket von SentencePiece installieren mit.
+pip install sentencepiece Für weitere Details siehe [Python-Modul](https://github.com/google/sentencepiece/blob/master/python/README.md)
+Erstelle und installiere die SentencePiece Kommandozeilen-Tools aus dem C++-Quellcode Die folgenden Tools und Bibliotheken werden benötigt, um SentencePiece zu erstellen:
+[cmake](https://cmake.org/) C++11-Compiler [gperftools-Bibliothek](https://github.com/gperftools/gperftools) (optional, 10-40% Leistungsverbesserung kann erreicht werden) Unter Ubuntu können die Build-Tools mit apt-get installiert werden:
+% sudo apt-get install cmake build-essential pkg-config libgoogle-perftools-dev Dann kannst du die Kommandozeilentools wie folgt bauen und installieren.
+% git clone https://github.com/google/sentencepiece.git % cd sentencepiece % mkdir build % cd build % cmake ... % make -j $(nproc) % sudo make install % sudo ldconfig -v Unter OSX/macOS ersetze den letzten Befehl durch sudo update_dyld_shared_cache
+4.2 Vorverarbeitung des Korpus
+Die Korpusvorverarbeitung wird mit dem Programm MTUOC-corpus-preprocessing.py durchgeführt. Dieses Programm wird mit der Datei config-corpus-preprocessing.yaml konfiguriert. Die yaml-Dateien sind Textdateien. Öffne sie mit einem guten Texteditor und bearbeite die notwendigen Felder. In diesem ersten Preprocessing verwenden wir den Korpus corpus-medicina-eng-spa.txt, den du über diesen [Link](http://lpg.uoc.edu/seminarioTAN/semana_7/corpus-medicina-eng-spa.txt) herunterladen kannst. Dieser Korpus ist die Verkettung des [EMEA-Korpus](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/corpusEMEA-uniq-clean-eng-spa.txt) mit dem [alignierten Medline-Korpus und nach dem Rescoring](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/medline-rescored075-eng-spa.txt). Nachfolgend kopiere ich die Verkettungsdatei und schreibe fett, was du bearbeiten musst, und kursiv eine Erklärung zu jedem Feld
+MTUOC: /MTUOC
+Hier musst du nichts ändern, WENN du die Hilfskomponenten in diesem Verzeichnis abgelegt hast, wenn nicht, gib das Verzeichnis an.
+preprocess_type: sentencepiece
+#eines von smt sentencepiece sentencepiece subwordnmt
+Wir werden sentencepiece behalten
+VERBOSE: Wahr
+LOG_FILE: process.log
+DELETE_TEMP: Wahr
+corpus: corpus-medicine-eng-spa.txt
+from_train_val: False
+train_corpus: train-eng-spa.txt
+val_corpus: val-eng-spa.txt
+valsize: 5000
+evalsize: 5000
+SLcode3: eng
+SLcode2: en
+TLcode3: spa
+TLcode2: en
+SL_DICT: /MTUOC/eng.dict
+TL_DICT: /MTUOC/spa.dict
+#state None oder null.dict wenn kein Wortformwörterbuch für diese Sprachen verfügbar ist
+SL_TOKENIZER: MTUOC_tokenizer_eng.py
+TOKENIZE_SL: False
+TL_TOKENIZER: MTUOC_tokenizer_spa.py
+TOKENIZE_TL: False
+###PREPARATION
+REPLACE_EMAILS: Wahr
+EMAIL_CODE: „@EMAIL@“
+REPLACE_URLS: Wahr
+URL_CODE: „@URL@“
+TRAIN_SL_TRUECASER: Richtig
+TRAIN_SL_TRUECASER_MAXLINES: 10000000
+#-1 kein Limit
+TRUECASE_SL: Falsch
+SL_TC_MODEL: auto
+#if auto wird der Name tc.+SLcode2 sein
+TRAIN_TL_TRUECASER: Wahr
+TRAIN_TL_TRUECASER_MAXLINES: 10000000
+#-1 keine Begrenzung
+TRUECASE_TL: Falsch
+TL_TC_MODEL: auto
+#wenn auto wird der Name tc.+TLcode2 sein
+CLEAN: Falsch
+MIN_TOK: 1
+MAX_TOK: 80
+MIN_CHAR: 1
+MAX_CHAR: 1000
+#SENTENCE PIECE und SUBWORD NMT
+bos: 
+# oder Keine
+eos:
+# oder Keine
+JOIN_LANGUAGES: True
+WICHTIG: Wir setzen join_languages auf True, weil wir es in diesem Beispiel mit zwei Sprachen zu tun haben, die das gleiche Alphabet verwenden.
+SPLIT_DIGITS: Wahr
+VOCABULARY_THRESHOLD: 50
+#SMT
+REPLACE_NUM: False
+NUM_CODE: „@NUM@“
+#SATZSTÜCK
+CONTROL_SYMBOLS: „“
+USER_DEFINED_SYMBOLS: „@EMAIL@,@URL@,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,“ SP_MODEL_PREFIX: spmodel
+MODEL_TYPE: bpe
+#eines von unigram, bpe, char, word
+VOCAB_SIZE: 32000
+CHARACTER_COVERAGE: 1.0
+ZEICHEN_ABDECKUNG_SL: 1.0
+ZEICHEN_ABDECKUNG_TL: 1.0
+INPUT_SENTENCE_SIZE: 5000000
+#SUBWORD NMT
+LEARN_BPE: Wahr
+JOINER: „@@“
+#verwende eines von ￭ oder @@
+NUM_OPERATIONS: 85000
+APPLY_BPE: Wahr
+BPE_DROPOUT: Wahr
+BPE_DROPOUT_P: 0.1
+Es gibt viele Parameter, die wir nicht geändert haben, weil der Standardwert für uns schon in Ordnung war. Aber bei anderen Sprachpaaren musst du aufpassen, dass du die richtigen Parameter auswählst.
+Nachdem wir unsere Konfigurationsdatei bearbeitet haben, geben wir zum Starten des Preprocessings einfach
+python3 MTUOC-corpus-preprocessing.py
+Du kannst alle Dateien, die aus der Vorverarbeitung resultieren, unter folgendem Link herunterladen: http://lpg.uoc.edu/seminarioTAN/semana_7/resultado-preprocesamiento.zip
+5. Geführtes Alignment
+5.1. einleitung
+Eine neuronale (und statistische) maschinelle Übersetzungsmaschine muss in der Lage sein, uns nicht nur eine qualitativ hochwertige Übersetzung zu liefern, sondern auch einige zusätzliche Informationen. In diesem Abschnitt werden wir darüber sprechen, wie wichtig es ist, dass das MÜ-System uns Informationen über das Alignment auf Wort- (oder Unterwort-) Ebene liefern kann. Das heißt, die Beziehung zwischen den Wörtern im Originalsatz und im übersetzten Satz. Wenn unser Original zum Beispiel lautet:
+Dies ist ein einfaches Beispiel .
+Und die automatische Übersetzung lautet:
+Dies ist ein einfaches Beispiel .
+(beachte, dass es tokenisiert ist, da der Punkt abgetrennt wird).
+Wir möchten auch, dass das System uns das Alignment auf Wortebene mitteilt, und zwar
+0-0 1-1 2-2 3-4 4-3 5-5
+Dies hat mehrere Vorteile, z. B. die Möglichkeit, XML-Tags abzurufen, die der Text enthalten kann. Zum Beispiel, wenn der Ausgangstext Tags enthält:
+Dies ist ein einfaches Beispiel.
+In der Regel wird das System angewiesen, das Segment ohne die Tags zu übersetzen und dann mit den Alignment-Informationen die Tags in die maschinelle Übersetzung einzufügen. Der Algorithmus sieht, dass in Wort 3 des Originals ein Anfangstag vor und ein Schlusstag nach der Übersetzung steht. Wenn er sich das Alignment auf Wortebene ansieht, erkennt er, dass das spanische Wort 4 dem englischen Wort 3 entspricht, und platziert die Tags zwischen diesen Wörtern:
+Dies ist ein einfaches Beispiel.
+Beachte, dass statistische Systeme, wie z. B. Moses, in der Lage sind, genaue Alignment-Informationen zu liefern. Von den neuronalen Maschinen sind s2s ebenfalls in der Lage, diese Informationen genau zu liefern, aber die neuronalen Maschinen vom Typ Transformator sind es nicht. Bei neuronalen Maschinen vom Typ Transformator wird eine Schicht des Modells so trainiert, dass es die Ausrichtung genau wiedergeben kann. Diese Technik wird als geführte Ausrichtung bezeichnet. Um diese Schicht zu trainieren, benötigen wir jedoch die wortgenaue Ausrichtung des Trainingskorpus (und optional auch des Validierungskorpus).
+In diesem Abschnitt erfahren wir, wie wir das Alignment auf Wortebene (eigentlich auf Unterwortebene, da wir sentencepiece verwenden) des Trainingskorpus erstellen.
+5.2. fast_align
+Es gibt mehrere Algorithmen, um Korpora auf Wortebene zu alignieren. Nicht zu verwechseln mit dem Alignment von Parallelkorpora, das wir in den letzten Wochen kennengelernt haben, bei dem es darum geht, übersetzungsäquivalente Segmentpaare in zwei Sprachen zu erhalten. Jetzt wollen wir diese Segmente auf Wortebene (oder Unterwortebene) alignieren, d.h. jedes Wort in Sprache 1 mit dem entsprechenden Wort in Sprache 2 in Beziehung setzen. Zu den am häufigsten verwendeten Algorithmen in der MÜ gehören u.a:
+eflomal: https://github.com/robertostling/eflomal
+fast_align: https://github.com/clab/fast_align
+In dieser Übung werden wir lernen, wie man fast_align benutzt. Du kannst es selbst kompilieren, wie im Repository erklärt, oder direkt die Version verwenden, die mit den MTUOC-Hilfsskripten verteilt wird, die du wahrscheinlich schon in den vergangenen Wochen heruntergeladen hast. Ich habe das Programm auch in das Archiv dieser Woche gestellt: https://github.com/mtuoc/seminario_online_TAN/tree/main/semana_7.
+5.2.1 Schritt 1: Konvertieren der Korpora zum Alignieren
+Die beiden Korpora, die aligniert werden sollen (das Korpora der Sprache 1 und das Korpora der Sprache 2), müssen in eine einzige Datei in einem bestimmten Format konvertiert werden:
+L1_segment ||| L2_segment ||.
+Dies kann auf zwei Arten geschehen.
+Direkt im Linux Terminal:
+paste train.sp.en train.sp.es | sed 's/\t/ ||| /' > train.toalign
+Oder über das Python-Skript mergefiles.py, das in den Archiven dieser Woche enthalten ist:
+python3 mergefiles.py train.sp.en train.sp.en > train.toalign
+Jetzt können wir das Alignment in beide Richtungen durchführen (vorwärts, d.h. L1-L2; und rückwärts, d.h. L2-L1):
+./fast_align -i train.toalign -d -v -o -p fwd_params >train.sp.en.en.es.align 2>fwd_err
+./fast_align -i train.toalign -r -d -v -o -p rev_params >train.sp.en.en.align 2>rev_err
+Die Alignments müssen in train.sp.en.en.align (die eng-spa-Adresse) und in train.sp.en.en.align (die spa-eng-Adresse) stehen. In fwd_params und rev_params werden die Parameter des Alignments gespeichert. Wir werden sie in diesem Seminar nicht verwenden, aber sie können genutzt werden, um kleinere Korpora (aus denen nicht so viele Statistiken gewonnen werden können) anhand der Parameter eines früheren Alignments eines größeren Korpus zu alignieren. Für das Training der Engines können wir die obigen Befehle vereinfachen, indem wir
+./fast_align -i train.toalign -d -v -o >train.sp.en.es.align
+./fast_align -i train.toalign -r -d -v -o >train.sp.en.en.en.align 
+Es ist wichtig zu überprüfen, dass alle train.sp-Dateien die gleichen Zeilen haben:
+wc -l *.sp.*
+  1145905 zug.sp.en
+  1145905 train.sp.en.en.en.align
+  1145905 zug.sp.en.es
+  1145905 zug.sp.en.es.en.align
+  4583620 insgesamt
+Du kannst das Ergebnis des Alignments in der Datei [alineacion.zip](http://lpg.uoc.edu/seminarioTAN/semana_7/alineacion.zip) herunterladen.
