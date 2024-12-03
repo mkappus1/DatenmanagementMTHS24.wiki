@@ -235,7 +235,7 @@ Geben Sie dann folgenden Befehl ein, um das Programm _MTUOC-PCorpus-rescorer.py_
 ![grafik](https://github.com/user-attachments/assets/f1eeeaef-3fbd-4502-9734-340bf5fd2f51)
 
 > Denken sie daran die in der Datei _requirements.txt _aufgeführten Module zu importieren `pip install -r requirements.txt` bzw. `pip3 install -r requirements.txt` - das kann in diesem Fall **länger** dauern (bei mir waren es ca. 20 Minuten). 
-> Wahrscheinlich ist es sinnvoll, den Befehl `pip3 install -r requirements.txt` zu verwenden
+> Wahrscheinlich ist es sinnvoll, den Befehl `sudo pip3 install -r requirements.txt` zu verwenden
 
 * `python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-de-neu.txt -d medline-part-rescore-database.sqlite`
 • `python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-it-neu.txt -d medline-part-rescore-database.sqlite`
