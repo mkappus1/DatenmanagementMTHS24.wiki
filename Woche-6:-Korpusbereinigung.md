@@ -238,7 +238,7 @@ Geben Sie dann folgenden Befehl ein, um das Programm _MTUOC-PCorpus-rescorer.py_
 > Wahrscheinlich ist es sinnvoll, den Befehl `sudo pip3 install -r requirements.txt` zu verwenden
 
 * `python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-de-neu.txt -d medline-part-rescore-database.sqlite`
-• `python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-it-neu.txt -d medline-part-rescore-database.sqlite`
+* `python3 MTUOC-PCorpus-rescorer.py -i medline-part-toscore-en-it-neu.txt -d medline-part-rescore-database.sqlite`
 
 
 Möglicherweise erhalten Sie einige Warnungen, die Sie jedoch ignorieren können.
@@ -246,7 +246,7 @@ Sobald der Vorgang abgeschlossen ist, wird die [SQLite](https://github.com/mkapp
 
 ![grafik](https://github.com/user-attachments/assets/3446549f-e5d3-472f-b53e-936e5bb24b8c)
 
-Da es sich um eine SQLite-Datenbank handelt, kann sie direkt mit sqlite3 durchsucht werden. Um die Verwendung dieses Programms zu erleichtern, wird das Skript _MTUOC-PCorpus-selector.py _bereitgestellt, das auch die Option -h hat, um die Hilfe zu erhalten:
+Da es sich um eine SQLite-Datenbank handelt, kann sie direkt mit _sqlite3_ durchsucht werden. Um die Verwendung dieses Programms zu erleichtern, wird das Skript _MTUOC-PCorpus-selector.py _bereitgestellt, das auch die Option -h hat, um die Hilfe zu erhalten:
 ```
 python3 MTUOC-PCorpus-selector.py -h
 usage: MTUOC-PCorpus-selector.py [-h] -d DATABASE --sl SL --sldc SLDC --tl TL --tldc TLDC [-m MINSBERT] [-l LIMIT] -o
