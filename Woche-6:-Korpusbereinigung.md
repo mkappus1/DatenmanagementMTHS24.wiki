@@ -247,6 +247,7 @@ Sobald der Vorgang abgeschlossen ist, wird die [SQLite](https://github.com/mkapp
 
 ***
 :warning::warning::warning::warning::warning::warning:
+
 Mit dem Befehl `ls -sh` können Sie die Grösse der Dateien im Verzeichnis sehen.
 ![grafik](https://github.com/user-attachments/assets/2b662d95-8b56-43ad-8a21-956cb594e28e)
 
