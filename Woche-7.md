@@ -1,8 +1,3 @@
-
- 
-
-
- 
 Woche 7. Vorverarbeitung paralleler Korpora für das Training neuronaler Maschinenübersetzungssysteme.
 
 ### 1. Einleitung
@@ -12,7 +7,9 @@ In den Materialien dieser Woche gibt es einen theoretischen Teil, den Sie sorgf�
 ### 2. Empfohlene Lektüre
 In dieser Woche empfehle ich dir die Lektüre von Sentencepiece, einem der am weitesten verbreiteten Algorithmen zur Korpusvorverarbeitung für das Training neuronaler Maschinenübersetzungssysteme.
 [Kudo, T., & Richardson, J. (2018).](https://aclanthology.org/D18-2012/) [SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing.](https://aclanthology.org/D18-2012/) [In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing: System Demonstrations (S. 66-71).](https://aclanthology.org/D18-2012/)
+
 ###3. Allgemeine Vorverarbeitungsschritte
+
 ####3.1 Tokenisierung
 Die Tokenisierung besteht darin, den Eingabetext in lexikalische Einheiten zu zerlegen.
 Das MTUOC-Projekt bietet Tokenisierer für mehrere Sprachen an:
@@ -29,17 +26,24 @@ Das MTUOC-Projekt bietet Tokenisierer für mehrere Sprachen an:
 * Russisch (rus)
 * Sardisch (srd)
 * Spanisch (spa)
-Es gibt auch einen generischen Tokenisierer (gen), der für andere Sprachen verwendet werden kann, bis ein spezifischer Tokenisierer entwickelt wird.
-Ausserdem bietet es einen Pseudo-Tokenisierer für Chinesisch (zho-pseudo), der einfach alle Zeichen in der Datei durch Leerzeichen trennt.
+
+Es gibt auch einen generischen Tokenisierer (gen), der für andere Sprachen verwendet werden kann, bis ein spezifischer Tokenisierer entwickelt wird. Ausserdem bietet es einen Pseudo-Tokenisierer für Chinesisch (zho-pseudo), der einfach alle Zeichen in der Datei durch Leerzeichen trennt.
 
 Die Tokenisierer des MTUOC-Projekts können heruntergeladen werden von: `https://github.com/mtuoc/MTUOC-tokenizers`
+
+* weget https://github.com/mtuoc/MTUOC-tokenizers/raw/refs/heads/main/MTUOC_tokenizer_eng.py
+* weget https://github.com/mtuoc/MTUOC-tokenizers/raw/refs/heads/main/MTUOC_tokenizer_deu.py
+* weget https://github.com/mtuoc/MTUOC-tokenizers/raw/refs/heads/main/MTUOC_tokenizer_ita.py
+
 Obwohl Tokenisierer normalerweise in Bash-Skripten verwendet werden, können sie auch direkt im Terminal benutzt werden.
 Wir können einen Satz tokenisieren, indem wir
-echo „Sie sind die besten Schüler des Lehrers.“ | python3 MTUOC_tokenizer_eng.py
+`echo "They're the teacher's best students." | python3 MTUOC_tokenizer_eng.py`
 und wir erhalten:
 They 're the teacher 's best students .
+
 Wir können eine ganze Datei tokenisieren und sie an eine andere Datei senden, indem wir
 python3 MTUOC_tokenizer_eng.py < input.txt > output.txt
+
 Die Umkehrung von tokenize wird detokenize genannt:
 echo „Sie sind die besten Schüler des Lehrers .“ | python3 MTUOC_tokenizer_eng.py detokenize
 Das Ergebnis ist:
@@ -63,14 +67,16 @@ L'àvia ha guanyat 145.765 euros a la Loteria.
 tokenize_s/detokenizer_s/tokenize_sn/detokenize_sn: verwendet „Splitter“-Flags
 echo „L'àvia ha guanyat 145.756 euros a la Loteria.“ | python3 MTUOC_tokenizer_cat.py tokenize_sn
 L' àvia ▁ha ▁guanyat ▁1 4 5 . 7 5 6 ▁euros ▁a ▁la ▁Loteria .
+
+
 3.2 Truecasing
-Bei der Getrennt- und Zusammenschreibung werden jedem Token die Groß- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Großschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
+Bei der Getrennt- und Zusammenschreibung werden jedem Token die Gross- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Großschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
 Es ist wichtig, daran zu denken, dass die Groß- und Kleinschreibung nur für Sprachen sinnvoll ist, die Groß- und Kleinbuchstaben haben. Nur Sprachen, die die folgenden Alphabete verwenden, haben Groß- und Kleinbuchstaben:
 * Armenisch
 * Kyrillisch
 * Griechisch
 * Latein
-Daher wird bei den folgenden Sprachen NICHT zwischen Groß- und Kleinschreibung unterschieden (Liste übersetzt von https://www.quora.com/Which-languages-have-no-capitalized-letter):
+Daher wird bei den folgenden Sprachen NICHT zwischen Gross- und Kleinschreibung unterschieden (Liste übersetzt von https://www.quora.com/Which-languages-have-no-capitalized-letter):
 * Amharisch
 * Arabisch
 * Assamisch
@@ -117,28 +123,35 @@ Daher wird bei den folgenden Sprachen NICHT zwischen Groß- und Kleinschreibung 
 * Urdu
 * Uyghurisch
 * Jiddisch
+
 Der Truecasing-Prozess wird normalerweise in zwei Schritten durchgeführt: das Training eines Truecasing-Modells und das Truecasing des Korpus oder Satzes. Das MTUOC-Projekt stellt Programme sowohl für das Training des Modells als auch für das Truecasing zur Verfügung. Wir werden diese Programme in den Skripten zur Vorverarbeitung des Korpus verwenden.
 Wenn wir zum Beispiel einen Satz haben wie:
-Der Frühling wird bald in Barcelona ankommen (wobei aus stilistischen Gründen der erste Buchstabe groß geschrieben wurde). Der entsprechende Satz mit richtiger Großschreibung lautet:
+_Der Frühling wird bald in Barcelona ankommen_ (wobei aus stilistischen Gründen der erste Buchstabe gros geschrieben wurde). Der entsprechende Satz mit richtiger Großschreibung lautet:
 Der Frühling wird bald in Barcelona ankommen.
-Das Gegenteil davon ist die Getrenntschreibung, bei der in der Regel nur das erste Wort des Satzes großgeschrieben wird (wenn die orthotypografischen Regeln der betreffenden Sprache dies erfordern). Es ist jedoch sehr wichtig zu beachten, dass die Regeln für die Großschreibung von der jeweiligen Sprache abhängen. Im Deutschen werden zum Beispiel alle Substantive mit dem ersten Buchstaben großgeschrieben, während dies im Spanischen nur bei Eigennamen der Fall ist.
-Das Verfahren der Großschreibung ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die SentencePiece verwenden (ein Algorithmus, auf den wir später noch eingehen werden), ist die Groß-/Kleinschreibung optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Groß- und Kleinbuchstaben zu verarbeiten.
-Es ist wichtig, dass wir die Groß- und Kleinschreibung sowohl auf den Trainingskorpus anwenden, bevor wir das System trainieren, als auch, wenn das trainierte System läuft, um den Eingabesatz für das System zu korrigieren und den übersetzten Ausgabesatz zu entzerren.
+
+Das Gegenteil davon ist die Getrenntschreibung, bei der in der Regel nur das erste Wort des Satzes grossgeschrieben wird (wenn die orthotypografischen Regeln der betreffenden Sprache dies erfordern). Es ist jedoch sehr wichtig zu beachten, dass die Regeln für die Grossschreibung von der jeweiligen Sprache abhängen. Im Deutschen werden zum Beispiel alle Substantive mit dem ersten Buchstaben grossgeschrieben, während dies im Spanischen nur bei Eigennamen der Fall ist.
+Das Verfahren der Grossschreibung ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die SentencePiece verwenden (ein Algorithmus, auf den wir später noch eingehen werden), ist die Gross-/Kleinschreibung optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Groß- und Kleinbuchstaben zu verarbeiten.
+Es ist wichtig, dass wir die Gross- und Kleinschreibung sowohl auf den Trainingskorpus anwenden, bevor wir das System trainieren, als auch, wenn das trainierte System läuft, um den Eingabesatz für das System zu korrigieren und den übersetzten Ausgabesatz zu entzerren.
+
 #### 3.3 Behandlung von numerischen Ausdrücken
 Numerische Ausdrücke müssen sowohl in statistischen als auch in neuronalen Systemen besonders behandelt werden. Es ist zu bedenken, dass es eine unendliche Anzahl verschiedener numerischer Ausdrücke gibt, so dass es unmöglich wäre, die Übersetzung jedes einzelnen zu lernen. Die Strategie für die Verarbeitung numerischer Ausdrücke ist für statistische und neuronale Systeme unterschiedlich:
 Statistische Systeme: Numerische Ausdrücke werden in den Trainingskorpora und in den vom System zu übersetzenden Sätzen durch einen Code (@NUM@) ersetzt und in den übersetzten Sätzen wiederhergestellt.
 Neuronale Systeme: Ziffern werden im Trainingskorpus und in den zu übersetzenden Sätzen durch Leerzeichen von numerischen Ausdrücken getrennt. Die Leerzeichen zwischen den Ziffern werden entfernt, wenn eine Übersetzung empfangen wird.
-3.4. verarbeitung von e-mails und URLs
+
+####3.4. Verarbeitung von e-mails und URLs
 Diese beiden Elemente, E-Mails und URLs, sind in der Regel nicht übersetzbar und erfordern eine besondere Behandlung. Sie werden normalerweise sowohl im Trainingskorpus als auch im zu übersetzenden Satz durch Codes ersetzt und nach der Übersetzung des Satzes durch die entsprechenden Originale wiederhergestellt:
-Ersetzen von E-Mails durch einen Code (standardmäßig @EMAIL@).
-Ersetzen von URLs durch einen Code (standardmäßig @URL@).
+* Ersetzen von E-Mails durch einen Code (standardmäßig @EMAIL@).
+* Ersetzen von URLs durch einen Code (standardmäßig @URL@).
+
 #### 3.5. Unterwörter
 #####3.5.a. Einführung
-Frühe neuronale Systeme hatten ein großes Problem mit der Erweiterung des Wortschatzes, d.h. mit der Anzahl der verschiedenen Wörter (eigentlich Formen, d.h. flektierte Wörter), die sie übersetzen konnten. Da jedes Wort (eigentlich eine Form) zu einem Vektor wird und das System mit diesen Vektoren arbeitet, war die Anzahl der Wörter endlich. Wenn die Zahl der möglichen Wörter zu groß war, benötigte das System zu viel Speicherplatz, und wenn sie klein war, war die Zahl der unbekannten Wörter zu groß.
+Frühe neuronale Systeme hatten ein grosses Problem mit der Erweiterung des Wortschatzes, d.h. mit der Anzahl der verschiedenen Wörter (eigentlich Formen, d.h. flektierte Wörter), die sie übersetzen konnten. Da jedes Wort (eigentlich eine Form) zu einem Vektor wird und das System mit diesen Vektoren arbeitet, war die Anzahl der Wörter endlich. Wenn die Zahl der möglichen Wörter zu groß war, benötigte das System zu viel Speicherplatz, und wenn sie klein war, war die Zahl der unbekannten Wörter zu groß.
 Bei diesen Systemen kam es oft vor, dass ein Satz wie „Ich habe meine Ferien in Spanien verbracht“ in einem System, das „Spanien“ nicht im Wörterbuch hatte, aber z. B. „Frankreich“, als „Ich habe meine Ferien in Frankreich verbracht“ übersetzt wurde. Eine Strategie bestand darin, die unbekannten Wörter durch eine Markierung zu ersetzen, z. B. <unk>, so dass der Ausgangssatz „Ich habe meine Ferien in <unk> verbracht“ lautete, was mit „Ich habe meine Ferien in <unk> verbracht“ übersetzt wurde. Sobald die Übersetzung feststand, wurde das Original des unbekannten Wortes gesucht und in die Übersetzung eingesetzt, entweder direkt, was zu „Ich habe meine Ferien in Spanien verbracht“ führte, oder durch Nachschlagen in einem Wörterbuch, das, wenn es das Wort Spanien-Spanien enthielt, die richtige Übersetzung ergab: „Ich habe meine Ferien in Spanien verbracht“.
 Seit ein paar Jahren besteht die am weitesten verbreitete Strategie zur Lösung des Problems des begrenzten Wortschatzes darin, mit Teilwörtern, also mit Wortfragmenten, zu arbeiten. Auf diese Weise werden die häufigsten Wörter (eigentlich Formen) in ihrer Gesamtheit verwendet, aber die weniger häufigen werden in häufige Brocken zerlegt. Auf diese Weise können alle Wörter entweder als Ganzes oder in Fragmenten dargestellt werden. Das System übersetzt Wörter und Teilwörter, was zu einer Übersetzung mit Wörtern und Teilwörtern führt. Am Ende des Prozesses werden die Teile der übersetzten Teilwörter zusammengefügt.
 In diesem Abschnitt werden wir uns zwei der Algorithmen ansehen, die für die Berechnung und Verwendung von Teilwörtern verwendet werden: subword-nmt und sentencepiece. Wie wir später noch sehen werden, geht sentencepiece über die Berechnung und Verwendung von Teilwörtern hinaus und zielt darauf ab, ein unüberwachter universeller Tokenisierer und Detokenisierer zu sein.
-3.1.5.b. subword-nmt
+
+
+**3.1.5.b. subword-nmt**
 Alle Details zu diesem Algorithmus findest du auf Github: [https://github.com/rsennrich/subword-nmt](https://github.com/rsennrich/subword-nmt%C2%A0)
 Es könnte auch interessant sein, den Artikel zu lesen:
 [Sennrich, R., Haddow, B., & Birke, A. (2015).](https://arxiv.org/abs/1508.07909) [Neuronale maschinelle Übersetzung von seltenen Wörtern mit Teilworteinheiten. arXiv preprint arXiv:1508.07909.](https://arxiv.org/abs/1508.07909)
@@ -161,7 +174,7 @@ Es ist interessant, den Abschnitt „BEST PRACTICE ADVICE FOR BYTE PAIR ENCODING
 für Sprachen, die dasselbe Alphabet verwenden: gleichzeitig (d. h. durch Verkettung der Korpora) für die Ausgangs- und die Zielsprache.
 für Sprachen, die nicht dasselbe Alphabet verwenden: für jede Sprache separat.
 Wichtig ist auch, dass bei der Verwendung von subword-nmt die Korpora tokenisiert und truecased werden müssen.
-3.5.c. sentencepiece
+**3.5.c.** sentencepiece
 Alle Details zu sentencepiece findest du auf Github: https://github.com/google/sentencepiece
 Um sentencepiece auf deinem Computer zu installieren, musst du die folgenden Schritte ausführen:
 sudo apt-get install cmake build-essential pkg-config libgoogle-perftools-dev
@@ -211,9 +224,10 @@ train: wird das Fragment sein, das zum Trainieren des Systems verwendet wird.
 val: Das ist das Fragment, das in jeder Iteration von train verwendet wird.
 eval: wird das Fragment sein, das verwendet wird, um das System nach dem Training zu bewerten.
 Wie wir später sehen werden, kann diese Trennung mit dem Preprocessing-Skript vorgenommen werden. Es ist sehr wichtig, dass es in diesen drei Sub-Korpora keine gemeinsamen Segmente gibt. Daher ist es sehr ratsam, die sich wiederholenden Segmente aus unserem Korpus zu entfernen (wie wir es in den vergangenen Wochen gelernt haben), bevor wir die Vorverarbeitungsschritte durchführen.
-4. MTUOC-Korpus-Vorverarbeitung
+
+## 4. MTUOC-Korpus-Vorverarbeitung
 Die Vorverarbeitung des Korpus wird mit MTUOC-corpus-preprocessing durchgeführt: https://github.com/mtuoc/MTUOC-corpus-preprocessing. Die Bedienung ist sehr einfach, denn wie wir sehen werden, handelt es sich um ein Programm, das über eine YAML-Datei konfiguriert wird. Doch bevor du das Programm nutzen kannst, musst du unbedingt die Voraussetzungen installieren, denen wir weiter unten einen Unterabschnitt widmen.
-4.1. voraussetzungen
+### 4.1. voraussetzungen
 Zusätzlich zu den Voraussetzungen von MTUOC-corpus-preprocessing.py, die wir etwas später sehen werden, benötigt das Programm eine ganze Reihe von Hilfsprogrammen, die sich in einem Verzeichnis auf deinem Computer befinden müssen. Sie können sich in einem beliebigen Verzeichnis befinden, aber wenn du unter Linux arbeitest, empfehle ich dir, sie direkt im Stammverzeichnis des Systems abzulegen, und zwar in einem Verzeichnis namens MTUOC (d.h. in /MTUOC).
 Alle diese Hilfsprogramme findest du im Repository https://github.com/mtuoc/MTUOC. Die Programme, die in diesem Repository enthalten sind, haben Anforderungen in der Datei requierements.txt.
 Um dieses Verzeichnis in das Stammverzeichnis (/) zu verschieben, wenn du Linux verwendest, kannst du Folgendes tun
@@ -227,7 +241,7 @@ Erstelle und installiere die SentencePiece Kommandozeilen-Tools aus dem C++-Quel
 [cmake](https://cmake.org/) C++11-Compiler [gperftools-Bibliothek](https://github.com/gperftools/gperftools) (optional, 10-40% Leistungsverbesserung kann erreicht werden) Unter Ubuntu können die Build-Tools mit apt-get installiert werden:
 % sudo apt-get install cmake build-essential pkg-config libgoogle-perftools-dev Dann kannst du die Kommandozeilentools wie folgt bauen und installieren.
 % git clone https://github.com/google/sentencepiece.git % cd sentencepiece % mkdir build % cd build % cmake ... % make -j $(nproc) % sudo make install % sudo ldconfig -v Unter OSX/macOS ersetze den letzten Befehl durch sudo update_dyld_shared_cache
-4.2 Vorverarbeitung des Korpus
+### 4.2 Vorverarbeitung des Korpus
 Die Korpusvorverarbeitung wird mit dem Programm MTUOC-corpus-preprocessing.py durchgeführt. Dieses Programm wird mit der Datei config-corpus-preprocessing.yaml konfiguriert. Die yaml-Dateien sind Textdateien. Öffne sie mit einem guten Texteditor und bearbeite die notwendigen Felder. In diesem ersten Preprocessing verwenden wir den Korpus corpus-medicina-eng-spa.txt, den du über diesen [Link](http://lpg.uoc.edu/seminarioTAN/semana_7/corpus-medicina-eng-spa.txt) herunterladen kannst. Dieser Korpus ist die Verkettung des [EMEA-Korpus](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/corpusEMEA-uniq-clean-eng-spa.txt) mit dem [alignierten Medline-Korpus und nach dem Rescoring](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/medline-rescored075-eng-spa.txt). Nachfolgend kopiere ich die Verkettungsdatei und schreibe fett, was du bearbeiten musst, und kursiv eine Erklärung zu jedem Feld
 MTUOC: /MTUOC
 Hier musst du nichts ändern, WENN du die Hilfskomponenten in diesem Verzeichnis abgelegt hast, wenn nicht, gib das Verzeichnis an.
