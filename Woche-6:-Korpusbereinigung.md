@@ -246,12 +246,12 @@ Sobald der Vorgang abgeschlossen ist, wird die [SQLite](https://github.com/mkapp
 
 
 ***
-<span style="background-color: yellow;">
+:warning::warning::warning::warning::warning::warning:
 Mit dem Befehl `ls -sh` können Sie die Grösse der Dateien im Verzeichnis sehen.
 ![grafik](https://github.com/user-attachments/assets/2b662d95-8b56-43ad-8a21-956cb594e28e)
 
-Die erstellte SQLITE Datenbank sollte ca. 36KB gross sein (wie die beiden Datenbanken _medline-part-rescore-database-it.sqlite_ und _medline-part-rescore-database-de.sqlite_ hier im Screenshot). Wenn die Datei nur 8 KB gross ist (wie die Datei _medline-part-rescore-database.sqlite_ im Screenshot), dann ist im vorherigen Schirtt etwas schief gelaufen. 
-> Dieser Fehler ist ab und zu vorgekommen, ich kann ihn aber bisher nicht zuverlässig reproduzieren und habe daher keine endgültige Lösung dafür.
+Die erstellte SQLITE Datenbank sollte ca. 36KB gross sein (wie die beiden Datenbanken _medline-part-rescore-database-it.sqlite_ und _medline-part-rescore-database-de.sqlite_ hier im Screenshot). Wenn die Datei nur 8 KB gross ist (wie die Datei _medline-part-rescore-database.sqlite_ im Screenshot), dann ist im vorherigen Schritt etwas schief gelaufen. 
+Dieser Fehler ist ab und zu vorgekommen, ich kann ihn aber bisher nicht zuverlässig reproduzieren und habe daher keine endgültige Lösung dafür.
 
 Um den letzten Schritt trotzdem durchführen zu können, können sie eine Version der Datenbank über die folgenden Befehl heruntraden:
 
@@ -259,8 +259,7 @@ Um den letzten Schritt trotzdem durchführen zu können, können sie eine Versio
 
 * `wget https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/medline-part-rescore-database-it.sqlite`
 
-Mit diesen Datenbanken wollte im nächsten Schritt eine "nicht-leere" textdatei erhalten.
-</span>
+Mit diesen Datenbanken sollten Sie im nächsten Schritt eine "nicht-leere" Textdatei erhalten.
 ***
 ![grafik](https://github.com/user-attachments/assets/3446549f-e5d3-472f-b53e-936e5bb24b8c)
 
