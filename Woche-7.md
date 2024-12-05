@@ -13,7 +13,7 @@ In dieser Woche empfehle ich Ihnen die Lektüre von Sentencepiece, einem der am 
 
 ### 3. Allgemeine Vorverarbeitungsschritte
 
-Hier im Abshcnitte 3 werden einige typische Vorbereitungsschritte einzeln erklärt und z.T. anhand von kleineren Beispieldateien illustiert. Die eigentliche Korpusvorbereitung an einem grösseren Korpus werden dann im Abschitt 4 durchgeführt. Versuchen Sie die kleinen Übungen hier nachzuspielen, die resultierenden Dateien werden aber später nicht gebraucht. 
+Im Abschnitt 3 werden typische Vorverarbeitungsschritte für parallele Korpora im Hinblick auf das Training neuronaler Maschinenübersetzungssysteme vorgestellt. Diese Schritte werden einzeln erklärt und teilweise anhand kleiner Beispieldateien veranschaulicht. Die eigentliche Korpusvorbereitung an einem grösseren Korpus werden dann im Abschitt 4 durchgeführt. Versuchen Sie die kleinen Übungen hier nachzuspielen, die resultierenden Dateien werden aber später nicht gebraucht. 
 
 #### 3.1 Tokenisierung
 
@@ -66,9 +66,11 @@ Du kannst diese Operation auch für eine ganze Datei durchführen:
 
 `python3 MTUOC_tokenizer_eng.py detokenize < input.txt > output.txt` (wieder für eine englishcsprachige Datei)
 
+
+::warning:: ::warning:: ::warning:: Muss nicht bearbeitet werden
 In der aktuellen Version sind verschiedene Tokenize- und Detokenize-Modi verfügbar:
 * tokenize / detokenize: normale Tokenisierung und Detokenisierung, wie in den Beispielen oben dargestellt.
-* tokenize_j / detokenize_j: Tokenisierung mit Joiner-Flags und die entsprechende Detokenisierung:
+* tokenize_j / detokenize_j: Tokenisierung mit sogenannten Joiner-Flags und die entsprechende Detokenisierung:
 ```
 echo "They're the teacher's best students." | python3 MTUOC_tokenizer_eng.py tokenize_j
 They ￭'re the teacher ￭'s best students ￭.
@@ -84,7 +86,7 @@ L'àvia ha guanyat 145.765 euros a la Loteria.
 tokenize_s/detokenizer_s/tokenize_sn/detokenize_sn: verwendet „Splitter“-Flags
 echo „L'àvia ha guanyat 145.756 euros a la Loteria.“ | python3 MTUOC_tokenizer_cat.py tokenize_sn
 L' àvia ▁ha ▁guanyat ▁1 4 5 . 7 5 6 ▁euros ▁a ▁la ▁Loteria .
-
+::warning:: ::warning:: ::warning:: 
 
 3.2 Truecasing
 Bei der Getrennt- und Zusammenschreibung werden jedem Token die Gross- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Großschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
