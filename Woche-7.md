@@ -88,9 +88,10 @@ echo „L'àvia ha guanyat 145.756 euros a la Loteria.“ | python3 MTUOC_tokeni
 L' àvia ▁ha ▁guanyat ▁1 4 5 . 7 5 6 ▁euros ▁a ▁la ▁Loteria .
 ::warning:: ::warning:: ::warning:: 
 
-3.2 Truecasing
+#### 3.2 Truecasing
+
 Bei der Getrennt- und Zusammenschreibung werden jedem Token die Gross- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Großschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
-Es ist wichtig, daran zu denken, dass die Groß- und Kleinschreibung nur für Sprachen sinnvoll ist, die Groß- und Kleinbuchstaben haben. Nur Sprachen, die die folgenden Alphabete verwenden, haben Groß- und Kleinbuchstaben:
+Es ist wichtig, daran zu denken, dass die Gross- und Kleinschreibung nur für Sprachen sinnvoll ist, die Groß- und Kleinbuchstaben haben. Nur Sprachen, die die folgenden Alphabete verwenden, haben Groß- und Kleinbuchstaben:
 * Armenisch
 * Kyrillisch
 * Griechisch
