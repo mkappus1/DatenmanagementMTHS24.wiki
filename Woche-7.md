@@ -1,17 +1,25 @@
 Woche 7. Vorverarbeitung paralleler Korpora für das Training neuronaler Maschinenübersetzungssysteme.
 
 ### 1. Einleitung
+
 In dieser Woche werden wir uns mit den verschiedenen Schritten der Korpusvorverarbeitung für das Training von statistischen und neuronalen maschinellen Übersetzungssystemen beschäftigen. Obwohl der Schwerpunkt des Seminars auf neuronalen Maschinen liegt, gibt es einige Vorverarbeitungsschritte, die für beide Arten von Systemen gleich sind.
-Ein wichtiger Aspekt, den Sie beachten sollten, ist, dass die Vorverarbeitung nicht einzigartig ist und dass man aus einer Vielzahl von Optionen wählen kann´, indem man einige der Schritte nach eigenen Bedürfnissen anpasst und ausführt.
-In den Materialien dieser Woche gibt es einen theoretischen Teil, den Sie sorgfältig lesen und befolgen sollten, um den praktischen Teil zu verstehen.
+Ein wichtiger Aspekt, den Sie beachten sollten, ist, dass die Vorverarbeitung nicht einheitlich ist und dass man aus einer Vielzahl von Optionen wählen kann, indem man einige der Schritte nach eigenen Bedürfnissen anpasst und ausführt.
+In den Materialien dieser Woche gibt es einen theoretischen Teil (Abschnitt 3) mit einigen Beispielen, den Sie sorgfältig lesen und befolgen sollten, um den praktischen Teil zu verstehen.
+
 ### 2. Empfohlene Lektüre
-In dieser Woche empfehle ich dir die Lektüre von Sentencepiece, einem der am weitesten verbreiteten Algorithmen zur Korpusvorverarbeitung für das Training neuronaler Maschinenübersetzungssysteme.
+
+In dieser Woche empfehle ich Ihnen die Lektüre von Sentencepiece, einem der am weitesten verbreiteten Algorithmen zur Korpusvorverarbeitung für das Training neuronaler Maschinenübersetzungssysteme.
 [Kudo, T., & Richardson, J. (2018).](https://aclanthology.org/D18-2012/) [SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing.](https://aclanthology.org/D18-2012/) [In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing: System Demonstrations (S. 66-71).](https://aclanthology.org/D18-2012/)
 
-###3. Allgemeine Vorverarbeitungsschritte
+### 3. Allgemeine Vorverarbeitungsschritte
 
-####3.1 Tokenisierung
+Hier im Abshcnitte 3 werden einige typische Vorbereitungsschritte einzeln erklärt und z.T. anhand von kleineren Beispieldateien illustiert. Die eigentliche Korpusvorbereitung an einem grösseren Korpus werden dann im Abschitt 4 durchgeführt. Versuchen Sie die kleinen Übungen hier nachzuspielen, die resultierenden Dateien werden aber später nicht gebraucht. 
+
+#### 3.1 Tokenisierung
+
 Die Tokenisierung besteht darin, den Eingabetext in lexikalische Einheiten zu zerlegen.
+> Ein Einführung zum Thema Tokenisierung finde Sie im [Exkurs zur Tokenisieung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs:-Tokenisierung)
+
 Das MTUOC-Projekt bietet Tokenisierer für mehrere Sprachen an:
 * Aragonesisch (arg)
 * Asturisch (ast)
@@ -29,7 +37,7 @@ Das MTUOC-Projekt bietet Tokenisierer für mehrere Sprachen an:
 
 Es gibt auch einen generischen Tokenisierer (gen), der für andere Sprachen verwendet werden kann, bis ein spezifischer Tokenisierer entwickelt wird. Ausserdem bietet es einen Pseudo-Tokenisierer für Chinesisch (zho-pseudo), der einfach alle Zeichen in der Datei durch Leerzeichen trennt.
 
-Die Tokenisierer des MTUOC-Projekts können heruntergeladen werden von: `https://github.com/mtuoc/MTUOC-tokenizers`
+Die Tokenisierer des MTUOC-Projekts können unter `https://github.com/mtuoc/MTUOC-tokenizers` heruntergeladen werden. Oder direkt von folgenden Links:
 
 * weget https://github.com/mtuoc/MTUOC-tokenizers/raw/refs/heads/main/MTUOC_tokenizer_eng.py
 * weget https://github.com/mtuoc/MTUOC-tokenizers/raw/refs/heads/main/MTUOC_tokenizer_deu.py
@@ -39,25 +47,34 @@ Obwohl Tokenisierer normalerweise in Bash-Skripten verwendet werden, können sie
 Wir können einen Satz tokenisieren, indem wir
 `echo "They're the teacher's best students." | python3 MTUOC_tokenizer_eng.py`
 und wir erhalten:
-They 're the teacher 's best students .
+`They 're the teacher 's best students `.
 
-Wir können eine ganze Datei tokenisieren und sie an eine andere Datei senden, indem wir
-python3 MTUOC_tokenizer_eng.py < input.txt > output.txt
+Wir können eine ganze Datei tokenisieren und sie an eine andere Datei senden, indem wir den folgenden befehl verwenden.
+`python3 MTUOC_tokenizer_eng.py < input.txt > output.txt` (für einen englischsprachige Datei)
+
+Hier finden Sie Besipieldateien für Englsich, Deutsch und Italienisch:
+* `wget https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/Tokenisierung-en.txt`
+* `wget https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/Tokenisierung-de.txt`
+* `wget https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/Tokenisierung-it.txt`
+
 
 Die Umkehrung von tokenize wird detokenize genannt:
-echo „Sie sind die besten Schüler des Lehrers .“ | python3 MTUOC_tokenizer_eng.py detokenize
+`echo "They 're the teacher 's best students ." | python3 MTUOC_tokenizer_eng.py detokenize`
 Das Ergebnis ist:
-Sie sind die besten Schüler des Lehrers.
+`They're the teacher's best students.`
 Du kannst diese Operation auch für eine ganze Datei durchführen:
-python3 MTUOC_tokenizer_eng.py detokenize < input.txt > output.txt
+
+`python3 MTUOC_tokenizer_eng.py detokenize < input.txt > output.txt` (wieder für eine englishcsprachige Datei)
 
 In der aktuellen Version sind verschiedene Tokenize- und Detokenize-Modi verfügbar:
-tokenize / detokenize: normale Tokenisierung und Detokenisierung, wie in den Beispielen oben dargestellt.
-tokenize_j / detokenize_j: Tokenisierung mit Joiner-Flags und die entsprechende Detokenisierung:
-echo „Sie sind die besten Schüler des Lehrers.“ | python3 MTUOC_tokenizer_eng.py tokenize_j
-Sie ￭ sind die besten Schüler ￭ des Lehrers ￭.
-echo „Sie ￭ sind die besten Schüler ￭ des Lehrers ￭.“ | python3 MTUOC_tokenizer_eng.py detokenize_j
-Sie sind die besten Schüler des Lehrers.
+* tokenize / detokenize: normale Tokenisierung und Detokenisierung, wie in den Beispielen oben dargestellt.
+* tokenize_j / detokenize_j: Tokenisierung mit Joiner-Flags und die entsprechende Detokenisierung:
+```
+echo "They're the teacher's best students." | python3 MTUOC_tokenizer_eng.py tokenize_j
+They ￭'re the teacher ￭'s best students ￭.
+echo "They ￭'re the teacher ￭'s best students ￭." | python3 MTUOC_tokenizer_eng.py detokenize_j
+They're the teacher's best students.
+```
 Diese Tokenisierungsmarkierung erleichtert die anschließende Detokenisierung.
 tokenize_jn / detokenize_jn: Tokenisierung mit „Joiner“-Marken und die Trennung der Ziffern von numerischen Ausdrücken und die entsprechende Detokenisierung:
 echo „L'àvia ha guanyat 145.765 euros a la Loteria.“ | python3 MTUOC_tokenizer_cat.py tokenize_jn
@@ -227,7 +244,8 @@ Wie wir später sehen werden, kann diese Trennung mit dem Preprocessing-Skript v
 
 ## 4. MTUOC-Korpus-Vorverarbeitung
 Die Vorverarbeitung des Korpus wird mit MTUOC-corpus-preprocessing durchgeführt: https://github.com/mtuoc/MTUOC-corpus-preprocessing. Die Bedienung ist sehr einfach, denn wie wir sehen werden, handelt es sich um ein Programm, das über eine YAML-Datei konfiguriert wird. Doch bevor du das Programm nutzen kannst, musst du unbedingt die Voraussetzungen installieren, denen wir weiter unten einen Unterabschnitt widmen.
-### 4.1. voraussetzungen
+
+### 4.1. Voraussetzungen
 Zusätzlich zu den Voraussetzungen von MTUOC-corpus-preprocessing.py, die wir etwas später sehen werden, benötigt das Programm eine ganze Reihe von Hilfsprogrammen, die sich in einem Verzeichnis auf deinem Computer befinden müssen. Sie können sich in einem beliebigen Verzeichnis befinden, aber wenn du unter Linux arbeitest, empfehle ich dir, sie direkt im Stammverzeichnis des Systems abzulegen, und zwar in einem Verzeichnis namens MTUOC (d.h. in /MTUOC).
 Alle diese Hilfsprogramme findest du im Repository https://github.com/mtuoc/MTUOC. Die Programme, die in diesem Repository enthalten sind, haben Anforderungen in der Datei requierements.txt.
 Um dieses Verzeichnis in das Stammverzeichnis (/) zu verschieben, wenn du Linux verwendest, kannst du Folgendes tun
@@ -324,45 +342,65 @@ Es gibt viele Parameter, die wir nicht geändert haben, weil der Standardwert f�
 Nachdem wir unsere Konfigurationsdatei bearbeitet haben, geben wir zum Starten des Preprocessings einfach
 python3 MTUOC-corpus-preprocessing.py
 Du kannst alle Dateien, die aus der Vorverarbeitung resultieren, unter folgendem Link herunterladen: http://lpg.uoc.edu/seminarioTAN/semana_7/resultado-preprocesamiento.zip
-5. Geführtes Alignment
-5.1. einleitung
-Eine neuronale (und statistische) maschinelle Übersetzungsmaschine muss in der Lage sein, uns nicht nur eine qualitativ hochwertige Übersetzung zu liefern, sondern auch einige zusätzliche Informationen. In diesem Abschnitt werden wir darüber sprechen, wie wichtig es ist, dass das MÜ-System uns Informationen über das Alignment auf Wort- (oder Unterwort-) Ebene liefern kann. Das heißt, die Beziehung zwischen den Wörtern im Originalsatz und im übersetzten Satz. Wenn unser Original zum Beispiel lautet:
-Dies ist ein einfaches Beispiel .
+
+## 5. Geführtes Alignment
+5.1. Einleitung
+Eine neuronale (und statistische) maschinelle Übersetzungsmaschine muss in der Lage sein, uns nicht nur eine qualitativ hochwertige Übersetzung zu liefern, sondern auch einige zusätzliche Informationen. In diesem Abschnitt werden wir darüber sprechen, wie wichtig es ist, dass das MÜ-System uns Informationen über das Alignment auf Wort- (oder Unterwort-) Ebene liefern kann. Das heisst, die Beziehung zwischen den Wörtern im Originalsatz und im übersetzten Satz. Wenn unser Original zum Beispiel lautet:
+_This is a simple example ._
 Und die automatische Übersetzung lautet:
-Dies ist ein einfaches Beispiel .
+_Dies ist ein einfaches Beispiel ._
+
+oder 
+_Questo è un esempio semplice ._
+
 (beachte, dass es tokenisiert ist, da der Punkt abgetrennt wird).
+
 Wir möchten auch, dass das System uns das Alignment auf Wortebene mitteilt, und zwar
-0-0 1-1 2-2 3-4 4-3 5-5
+0-0 1-1 2-2 3-3 4-4 5-5 (für Deutsch, wo die Wortstellung gleich ist wie im Englischen)
+
+bzw:
+0-0 1-1 2-2 **3-4 4-3** 5-5 (für Italiensich, wobei Reihenfolge von Adeltiv und Nomen hier anders ist als im englischen). 
+
+
 Dies hat mehrere Vorteile, z. B. die Möglichkeit, XML-Tags abzurufen, die der Text enthalten kann. Zum Beispiel, wenn der Ausgangstext Tags enthält:
-Dies ist ein einfaches Beispiel.
-In der Regel wird das System angewiesen, das Segment ohne die Tags zu übersetzen und dann mit den Alignment-Informationen die Tags in die maschinelle Übersetzung einzufügen. Der Algorithmus sieht, dass in Wort 3 des Originals ein Anfangstag vor und ein Schlusstag nach der Übersetzung steht. Wenn er sich das Alignment auf Wortebene ansieht, erkennt er, dass das spanische Wort 4 dem englischen Wort 3 entspricht, und platziert die Tags zwischen diesen Wörtern:
-Dies ist ein einfaches Beispiel.
+Dies ist ein **einfaches** Beispiel.
+
+In der Regel wird das System angewiesen, das Segment ohne die Tags zu übersetzen und dann mit den Alignment-Informationen die Tags in die maschinelle Übersetzung einzufügen. Der Algorithmus sieht, dass in Wort 3 des Originals ein Anfangstag vor und ein Schlusstag nach der Übersetzung steht. Wenn er sich das Alignment auf Wortebene ansieht, erkennt er, dass das italienische Wort 4 dem englischen Wort 3 entspricht, und platziert die Tags zwischen diesen Wörtern:
+_Questo è un esempio **semplice** ._
+
 Beachte, dass statistische Systeme, wie z. B. Moses, in der Lage sind, genaue Alignment-Informationen zu liefern. Von den neuronalen Maschinen sind s2s ebenfalls in der Lage, diese Informationen genau zu liefern, aber die neuronalen Maschinen vom Typ Transformator sind es nicht. Bei neuronalen Maschinen vom Typ Transformator wird eine Schicht des Modells so trainiert, dass es die Ausrichtung genau wiedergeben kann. Diese Technik wird als geführte Ausrichtung bezeichnet. Um diese Schicht zu trainieren, benötigen wir jedoch die wortgenaue Ausrichtung des Trainingskorpus (und optional auch des Validierungskorpus).
 In diesem Abschnitt erfahren wir, wie wir das Alignment auf Wortebene (eigentlich auf Unterwortebene, da wir sentencepiece verwenden) des Trainingskorpus erstellen.
-5.2. fast_align
+
+### 5.2. fast_align
 Es gibt mehrere Algorithmen, um Korpora auf Wortebene zu alignieren. Nicht zu verwechseln mit dem Alignment von Parallelkorpora, das wir in den letzten Wochen kennengelernt haben, bei dem es darum geht, übersetzungsäquivalente Segmentpaare in zwei Sprachen zu erhalten. Jetzt wollen wir diese Segmente auf Wortebene (oder Unterwortebene) alignieren, d.h. jedes Wort in Sprache 1 mit dem entsprechenden Wort in Sprache 2 in Beziehung setzen. Zu den am häufigsten verwendeten Algorithmen in der MÜ gehören u.a:
-eflomal: https://github.com/robertostling/eflomal
-fast_align: https://github.com/clab/fast_align
-In dieser Übung werden wir lernen, wie man fast_align benutzt. Du kannst es selbst kompilieren, wie im Repository erklärt, oder direkt die Version verwenden, die mit den MTUOC-Hilfsskripten verteilt wird, die du wahrscheinlich schon in den vergangenen Wochen heruntergeladen hast. Ich habe das Programm auch in das Archiv dieser Woche gestellt: https://github.com/mtuoc/seminario_online_TAN/tree/main/semana_7.
-5.2.1 Schritt 1: Konvertieren der Korpora zum Alignieren
+* _eflomal: https://github.com/robertostling/eflomal_
+* _fast_align: https://github.com/clab/fast_align_
+
+In dieser Übung werden wir lernen, wie man _fast_align_ benutzt. Du kannst es selbst kompilieren, wie im Repository erklärt, oder direkt die Version verwenden, die mit den MTUOC-Hilfsskripten verteilt wird, die du wahrscheinlich schon in den vergangenen Wochen heruntergeladen hast. Ich habe das Programm auch in das Archiv dieser Woche gestellt: https://github.com/mtuoc/seminario_online_TAN/tree/main/semana_7.
+
+### 5.2.1 Schritt 1: Konvertieren der Korpora zum Alignieren
+
 Die beiden Korpora, die aligniert werden sollen (das Korpora der Sprache 1 und das Korpora der Sprache 2), müssen in eine einzige Datei in einem bestimmten Format konvertiert werden:
 L1_segment ||| L2_segment ||.
 Dies kann auf zwei Arten geschehen.
 Direkt im Linux Terminal:
-paste train.sp.en train.sp.es | sed 's/\t/ ||| /' > train.toalign
-Oder über das Python-Skript mergefiles.py, das in den Archiven dieser Woche enthalten ist:
-python3 mergefiles.py train.sp.en train.sp.en > train.toalign
+`paste train.sp.en train.sp.es | sed 's/\t/ ||| /' > train.toalign`
+
+Oder über das Python-Skript _mergefiles.py_, das in den Archiven dieser Woche enthalten ist:
+`python3 mergefiles.py train.sp.en train.sp.en > train.toalign`
 Jetzt können wir das Alignment in beide Richtungen durchführen (vorwärts, d.h. L1-L2; und rückwärts, d.h. L2-L1):
-./fast_align -i train.toalign -d -v -o -p fwd_params >train.sp.en.en.es.align 2>fwd_err
-./fast_align -i train.toalign -r -d -v -o -p rev_params >train.sp.en.en.align 2>rev_err
-Die Alignments müssen in train.sp.en.en.align (die eng-spa-Adresse) und in train.sp.en.en.align (die spa-eng-Adresse) stehen. In fwd_params und rev_params werden die Parameter des Alignments gespeichert. Wir werden sie in diesem Seminar nicht verwenden, aber sie können genutzt werden, um kleinere Korpora (aus denen nicht so viele Statistiken gewonnen werden können) anhand der Parameter eines früheren Alignments eines größeren Korpus zu alignieren. Für das Training der Engines können wir die obigen Befehle vereinfachen, indem wir
-./fast_align -i train.toalign -d -v -o >train.sp.en.es.align
-./fast_align -i train.toalign -r -d -v -o >train.sp.en.en.en.align 
+* `./fast_align -i train.toalign -d -v -o -p fwd_params >train.sp.en.en.es.align 2>fwd_err`
+* `./fast_align -i train.toalign -r -d -v -o -p rev_params >train.sp.en.en.align 2>rev_err`
+Die Alignments müssen in train.sp.en.en.align (die eng-spa-Adresse) und in train.sp.en.en.align (die spa-eng-Adresse) stehen. In fwd_params und rev_params werden die Parameter des Alignments gespeichert. Wir werden sie in diesem Seminar nicht verwenden, aber sie können genutzt werden, um kleinere Korpora (aus denen nicht so viele Statistiken gewonnen werden können) anhand der Parameter eines früheren Alignments eines größeren Korpus zu alignieren. Für das Training der Engines können wir die obigen Befehle vereinfachen, indem Sie folgendes eingeben:
+* `./fast_align -i train.toalign -d -v -o >train.sp.en.es.align`
+* `./fast_align -i train.toalign -r -d -v -o >train.sp.en.en.en.align` 
 Es ist wichtig zu überprüfen, dass alle train.sp-Dateien die gleichen Zeilen haben:
+```
 wc -l *.sp.*
   1145905 zug.sp.en
   1145905 train.sp.en.en.en.align
   1145905 zug.sp.en.es
   1145905 zug.sp.en.es.en.align
-  4583620 insgesamt
+  4583620 total
+```
 Du kannst das Ergebnis des Alignments in der Datei [alineacion.zip](http://lpg.uoc.edu/seminarioTAN/semana_7/alineacion.zip) herunterladen.
