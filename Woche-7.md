@@ -79,7 +79,7 @@ They ￭'re the teacher ￭'s best students ￭.
 echo "They ￭'re the teacher ￭'s best students ￭." | python3 MTUOC_tokenizer_eng.py detokenize_j
 They're the teacher's best students.
 ```
-Diese Tokenisierungsmarkierung erleichtert die anschließende Detokenisierung.
+Diese Tokenisierungsmarkierung erleichtert die anschliessende Detokenisierung.
 tokenize_jn / detokenize_jn: Tokenisierung mit „Joiner“-Marken und die Trennung der Ziffern von numerischen Ausdrücken und die entsprechende Detokenisierung:
 echo „L'àvia ha guanyat 145.765 euros a la Loteria.“ | python3 MTUOC_tokenizer_cat.py tokenize_jn
 L'￭ àvia ha guanyat 1￭ 4￭ 5 ￭.￭ 7￭ 6￭ 5 euros a la Loteria ￭.
@@ -90,11 +90,13 @@ echo „L'àvia ha guanyat 145.756 euros a la Loteria.“ | python3 MTUOC_tokeni
 L' àvia ▁ha ▁guanyat ▁1 4 5 . 7 5 6 ▁euros ▁a ▁la ▁Loteria .
 ::warning:: ::warning:: ::warning:: 
 
+> Aufgabe :smile:: Was bedeutet der Satz "L'àvia ha guanyat 145.765 euros a la Loteria."
+
 #### 3.2 Truecasing
 :warning: In diesem Abschnitt gibt es keine praktischen Beispiele und Übungen. ⚠️ 
 
 Beim _[Trucasing](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-Truecasing)_ werden jedem Token die Gross- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Grossschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
-Es ist wichtig, daran zu denken, dass die Gross- und Kleinschreibung nur für Sprachen sinnvoll ist, die Groß- und Kleinbuchstaben haben. Nur Sprachen, die die folgenden Alphabete verwenden, haben Groß- und Kleinbuchstaben:
+Es ist wichtig, daran zu denken, dass die Gross- und Kleinschreibung nur für Sprachen sinnvoll ist, die Gross- und Kleinbuchstaben haben. Nur Sprachen, die die folgenden Alphabete verwenden, haben Gross- und Kleinbuchstaben:
 * Armenisch
 * Kyrillisch
 * Griechisch
@@ -154,7 +156,7 @@ _Der Frühling wird bald in Barcelona ankommen_ (wobei aus stilistischen Gründe
 Der Frühling wird bald in Barcelona ankommen.
 
 Das Gegenteil davon ist die _Detruecasing_, bei der in der Regel nur das erste Wort des Satzes grossgeschrieben wird (wenn die orthotypografischen Regeln der betreffenden Sprache dies erfordern). Es ist jedoch sehr wichtig zu beachten, dass die Regeln für die Grossschreibung von der jeweiligen Sprache abhängen. Im Deutschen werden zum Beispiel alle Substantive mit dem ersten Buchstaben grossgeschrieben, während dies in vielen anderen Sprachen nur bei Eigennamen der Fall ist.
-Das Verfahren der _Truecasin_ ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die SentencePiece verwenden (ein Algorithmus, auf den wir später noch eingehen werden), ist die Gross-/Kleinschreibung optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Groß- und Kleinbuchstaben zu verarbeiten.
+Das Verfahren der _Truecasin_ ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die SentencePiece verwenden (ein Algorithmus, auf den wir später noch eingehen werden), ist die Gross-/Kleinschreibung optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Gross- und Kleinbuchstaben zu verarbeiten.
 Es ist wichtig, dass wir die Gross- und Kleinschreibung sowohl auf den Trainingskorpus anwenden, bevor wir das System trainieren, als auch, wenn das trainierte System läuft, um den Eingabesatz für das System zu korrigieren und den übersetzten Ausgabesatz zu entzerren.
 
 #### 3.3 Behandlung von numerischen Ausdrücken
@@ -167,21 +169,105 @@ Neuronale Systeme: Die Ziffern in numerischen Ausdrücken werden im Trainingskor
 #### 3.4. Verarbeitung von e-mails und URLs
 
 Diese beiden Elemente, E-Mails und URLs, sind in der Regel nicht übersetzbar und erfordern eine besondere Behandlung. Sie werden normalerweise sowohl im Trainingskorpus als auch im zu übersetzenden Satz durch Codes ersetzt und nach der Übersetzung des Satzes durch die entsprechenden Originale wiederhergestellt:
-* Ersetzen von E-Mails durch einen Code (standardmäßig @EMAIL@).
-* Ersetzen von URLs durch einen Code (standardmäßig @URL@).
+* Ersetzen von E-Mails durch einen Code (standardmässig @EMAIL@).
+* Ersetzen von URLs durch einen Code (standardmässig @URL@).
 
 > Aufgabe 3: Laden Sie das Skript emailUrlsErstzen.py mit dem Befehl `wget https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/emailUrlsErstzen.py ` herunter. Testen Sie es an den Dateien:
 > * [https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/e-mail-url-it.txt](e-mail-url-it.txt) bzw.
 > * [https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/e-mail-url-it.txt](e-mail-url-it.txt)
+>
 > Die Syntax lautet `python3 emailUrlsErstzen.py eingabedatei.txt ausgabedatei.txt` 
-> Wurdne die ricitegen E-Mail-Adressn und URLS ersetzte? Fallen Ihnen andere mögliche Porblemfälle eein?
+> Wurden die richtigen E-Mail-Adressen und URLS ersetzte? Fallen Ihnen andere mögliche Problemfälle ein?
 
 #### 3.5. Unterwörter
-#####3.5.a. Einführung
-Frühe neuronale Systeme hatten ein grosses Problem mit der Erweiterung des Wortschatzes, d.h. mit der Anzahl der verschiedenen Wörter (eigentlich Formen, d.h. flektierte Wörter), die sie übersetzen konnten. Da jedes Wort (eigentlich eine Form) zu einem Vektor wird und das System mit diesen Vektoren arbeitet, war die Anzahl der Wörter endlich. Wenn die Zahl der möglichen Wörter zu groß war, benötigte das System zu viel Speicherplatz, und wenn sie klein war, war die Zahl der unbekannten Wörter zu groß.
-Bei diesen Systemen kam es oft vor, dass ein Satz wie „Ich habe meine Ferien in Spanien verbracht“ in einem System, das „Spanien“ nicht im Wörterbuch hatte, aber z. B. „Frankreich“, als „Ich habe meine Ferien in Frankreich verbracht“ übersetzt wurde. Eine Strategie bestand darin, die unbekannten Wörter durch eine Markierung zu ersetzen, z. B. <unk>, so dass der Ausgangssatz „Ich habe meine Ferien in <unk> verbracht“ lautete, was mit „Ich habe meine Ferien in <unk> verbracht“ übersetzt wurde. Sobald die Übersetzung feststand, wurde das Original des unbekannten Wortes gesucht und in die Übersetzung eingesetzt, entweder direkt, was zu „Ich habe meine Ferien in Spanien verbracht“ führte, oder durch Nachschlagen in einem Wörterbuch, das, wenn es das Wort Spanien-Spanien enthielt, die richtige Übersetzung ergab: „Ich habe meine Ferien in Spanien verbracht“.
-Seit ein paar Jahren besteht die am weitesten verbreitete Strategie zur Lösung des Problems des begrenzten Wortschatzes darin, mit Teilwörtern, also mit Wortfragmenten, zu arbeiten. Auf diese Weise werden die häufigsten Wörter (eigentlich Formen) in ihrer Gesamtheit verwendet, aber die weniger häufigen werden in häufige Brocken zerlegt. Auf diese Weise können alle Wörter entweder als Ganzes oder in Fragmenten dargestellt werden. Das System übersetzt Wörter und Teilwörter, was zu einer Übersetzung mit Wörtern und Teilwörtern führt. Am Ende des Prozesses werden die Teile der übersetzten Teilwörter zusammengefügt.
-In diesem Abschnitt werden wir uns zwei der Algorithmen ansehen, die für die Berechnung und Verwendung von Teilwörtern verwendet werden:_ subword-nmt_ und _sentencepiece_. Wie wir später noch sehen werden, geht _sentencepiece_ über die Berechnung und Verwendung von Teilwörtern hinaus und zielt darauf ab, ein unüberwachter universeller Tokenisierer und Detokenisierer zu sein.
+
+##### 3.5.a. Einführung
+
+
+Die ersten neuronalen Systeme hatten ein grosses Problem mit der Erweiterung des Vokabulars, das heisst, mit der Anzahl unterschiedlicher Wörter (genauer gesagt mit Formen, also flektierten oder deklinierten Wörtern), die sie übersetzen konnten. Da jedes Wort (genauer gesagt jede Form) in einen Vektor umgewandelt wird und das System mit diesen Vektoren arbeitet, war die Anzahl der Wörter begrenzt. Wenn die mögliche Anzahl an Wörtern sehr gross war, benötigte das System viel Speicher, um zu arbeiten, und wenn sie klein war, war die Anzahl der unbekannten Wörter zu gross.
+
+Mit diesen Systemen kam es häufig vor, dass ein Satz wie „I spent my holidays in Spain“ in einem System, das „Spain“ nicht in seinem Wörterbuch hatte, dafür aber z.B. das Wort. „France“, so übersetzt wurde: „He pasado mis vacaciones en Francia“. Eine Strategie, die angewendet wurde, bestand darin, unbekannte Wörter durch eine Markierung wie `<unk>` zu ersetzen. Der Ausgangssatz wurde also zu „I spent my holidays in <unk>“, und die Übersetzung lautete dann „He pasado mis vacaciones en <unk>“. Nachdem die Übersetzung erstellt wurde, wurde das ursprüngliche unbekannte Wort in der Übersetzung wiederhergestellt, entweder direkt, sodass der Satz „He pasado mis vacaciones en Spain.“ lautete, oder durch eine Abfrage in einem Wörterbuch. Wenn das Wörterbuch z. B. die Übersetzung „Spain–España“ enthielt, ergab sich die korrekte Übersetzung: „He pasado mis vacaciones en España.“
+
+Seit einigen Jahren ist die am weitesten verbreitete Strategie zur Lösung des Vokabularproblems die Arbeit mit Unterwörtern (Subwords), also mit Wortfragmenten. Auf diese Weise werden **häufig verwendete Wörter** (genauer gesagt Formen) vollständig verwendet, während **weniger häufige Wörter** in häufigere Fragmente zerlegt werden. So können alle Wörter dargestellt werden, sei es in vollständiger Form oder in Fragmenten. Das System übersetzt Wörter und Unterwörter, was zu einer Übersetzung mit vollständigen Wörtern und Unterwörtern führt. Am Ende des Prozesses werden die Fragmente der übersetzten Unterwörter zusammengefügt.
+
+Hier ein kleines beispiel:
+
+Angenommen, Sie habeneinen Satz in einem Trainingskorpus für maschinelle Übersetzung:
+
+> **Englisch:** "I am enjoying the unpredictability of this novel."
+>  
+> **Deutsch:** "Ich geniesse die Unvorhersehbarkeit dieses Romans."
+
+Das Problem ist, dass Wörter wie _unpredictability_ oder _Unvorhersehbarkeit_ selten vorkommen und möglicherweise nicht im Vokabular des Modells enthalten sind. Das führt zu schlechten Übersetzungsergebnissen, weil das Modell sie als unbekannt (`<unk>`) markiert oder falsch verarbeitet.
+
+* **Schritt 1: Subword-Segmentierung**
+Mit einem Algorithmus wie **Byte Pair Encoding (BPE)** oder **SentencePiece** wird das Vokabular in kleinere, häufig vorkommende Wortbestandteile (Subwords) zerlegt. Dabei werden häufige Wortteile erkannt und separat behandelt.
+
+Beispiel mit Byte Pair Encoding:
+1. **Englischer Satz:**
+   - Original: "unpredictability"
+   - Zerlegt: `un` + `predict` + `able` + `ity`
+
+2. **Deutscher Satz:**
+   - Original: "Unvorhersehbarkeit"
+   - Zerlegt: `Un` + `vor` + `her` + `seh` + `bar` + `keit`
+
+Das Ergebnis:
+* Wörter werden in Subwords zerlegt, die auch in anderen Wörtern häufig vorkommen, z. B. `predict` in _predictable_, `keit` in _Möglichkeit_.
+
+
+* **Schritt 2: Training mit Subwords**
+Das maschinelle Übersetzungsmodell wird jetzt nicht mehr auf ganzen Wörtern trainiert, sondern auf den Subwords. Dadurch:
+- Kann das Modell seltener Wörter besser verstehen, weil es deren Bestandteile kennt.
+- Wird das Vokabular kleiner, weil viele Subwords wiederverwendet werden können.
+
+** Training-Daten nach Subword-Segmentierung:**
+**Englisch:**  
+`I am enjoy ing the un predict able ity of this novel .`  
+**Deutsch:**  
+`Ich geniess e die Un vor her seh bar keit dieses Romans .`
+
+ **Schritt 3: Übersetzung mit Subwords**
+
+Wenn das Modell später einen neuen Satz wie:
+> **"She admired the unpredictability of life."**
+
+übersetzen soll, und "unpredictability" nicht im Wörterbuch steht, wird es trotzdem richtig segmentiert:
+
+- Zerlegt: `un` + `predict` + `able` + `ity`
+
+Das Modell erkennt die Bestandteile und generiert eine Übersetzung:
+
+> **"Sie bewunderte die Unvorhersehbarkeit des Lebens."**
+
+
+
+### **Schritt 4: Rekonstruktion des Satzes**
+Am Ende des Übersetzungsprozesses werden die Subwords wieder zusammengefügt, um lesbare Sätze zu erhalten.
+
+- **Zwischenzustand (Subwords):**  
+  `Sie bewunderte die _Un vor her seh bar keit des Lebens_ .`
+
+- **Finaler Satz:**  
+  `Sie bewunderte die Unvorhersehbarkeit des Lebens.`
+
+Das Subword-Verfahren ist besonders nützlich für Sprachen mit komplexen Wortformen wie Deutsch oder Türkisch, da es flexibel auf Wortbestandteile wie Präfixe, Stämme und Suffixe eingehen kann.
+
+>Aufgabe X: 
+> Hier ist eine kleine Aufgabe, die zeigt, wie Subword-Segmentierung funktioniert. Sie können sie manuell oder mit einem Skript lösen.
+
+> Gegeben ist der folgende Satz:
+>
+>    * Englisch: `unpredictable outcomes are unexpected.`
+>    * Deutsch: `Unvorhersehbare Ergebnisse sind überraschend.`
+>    * Italienisch: `Risultati imprevedibili sono sorprendenti.`
+>
+>    Zerlegen Sie die Wörter in häufige Subwords (manuell oder mit Regeln). Orientieren Sie sich dich an  folgenden Beispielen:
+>        * Zerlegen Sie Präfixe wie "un-", "vor-", "un-" "im-" (negierende Präfixe).
+>        * Zerlegen Sie häufige Suffixe wie "-able", "-keit", "-lich", "-ibili", "-ati"....
+>        * Erhalten Sie den Hauptstamm des Wortes.
+
+In diesem Abschnitt werden wir zwei Algorithmen betrachten, die zur Berechnung und Verwendung von Unterwörtern eingesetzt werden: **subword-nmt** und **sentencepiece**. Wie wir etwas später sehen werden, geht **sentencepiece** über die Berechnung und Verwendung von Unterwörtern hinaus und strebt an, ein universeller, unbeaufsichtigter Tokenizer und Detokenizer zu sein.
 
 
 **3.1.5.b. subword-nmt**
@@ -226,8 +312,8 @@ Es liegt also in unserem Ermessen, ob wir uns für:
 Tokenisierung und Truecasing vor der Anwendung von SentencePiece.
 Nur sentencepiece verwenden.
 Obwohl es keine allgemeingültige Regel gibt, um sich für die eine oder andere Option zu entscheiden, hier ein paar Tipps:
-Wenn die zu übersetzenden Texte sehr frei in der Verwendung von großgeschriebenen Sätzen sind (z. B. in Literatur, in der Kapitelüberschriften großgeschrieben werden können), ist es besser, sich für Tokenisierung, Truecase und Sentencing zu entscheiden.
-In Fällen, in denen die Verwendung von großgeschriebenen Wörtern oder Sätzen auf einige wenige, sich wiederholende Fälle beschränkt ist (z. B. in offiziellen Zeitungstexten der Regierung), ist es besser, nur sentencepiece zu verwenden.
+Wenn die zu übersetzenden Texte sehr frei in der Verwendung von grossgeschriebenen Sätzen sind (z. B. in Literatur, in der Kapitelüberschriften grossgeschrieben werden können), ist es besser, sich für Tokenisierung, Truecase und Sentencing zu entscheiden.
+In Fällen, in denen die Verwendung von grossgeschriebenen Wörtern oder Sätzen auf einige wenige, sich wiederholende Fälle beschränkt ist (z. B. in offiziellen Zeitungstexten der Regierung), ist es besser, nur sentencepiece zu verwenden.
 Wir können sentencepiece auf den tokenisierten und True-Case-Korpus anwenden, indem wir Folgendes tun (du brauchst diese Befehle nicht zu wiederholen):
 spm_train --input=corpus.true.en --model_prefix=spmodel-de --vocab_size=32000 --character_coverage=1.0 --model_type=bpe spm_encode --model=spmodel-en.model --output_format=piece <corpus100K.true.en> corpus.sp.en
 Und wir beobachten die Ergebnisse:
@@ -268,7 +354,7 @@ Um dieses Verzeichnis in das Stammverzeichnis (/) zu verschieben, wenn du Linux 
 git clone https://github.com/mtuoc/MTUOC.git
 sudo mv /MTUOC /
 Wenn du auf einem Mac arbeitest, kopiere vorher alle Dateien aus dem MacOs-Verzeichnis in das obere Verzeichnis, um die Linux-Binärdateien durch die Mac-Binärdateien zu ersetzen.
-Es ist außerdem wichtig, dass du die vollständige SentencePiece-Installation durchführst, wie unter https://github.com/google/sentencepiece beschrieben:
+Es ist ausserdem wichtig, dass du die vollständige SentencePiece-Installation durchführst, wie unter https://github.com/google/sentencepiece beschrieben:
 Das Python-Modul SentencePiece bietet einen Python-Wrapper, der sowohl das Training als auch die Segmentierung von SentencePiece unterstützt. Du kannst das Python-Binärpaket von SentencePiece installieren mit.
 pip install sentencepiece Für weitere Details siehe [Python-Modul](https://github.com/google/sentencepiece/blob/master/python/README.md)
 Erstelle und installiere die SentencePiece Kommandozeilen-Tools aus dem C++-Quellcode Die folgenden Tools und Bibliotheken werden benötigt, um SentencePiece zu erstellen:
@@ -407,7 +493,7 @@ Oder über das Python-Skript _mergefiles.py_, das in den Archiven dieser Woche e
 Jetzt können wir das Alignment in beide Richtungen durchführen (vorwärts, d.h. L1-L2; und rückwärts, d.h. L2-L1):
 * `./fast_align -i train.toalign -d -v -o -p fwd_params >train.sp.en.en.es.align 2>fwd_err`
 * `./fast_align -i train.toalign -r -d -v -o -p rev_params >train.sp.en.en.align 2>rev_err`
-Die Alignments müssen in train.sp.en.en.align (die eng-spa-Adresse) und in train.sp.en.en.align (die spa-eng-Adresse) stehen. In fwd_params und rev_params werden die Parameter des Alignments gespeichert. Wir werden sie in diesem Seminar nicht verwenden, aber sie können genutzt werden, um kleinere Korpora (aus denen nicht so viele Statistiken gewonnen werden können) anhand der Parameter eines früheren Alignments eines größeren Korpus zu alignieren. Für das Training der Engines können wir die obigen Befehle vereinfachen, indem Sie folgendes eingeben:
+Die Alignments müssen in train.sp.en.en.align (die eng-spa-Adresse) und in train.sp.en.en.align (die spa-eng-Adresse) stehen. In fwd_params und rev_params werden die Parameter des Alignments gespeichert. Wir werden sie in diesem Seminar nicht verwenden, aber sie können genutzt werden, um kleinere Korpora (aus denen nicht so viele Statistiken gewonnen werden können) anhand der Parameter eines früheren Alignments eines grösseren Korpus zu alignieren. Für das Training der Engines können wir die obigen Befehle vereinfachen, indem Sie folgendes eingeben:
 * `./fast_align -i train.toalign -d -v -o >train.sp.en.es.align`
 * `./fast_align -i train.toalign -r -d -v -o >train.sp.en.en.en.align` 
 Es ist wichtig zu überprüfen, dass alle train.sp-Dateien die gleichen Zeilen haben:
