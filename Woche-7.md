@@ -1,4 +1,4 @@
-Woche 7. Vorverarbeitung paralleler Korpora für das Training neuronaler Maschinenübersetzungssysteme.
+## Woche 7: Vorverarbeitung paralleler Korpora für das Training neuronaler Maschinenübersetzungssysteme.
 
 ### 1. Einleitung
 
@@ -52,13 +52,14 @@ und wir erhalten:
 Wir können eine ganze Datei tokenisieren und sie an eine andere Datei senden, indem wir den folgenden befehl verwenden.
 `python3 MTUOC_tokenizer_eng.py < input.txt > output.txt` (für einen englischsprachige Datei)
 
-Hier finden Sie Besipieldateien für Englsich, Deutsch und Italienisch:
+Hier finden Sie Beispieldateien für Englisch, Deutsch und Italienisch:
 * `wget https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/Tokenisierung-en.txt`
 * `wget https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/Tokenisierung-de.txt`
 * `wget https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/Tokenisierung-it.txt`
 
+> Aufgabe 1: Führt Die Tokenisierung der Beispieldateien auf Englisch und Deutsch oder Italienisch durch. Wie gehen die Tokenizer mit Anführungszeichen, Apostrophen, Bindestrichen und Satzzeichen um? Speichert die entstandenen Dateien und euren Antwort auf die Frage. 
 
-Die Umkehrung von tokenize wird detokenize genannt:
+Die Umkehrung von _tokenize_ wird `detokenize` genannt:
 `echo "They 're the teacher 's best students ." | python3 MTUOC_tokenizer_eng.py detokenize`
 Das Ergebnis ist:
 `They're the teacher's best students.`
@@ -66,6 +67,7 @@ Du kannst diese Operation auch für eine ganze Datei durchführen:
 
 `python3 MTUOC_tokenizer_eng.py detokenize < input.txt > output.txt` (wieder für eine englishcsprachige Datei)
 
+> Aufgabe 2: Führt Die Deokenisierung der an den Dateien mit den Ergebnissen der Tolenisieirung durch. Wurden die Sätze wieder korrekt zusammengeführt? Ladet eure Ergebnisse und die aus Aufgabe 1 unter Aufgabe 1 & 2 auf Moodle hoch.  
 
 ::warning:: ::warning:: ::warning:: Muss nicht bearbeitet werden
 In der aktuellen Version sind verschiedene Tokenize- und Detokenize-Modi verfügbar:
@@ -90,12 +92,13 @@ L' àvia ▁ha ▁guanyat ▁1 4 5 . 7 5 6 ▁euros ▁a ▁la ▁Loteria .
 
 #### 3.2 Truecasing
 
-Bei der Getrennt- und Zusammenschreibung werden jedem Token die Gross- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Großschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
+Bei der _Turecasing_ werden jedem Token die Gross- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Grossschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
 Es ist wichtig, daran zu denken, dass die Gross- und Kleinschreibung nur für Sprachen sinnvoll ist, die Groß- und Kleinbuchstaben haben. Nur Sprachen, die die folgenden Alphabete verwenden, haben Groß- und Kleinbuchstaben:
 * Armenisch
 * Kyrillisch
 * Griechisch
 * Latein
+
 Daher wird bei den folgenden Sprachen NICHT zwischen Gross- und Kleinschreibung unterschieden (Liste übersetzt von https://www.quora.com/Which-languages-have-no-capitalized-letter):
 * Amharisch
 * Arabisch
@@ -144,13 +147,13 @@ Daher wird bei den folgenden Sprachen NICHT zwischen Gross- und Kleinschreibung 
 * Uyghurisch
 * Jiddisch
 
-Der Truecasing-Prozess wird normalerweise in zwei Schritten durchgeführt: das Training eines Truecasing-Modells und das Truecasing des Korpus oder Satzes. Das MTUOC-Projekt stellt Programme sowohl für das Training des Modells als auch für das Truecasing zur Verfügung. Wir werden diese Programme in den Skripten zur Vorverarbeitung des Korpus verwenden.
-Wenn wir zum Beispiel einen Satz haben wie:
-_Der Frühling wird bald in Barcelona ankommen_ (wobei aus stilistischen Gründen der erste Buchstabe gros geschrieben wurde). Der entsprechende Satz mit richtiger Großschreibung lautet:
+Der Truecasing-Prozess wird normalerweise in zwei Schritten durchgeführt: das Training eines Truecasing-Modells und das Truecasing des Korpus oder Satzes. Das MTUOC-Projekt stellt Programme sowohl für das Training des Modells als auch für das Truecasing zur Verfügung. Wir werden diese Programme später in den Skripten zur Vorverarbeitung des Korpus verwenden.
+Wenn wir zum Beispiel eine Überschrift haben wie:
+_Der Frühling wird bald in Barcelona ankommen_ (wobei aus stilistischen Gründen der erste Buchstabe gross geschrieben wurde). Der entsprechende Satz mit richtiger Grossschreibung lautet:
 Der Frühling wird bald in Barcelona ankommen.
 
-Das Gegenteil davon ist die Getrenntschreibung, bei der in der Regel nur das erste Wort des Satzes grossgeschrieben wird (wenn die orthotypografischen Regeln der betreffenden Sprache dies erfordern). Es ist jedoch sehr wichtig zu beachten, dass die Regeln für die Grossschreibung von der jeweiligen Sprache abhängen. Im Deutschen werden zum Beispiel alle Substantive mit dem ersten Buchstaben grossgeschrieben, während dies im Spanischen nur bei Eigennamen der Fall ist.
-Das Verfahren der Grossschreibung ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die SentencePiece verwenden (ein Algorithmus, auf den wir später noch eingehen werden), ist die Gross-/Kleinschreibung optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Groß- und Kleinbuchstaben zu verarbeiten.
+Das Gegenteil davon ist die _Detruecasing_, bei der in der Regel nur das erste Wort des Satzes grossgeschrieben wird (wenn die orthotypografischen Regeln der betreffenden Sprache dies erfordern). Es ist jedoch sehr wichtig zu beachten, dass die Regeln für die Grossschreibung von der jeweiligen Sprache abhängen. Im Deutschen werden zum Beispiel alle Substantive mit dem ersten Buchstaben grossgeschrieben, während dies in vielen anderen Sprachen nur bei Eigennamen der Fall ist.
+Das Verfahren der _Truecasin_ ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die SentencePiece verwenden (ein Algorithmus, auf den wir später noch eingehen werden), ist die Gross-/Kleinschreibung optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Groß- und Kleinbuchstaben zu verarbeiten.
 Es ist wichtig, dass wir die Gross- und Kleinschreibung sowohl auf den Trainingskorpus anwenden, bevor wir das System trainieren, als auch, wenn das trainierte System läuft, um den Eingabesatz für das System zu korrigieren und den übersetzten Ausgabesatz zu entzerren.
 
 #### 3.3 Behandlung von numerischen Ausdrücken
@@ -168,15 +171,15 @@ Diese beiden Elemente, E-Mails und URLs, sind in der Regel nicht übersetzbar un
 Frühe neuronale Systeme hatten ein grosses Problem mit der Erweiterung des Wortschatzes, d.h. mit der Anzahl der verschiedenen Wörter (eigentlich Formen, d.h. flektierte Wörter), die sie übersetzen konnten. Da jedes Wort (eigentlich eine Form) zu einem Vektor wird und das System mit diesen Vektoren arbeitet, war die Anzahl der Wörter endlich. Wenn die Zahl der möglichen Wörter zu groß war, benötigte das System zu viel Speicherplatz, und wenn sie klein war, war die Zahl der unbekannten Wörter zu groß.
 Bei diesen Systemen kam es oft vor, dass ein Satz wie „Ich habe meine Ferien in Spanien verbracht“ in einem System, das „Spanien“ nicht im Wörterbuch hatte, aber z. B. „Frankreich“, als „Ich habe meine Ferien in Frankreich verbracht“ übersetzt wurde. Eine Strategie bestand darin, die unbekannten Wörter durch eine Markierung zu ersetzen, z. B. <unk>, so dass der Ausgangssatz „Ich habe meine Ferien in <unk> verbracht“ lautete, was mit „Ich habe meine Ferien in <unk> verbracht“ übersetzt wurde. Sobald die Übersetzung feststand, wurde das Original des unbekannten Wortes gesucht und in die Übersetzung eingesetzt, entweder direkt, was zu „Ich habe meine Ferien in Spanien verbracht“ führte, oder durch Nachschlagen in einem Wörterbuch, das, wenn es das Wort Spanien-Spanien enthielt, die richtige Übersetzung ergab: „Ich habe meine Ferien in Spanien verbracht“.
 Seit ein paar Jahren besteht die am weitesten verbreitete Strategie zur Lösung des Problems des begrenzten Wortschatzes darin, mit Teilwörtern, also mit Wortfragmenten, zu arbeiten. Auf diese Weise werden die häufigsten Wörter (eigentlich Formen) in ihrer Gesamtheit verwendet, aber die weniger häufigen werden in häufige Brocken zerlegt. Auf diese Weise können alle Wörter entweder als Ganzes oder in Fragmenten dargestellt werden. Das System übersetzt Wörter und Teilwörter, was zu einer Übersetzung mit Wörtern und Teilwörtern führt. Am Ende des Prozesses werden die Teile der übersetzten Teilwörter zusammengefügt.
-In diesem Abschnitt werden wir uns zwei der Algorithmen ansehen, die für die Berechnung und Verwendung von Teilwörtern verwendet werden: subword-nmt und sentencepiece. Wie wir später noch sehen werden, geht sentencepiece über die Berechnung und Verwendung von Teilwörtern hinaus und zielt darauf ab, ein unüberwachter universeller Tokenisierer und Detokenisierer zu sein.
+In diesem Abschnitt werden wir uns zwei der Algorithmen ansehen, die für die Berechnung und Verwendung von Teilwörtern verwendet werden:_ subword-nmt_ und _sentencepiece_. Wie wir später noch sehen werden, geht _sentencepiece_ über die Berechnung und Verwendung von Teilwörtern hinaus und zielt darauf ab, ein unüberwachter universeller Tokenisierer und Detokenisierer zu sein.
 
 
 **3.1.5.b. subword-nmt**
-Alle Details zu diesem Algorithmus findest du auf Github: [https://github.com/rsennrich/subword-nmt](https://github.com/rsennrich/subword-nmt%C2%A0)
+Alle Details zu diesem Algorithmus finden Sie auf Github: [https://github.com/rsennrich/subword-nmt](https://github.com/rsennrich/subword-nmt%C2%A0)
 Es könnte auch interessant sein, den Artikel zu lesen:
 [Sennrich, R., Haddow, B., & Birke, A. (2015).](https://arxiv.org/abs/1508.07909) [Neuronale maschinelle Übersetzung von seltenen Wörtern mit Teilworteinheiten. arXiv preprint arXiv:1508.07909.](https://arxiv.org/abs/1508.07909)
 Um subword-nmt zu verwenden, musst du es installieren:
-sudo pip3 install subword-nmt
+_sudo pip3 install subword-nmt_
 Dann können wir es benutzen, indem wir zuerst das trainierte Modell trainieren und dann anwenden (das brauchst du jetzt nicht zu tun, da wir es im praktischen Teil mit Skripten machen werden.
 subword-nmt learn-bpe -s {num_operations} < {train_file} > {codes_file}
 subword-nmt apply-bpe -c {codes_file} < {test_file} > {out_file}
