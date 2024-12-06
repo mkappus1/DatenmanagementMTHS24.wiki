@@ -91,8 +91,9 @@ L' àvia ▁ha ▁guanyat ▁1 4 5 . 7 5 6 ▁euros ▁a ▁la ▁Loteria .
 ::warning:: ::warning:: ::warning:: 
 
 #### 3.2 Truecasing
+:warning: In diesem Abschnitt gibt es keine praktischen Beispiele und Übungen. ⚠️ 
 
-Bei der _Turecasing_ werden jedem Token die Gross- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Grossschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
+Beim _[Trucasing](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-Truecasing)_ werden jedem Token die Gross- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Grossschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
 Es ist wichtig, daran zu denken, dass die Gross- und Kleinschreibung nur für Sprachen sinnvoll ist, die Groß- und Kleinbuchstaben haben. Nur Sprachen, die die folgenden Alphabete verwenden, haben Groß- und Kleinbuchstaben:
 * Armenisch
 * Kyrillisch
@@ -157,14 +158,23 @@ Das Verfahren der _Truecasin_ ist beim Training statistischer Systeme sehr verbr
 Es ist wichtig, dass wir die Gross- und Kleinschreibung sowohl auf den Trainingskorpus anwenden, bevor wir das System trainieren, als auch, wenn das trainierte System läuft, um den Eingabesatz für das System zu korrigieren und den übersetzten Ausgabesatz zu entzerren.
 
 #### 3.3 Behandlung von numerischen Ausdrücken
-Numerische Ausdrücke müssen sowohl in statistischen als auch in neuronalen Systemen besonders behandelt werden. Es ist zu bedenken, dass es eine unendliche Anzahl verschiedener numerischer Ausdrücke gibt, so dass es unmöglich wäre, die Übersetzung jedes einzelnen zu lernen. Die Strategie für die Verarbeitung numerischer Ausdrücke ist für statistische und neuronale Systeme unterschiedlich:
-Statistische Systeme: Numerische Ausdrücke werden in den Trainingskorpora und in den vom System zu übersetzenden Sätzen durch einen Code (@NUM@) ersetzt und in den übersetzten Sätzen wiederhergestellt.
-Neuronale Systeme: Ziffern werden im Trainingskorpus und in den zu übersetzenden Sätzen durch Leerzeichen von numerischen Ausdrücken getrennt. Die Leerzeichen zwischen den Ziffern werden entfernt, wenn eine Übersetzung empfangen wird.
+⚠️ In diesem Abschnitt gibt es keine praktischen Beispiele und Übungen. ⚠️ 
 
-####3.4. Verarbeitung von e-mails und URLs
+Numerische Ausdrücke müssen sowohl in statistischen als auch in neuronalen Systemen besonders behandelt werden. Es ist zu bedenken, dass es eine unendliche Anzahl verschiedener numerischer Ausdrücke gibt, so dass es unmöglich wäre, die Übersetzung jedes einzelnen zu lernen. Die Strategie für die Verarbeitung numerischer Ausdrücke ist für statistische und neuronale Systeme unterschiedlich:
+* Statistische Systeme: Numerische Ausdrücke werden in den Trainingskorpora und in den vom System zu übersetzenden Sätzen durch einen Code (@NUM@) ersetzt und in den übersetzten Sätzen wiederhergestellt.
+Neuronale Systeme: Die Ziffern in numerischen Ausdrücken werden im Trainingskorpus und in den zu übersetzenden Sätzen durch * Leerzeichen getrennt. Nach Erhalt einer Übersetzung werden die Leerzeichen zwischen den Ziffern entfernt.
+
+#### 3.4. Verarbeitung von e-mails und URLs
+
 Diese beiden Elemente, E-Mails und URLs, sind in der Regel nicht übersetzbar und erfordern eine besondere Behandlung. Sie werden normalerweise sowohl im Trainingskorpus als auch im zu übersetzenden Satz durch Codes ersetzt und nach der Übersetzung des Satzes durch die entsprechenden Originale wiederhergestellt:
 * Ersetzen von E-Mails durch einen Code (standardmäßig @EMAIL@).
 * Ersetzen von URLs durch einen Code (standardmäßig @URL@).
+
+> Aufgabe 3: Laden Sie das Skript emailUrlsErstzen.py mit dem Befehl `wget https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/emailUrlsErstzen.py ` herunter. Testen Sie es an den Dateien:
+> * [https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/e-mail-url-it.txt](e-mail-url-it.txt) bzw.
+> * [https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/e-mail-url-it.txt](e-mail-url-it.txt)
+> Die Syntax lautet `python3 emailUrlsErstzen.py eingabedatei.txt ausgabedatei.txt` 
+> Wurdne die ricitegen E-Mail-Adressn und URLS ersetzte? Fallen Ihnen andere mögliche Porblemfälle eein?
 
 #### 3.5. Unterwörter
 #####3.5.a. Einführung
