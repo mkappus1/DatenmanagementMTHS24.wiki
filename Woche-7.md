@@ -69,7 +69,7 @@ Du kannst diese Operation auch für eine ganze Datei durchführen:
 
 > Aufgabe 2: Führt Die Deokenisierung der an den Dateien mit den Ergebnissen der Tolenisieirung durch. Wurden die Sätze wieder korrekt zusammengeführt? Ladet eure Ergebnisse und die aus Aufgabe 1 unter Aufgabe 1 & 2 auf Moodle hoch.  
 
-::warning:: ::warning:: ::warning:: Muss nicht bearbeitet werden
+⚠️  ⚠️  ⚠️  Muss nicht bearbeitet werden
 In der aktuellen Version sind verschiedene Tokenize- und Detokenize-Modi verfügbar:
 * tokenize / detokenize: normale Tokenisierung und Detokenisierung, wie in den Beispielen oben dargestellt.
 * tokenize_j / detokenize_j: Tokenisierung mit sogenannten Joiner-Flags und die entsprechende Detokenisierung:
@@ -81,19 +81,19 @@ They're the teacher's best students.
 ```
 Diese Tokenisierungsmarkierung erleichtert die anschliessende Detokenisierung.
 tokenize_jn / detokenize_jn: Tokenisierung mit „Joiner“-Marken und die Trennung der Ziffern von numerischen Ausdrücken und die entsprechende Detokenisierung:
-echo „L'àvia ha guanyat 145.765 euros a la Loteria.“ | python3 MTUOC_tokenizer_cat.py tokenize_jn
-L'￭ àvia ha guanyat 1￭ 4￭ 5 ￭.￭ 7￭ 6￭ 5 euros a la Loteria ￭.
-echo „L'￭ àvia ha guanyat 1￭ 4￭ 5 ￭.￭ 7￭ 6￭ 5 euros a la Loteria ￭.“  | python3 MTUOC_tokenizer_cat.py detokenize_jn
-L'àvia ha guanyat 145.765 euros a la Loteria.
+`echo „L'àvia ha guanyat 145.765 euros a la Loteria.“ | python3 MTUOC_tokenizer_cat.py tokenize_jn`
+`L'￭ àvia ha guanyat 1￭ 4￭ 5 ￭.￭ 7￭ 6￭ 5 euros a la Loteria ￭.`
+`echo „L'￭ àvia ha guanyat 1￭ 4￭ 5 ￭.￭ 7￭ 6￭ 5 euros a la Loteria ￭.“  | python3 MTUOC_tokenizer_cat.py detokenize_jn`
+`L'àvia ha guanyat 145.765 euros a la Loteria.`
 tokenize_s/detokenizer_s/tokenize_sn/detokenize_sn: verwendet „Splitter“-Flags
-echo „L'àvia ha guanyat 145.756 euros a la Loteria.“ | python3 MTUOC_tokenizer_cat.py tokenize_sn
-L' àvia ▁ha ▁guanyat ▁1 4 5 . 7 5 6 ▁euros ▁a ▁la ▁Loteria .
-::warning:: ::warning:: ::warning:: 
+`echo „L'àvia ha guanyat 145.756 euros a la Loteria.“ | python3 MTUOC_tokenizer_cat.py tokenize_sn`
+`L' àvia ▁ha ▁guanyat ▁1 4 5 . 7 5 6 ▁euros ▁a ▁la ▁Loteria .`
+⚠️  ⚠️  ⚠️
 
 > Aufgabe :smile:: Was bedeutet der Satz "L'àvia ha guanyat 145.765 euros a la Loteria."
 
 #### 3.2 Truecasing
-:warning: In diesem Abschnitt gibt es keine praktischen Beispiele und Übungen. ⚠️ 
+⚠️  In diesem Abschnitt gibt es keine praktischen Beispiele und Übungen. ⚠️ 
 
 Beim _[Trucasing](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-Truecasing)_ werden jedem Token die Gross- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Grossschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
 Es ist wichtig, daran zu denken, dass die Gross- und Kleinschreibung nur für Sprachen sinnvoll ist, die Gross- und Kleinbuchstaben haben. Nur Sprachen, die die folgenden Alphabete verwenden, haben Gross- und Kleinbuchstaben:
@@ -152,8 +152,8 @@ Daher wird bei den folgenden Sprachen NICHT zwischen Gross- und Kleinschreibung 
 
 Der Truecasing-Prozess wird normalerweise in zwei Schritten durchgeführt: das Training eines Truecasing-Modells und das Truecasing des Korpus oder Satzes. Das MTUOC-Projekt stellt Programme sowohl für das Training des Modells als auch für das Truecasing zur Verfügung. Wir werden diese Programme später in den Skripten zur Vorverarbeitung des Korpus verwenden.
 Wenn wir zum Beispiel eine Überschrift haben wie:
-_Der Frühling wird bald in Barcelona ankommen_ (wobei aus stilistischen Gründen der erste Buchstabe gross geschrieben wurde). Der entsprechende Satz mit richtiger Grossschreibung lautet:
-Der Frühling wird bald in Barcelona ankommen.
+_Once again, **S**pring will arrive in Barcelona this year_ (wobei aus stilistischen Gründen der erste Buchstabe gross geschrieben wurde). Der entsprechende Satz mit richtiger Grossschreibung lautet:
+_Once again, **s**pring will arrive in Barcelona this year_
 
 Das Gegenteil davon ist die _Detruecasing_, bei der in der Regel nur das erste Wort des Satzes grossgeschrieben wird (wenn die orthotypografischen Regeln der betreffenden Sprache dies erfordern). Es ist jedoch sehr wichtig zu beachten, dass die Regeln für die Grossschreibung von der jeweiligen Sprache abhängen. Im Deutschen werden zum Beispiel alle Substantive mit dem ersten Buchstaben grossgeschrieben, während dies in vielen anderen Sprachen nur bei Eigennamen der Fall ist.
 Das Verfahren der _Truecasin_ ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die SentencePiece verwenden (ein Algorithmus, auf den wir später noch eingehen werden), ist die Gross-/Kleinschreibung optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Gross- und Kleinbuchstaben zu verarbeiten.
@@ -164,7 +164,8 @@ Es ist wichtig, dass wir die Gross- und Kleinschreibung sowohl auf den Trainings
 
 Numerische Ausdrücke müssen sowohl in statistischen als auch in neuronalen Systemen besonders behandelt werden. Es ist zu bedenken, dass es eine unendliche Anzahl verschiedener numerischer Ausdrücke gibt, so dass es unmöglich wäre, die Übersetzung jedes einzelnen zu lernen. Die Strategie für die Verarbeitung numerischer Ausdrücke ist für statistische und neuronale Systeme unterschiedlich:
 * Statistische Systeme: Numerische Ausdrücke werden in den Trainingskorpora und in den vom System zu übersetzenden Sätzen durch einen Code (@NUM@) ersetzt und in den übersetzten Sätzen wiederhergestellt.
-Neuronale Systeme: Die Ziffern in numerischen Ausdrücken werden im Trainingskorpus und in den zu übersetzenden Sätzen durch * Leerzeichen getrennt. Nach Erhalt einer Übersetzung werden die Leerzeichen zwischen den Ziffern entfernt.
+* Neuronale Systeme: Die Ziffern in numerischen Ausdrücken werden im Trainingskorpus und in den zu übersetzenden Sätzen durch Leerzeichen getrennt. Nach Erhalt einer Übersetzung werden die Leerzeichen zwischen den Ziffern entfernt.
+`2010` ▶️ `2￭0￭1￭0` ▶️ `2010`
 
 #### 3.4. Verarbeitung von e-mails und URLs
 
@@ -183,16 +184,15 @@ Diese beiden Elemente, E-Mails und URLs, sind in der Regel nicht übersetzbar un
 
 ##### 3.5.a. Einführung
 
-
 Die ersten neuronalen Systeme hatten ein grosses Problem mit der Erweiterung des Vokabulars, das heisst, mit der Anzahl unterschiedlicher Wörter (genauer gesagt mit Formen, also flektierten oder deklinierten Wörtern), die sie übersetzen konnten. Da jedes Wort (genauer gesagt jede Form) in einen Vektor umgewandelt wird und das System mit diesen Vektoren arbeitet, war die Anzahl der Wörter begrenzt. Wenn die mögliche Anzahl an Wörtern sehr gross war, benötigte das System viel Speicher, um zu arbeiten, und wenn sie klein war, war die Anzahl der unbekannten Wörter zu gross.
 
 Mit diesen Systemen kam es häufig vor, dass ein Satz wie „I spent my holidays in Spain“ in einem System, das „Spain“ nicht in seinem Wörterbuch hatte, dafür aber z.B. das Wort. „France“, so übersetzt wurde: „He pasado mis vacaciones en Francia“. Eine Strategie, die angewendet wurde, bestand darin, unbekannte Wörter durch eine Markierung wie `<unk>` zu ersetzen. Der Ausgangssatz wurde also zu „I spent my holidays in <unk>“, und die Übersetzung lautete dann „He pasado mis vacaciones en <unk>“. Nachdem die Übersetzung erstellt wurde, wurde das ursprüngliche unbekannte Wort in der Übersetzung wiederhergestellt, entweder direkt, sodass der Satz „He pasado mis vacaciones en Spain.“ lautete, oder durch eine Abfrage in einem Wörterbuch. Wenn das Wörterbuch z. B. die Übersetzung „Spain–España“ enthielt, ergab sich die korrekte Übersetzung: „He pasado mis vacaciones en España.“
 
 Seit einigen Jahren ist die am weitesten verbreitete Strategie zur Lösung des Vokabularproblems die Arbeit mit Unterwörtern (Subwords), also mit Wortfragmenten. Auf diese Weise werden **häufig verwendete Wörter** (genauer gesagt Formen) vollständig verwendet, während **weniger häufige Wörter** in häufigere Fragmente zerlegt werden. So können alle Wörter dargestellt werden, sei es in vollständiger Form oder in Fragmenten. Das System übersetzt Wörter und Unterwörter, was zu einer Übersetzung mit vollständigen Wörtern und Unterwörtern führt. Am Ende des Prozesses werden die Fragmente der übersetzten Unterwörter zusammengefügt.
 
-Hier ein kleines beispiel:
+Hier ein kleines Beispiel:
 
-Angenommen, Sie habeneinen Satz in einem Trainingskorpus für maschinelle Übersetzung:
+Angenommen, Sie haben einen Satz in einem Trainingskorpus für maschinelle Übersetzung:
 
 > **Englisch:** "I am enjoying the unpredictability of this novel."
 >  
@@ -240,8 +240,6 @@ Das Modell erkennt die Bestandteile und generiert eine Übersetzung:
 
 > **"Sie bewunderte die Unvorhersehbarkeit des Lebens."**
 
-
-
 ### **Schritt 4: Rekonstruktion des Satzes**
 Am Ende des Übersetzungsprozesses werden die Subwords wieder zusammengefügt, um lesbare Sätze zu erhalten.
 
@@ -254,7 +252,7 @@ Am Ende des Übersetzungsprozesses werden die Subwords wieder zusammengefügt, u
 Das Subword-Verfahren ist besonders nützlich für Sprachen mit komplexen Wortformen wie Deutsch oder Türkisch, da es flexibel auf Wortbestandteile wie Präfixe, Stämme und Suffixe eingehen kann.
 
 >Aufgabe X: 
-> Hier ist eine kleine Aufgabe, die zeigt, wie Subword-Segmentierung funktioniert. Sie können sie manuell oder mit einem Skript lösen.
+> Hier ist eine kleine Aufgabe, die zeigt, wie Subword-Segmentierung funktioniert. 
 
 > Gegeben ist der folgende Satz:
 >
@@ -267,31 +265,41 @@ Das Subword-Verfahren ist besonders nützlich für Sprachen mit komplexen Wortfo
 >        * Zerlegen Sie häufige Suffixe wie "-able", "-keit", "-lich", "-ibili", "-ati"....
 >        * Erhalten Sie den Hauptstamm des Wortes.
 
+
 In diesem Abschnitt werden wir zwei Algorithmen betrachten, die zur Berechnung und Verwendung von Unterwörtern eingesetzt werden: **subword-nmt** und **sentencepiece**. Wie wir etwas später sehen werden, geht **sentencepiece** über die Berechnung und Verwendung von Unterwörtern hinaus und strebt an, ein universeller, unbeaufsichtigter Tokenizer und Detokenizer zu sein.
 
 
 **3.1.5.b. subword-nmt**
+
 Alle Details zu diesem Algorithmus finden Sie auf Github: [https://github.com/rsennrich/subword-nmt](https://github.com/rsennrich/subword-nmt%C2%A0)
+
+
 Es könnte auch interessant sein, den Artikel zu lesen:
 [Sennrich, R., Haddow, B., & Birke, A. (2015).](https://arxiv.org/abs/1508.07909) [Neuronale maschinelle Übersetzung von seltenen Wörtern mit Teilworteinheiten. arXiv preprint arXiv:1508.07909.](https://arxiv.org/abs/1508.07909)
-Um subword-nmt zu verwenden, musst du es installieren:
-_sudo pip3 install subword-nmt_
-Dann können wir es benutzen, indem wir zuerst das trainierte Modell trainieren und dann anwenden (das brauchst du jetzt nicht zu tun, da wir es im praktischen Teil mit Skripten machen werden.
+Um subword-nmt zu verwenden, müssen Sie es zuerst installieren:
+
+`sudo pip3 install subword-nmt`
+
+Dann können Sie es benutzen, indem wir zuerst das trainierte Modell trainieren und dann anwenden (das müssen Sie hier nicht ausführen da wir es im praktischen Teil mit Skripten machen werden.
 subword-nmt learn-bpe -s {num_operations} < {train_file} > {codes_file}
 subword-nmt apply-bpe -c {codes_file} < {test_file} > {out_file}
+
 Zum Beispiel für den Satz
-Die Türkei diskriminiert die Pharmahersteller in der EU, indem sie sie zwingt, ihre Produktion dorthin zu verlagern.
-Wenn diskriminieren ein seltenes Wort im Korpus ist, würde der Algorithmus folgendes ergeben:
-Die Türkei diskriminiert die Pharmaproduzenten in der EU, indem sie sie zwingt, ihre Produktion dorthin zu verlagern.
+`Turkey is discriminating against EU pharmaceuticals producers by forcing them to move production there .`
+Angenommen _discriminating_ ist ein seltenes Wort im Korpus, dann würde der Algorithmus folgendes ergeben:
+`Turkey is discrimin@@ ating against EU pharmaceuticals producers by forcing them to move production there .`
 Wie wir sehen, wurden die weniger häufigen Wörter mit Hilfe des @@-Symbols aufgeteilt. Die ursprüngliche Segmentierung kann mit einer einfachen Ersetzung wiederhergestellt werden:
+
 sed -r 's/(@@ )|(@@ ?$)//g'
+
 Wenn wir also tun:
-echo „Die Türkei diskrimin@@ atiert EU-Pharmaproduzenten, indem sie sie zwingt, ihre Produktion dorthin zu verlagern.“ | sed -r 's/(@@ )|(@@ ?$)//g'
+`echo "Turkey is discrimin@@ ating against EU pharmaceuticals producers by forcing them to move production there ." | sed -r 's/(@@ )|(@@ ?$)//g'`
 Wir erhalten
-Die Türkei diskriminiert die Pharmaproduzenten in der EU, indem sie sie zwingt, ihre Produktion dorthin zu verlagern.
+`Turkey is discriminating against EU pharmaceuticals producers by forcing them to move production there .`
+
 Es ist interessant, den Abschnitt „BEST PRACTICE ADVICE FOR BYTE PAIR ENCODING IN NMT“ im [Github des Projekts](https://github.com/rsennrich/subword-nmt) zu lesen. Es sollte daran erinnert werden, dass als Standardpraxis Unterworteinheiten berechnet werden:
-für Sprachen, die dasselbe Alphabet verwenden: gleichzeitig (d. h. durch Verkettung der Korpora) für die Ausgangs- und die Zielsprache.
-für Sprachen, die nicht dasselbe Alphabet verwenden: für jede Sprache separat.
+* für Sprachen, die dasselbe Alphabet verwenden: gleichzeitig (d. h. durch Verkettung der Korpora) für die Ausgangs- und die Zielsprache.
+* für Sprachen, die nicht dasselbe Alphabet verwenden: für jede Sprache separat.
 Wichtig ist auch, dass bei der Verwendung von subword-nmt die Korpora tokenisiert und truecased werden müssen.
 **3.5.c.** sentencepiece
 Alle Details zu sentencepiece findest du auf Github: https://github.com/google/sentencepiece
