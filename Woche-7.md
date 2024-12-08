@@ -314,12 +314,12 @@ Es ist interessant, den Abschnitt „BEST PRACTICE ADVICE FOR BYTE PAIR ENCODING
 * für Sprachen, die nicht dasselbe Alphabet verwenden: für jede Sprache separat.
 Wichtig ist auch, dass bei der Verwendung von subword-nmt die Korpora tokenisiert und truecased werden müssen.
 
-##### Kleine Übung mit subword-nmt
 
-Um zu illustrieren, wie dies
 **3.5.c.** sentencepiece
-Alle Details zu sentencepiece findest du auf Github: https://github.com/google/sentencepiece
-Um sentencepiece auf deinem Computer zu installieren, musst du die folgenden Schritte ausführen:
+
+Alle Details zu sentencepiece finden Sie auf Github: https://github.com/google/sentencepiece
+Um sentencepiece auf IhremComputer zu installieren, müssen Sie die folgenden Schritte ausführen:
+```
 sudo apt-get install cmake build-essential pkg-config libgoogle-perftools-dev
 git clone https://github.com/google/sentencepiece.git
 cd sentencepiece
@@ -330,146 +330,238 @@ make -j $(nproc)
 sudo make install
 sudo ldconfig -v
 sudo pip3 install sentencepiece
-Wichtig zu wissen ist, dass sentencepiece ein unüberwachter Tokenisierer und Detokenisierer ist und sowohl als Algorithmus zur Berechnung und Anwendung von Teilwörtern als auch als einzelner Korpusprozessor verwendet werden kann, der weder Tokenisierung noch Truecasing benötigt. Wie die Autoren sagen:
-SentencePiece ermöglicht es uns, ein reines End-to-End-System zu entwickeln, das nicht von sprachspezifischen Vor- und Nachbearbeitungen abhängig ist. *
-Es liegt also in unserem Ermessen, ob wir uns für:
-Tokenisierung und Truecasing vor der Anwendung von SentencePiece.
-Nur sentencepiece verwenden.
+```
+
+Wichtig zu wissen ist, dass _sentencepiece_ ein unüberwachter Tokenisierer und Detokenisierer ist und sowohl als Algorithmus zur Berechnung und Anwendung von Teilwörtern (subwords) als auch als einzelner Korpusprozessor verwendet werden kann, der weder Tokenisierung noch Truecasing benötigt. Wie die Autoren sagen:
+"SentencePiece ermöglicht es uns, ein reines End-to-End-System zu entwickeln, das nicht von sprachspezifischen Vor- und Nachbearbeitungen abhängig ist. *
+Es liegt also in unserem Ermessen wie weiter vorgegangen werden soll:
+* Tokenisierung und Truecasing vor der Anwendung von SentencePiece.
+* Nur sentencepiece verwenden.
+
 Obwohl es keine allgemeingültige Regel gibt, um sich für die eine oder andere Option zu entscheiden, hier ein paar Tipps:
-Wenn die zu übersetzenden Texte sehr frei in der Verwendung von grossgeschriebenen Sätzen sind (z. B. in Literatur, in der Kapitelüberschriften grossgeschrieben werden können), ist es besser, sich für Tokenisierung, Truecase und Sentencing zu entscheiden.
-In Fällen, in denen die Verwendung von grossgeschriebenen Wörtern oder Sätzen auf einige wenige, sich wiederholende Fälle beschränkt ist (z. B. in offiziellen Zeitungstexten der Regierung), ist es besser, nur sentencepiece zu verwenden.
-Wir können sentencepiece auf den tokenisierten und True-Case-Korpus anwenden, indem wir Folgendes tun (du brauchst diese Befehle nicht zu wiederholen):
-spm_train --input=corpus.true.en --model_prefix=spmodel-de --vocab_size=32000 --character_coverage=1.0 --model_type=bpe spm_encode --model=spmodel-en.model --output_format=piece <corpus100K.true.en> corpus.sp.en
-Und wir beobachten die Ergebnisse:
+* Wenn die zu übersetzenden Texte sehr frei in der Verwendung von grossgeschriebenen Sätzen sind (z. B. in Literatur, in der Kapitelüberschriften grossgeschrieben werden können), ist es besser, sich für Tokenisierung, Truecase und Sentencing zu entscheiden.
+* In Fällen, in denen die Verwendung von grossgeschriebenen Wörtern oder Sätzen auf einige wenige, sich wiederholende Fälle beschränkt ist (z. B. in offiziellen Zeitungstexten der Regierung), ist es besser, nur sentencepiece zu verwenden.
+
+
+Um_sentencepiece_ aufsentencepiece auf den tokenisierten und True-Case-Korpus anzuwenden, würen sie folgende Befehle verwenden (⚠️ Sie brauchen diese Befehle nicht auszuführen):
+`spm_train --input=corpus.true.en --model_prefix=spmodel-de --vocab_size=32000 --character_coverage=1.0 --model_type=bpe spm_encode --model=spmodel-en.model --output_format=piece <corpus100K.true.en> corpus.sp.en`
+
+Und die Ergebnisse würden ungefähr so aussehen:
 ▁the ▁us ▁liebt ▁ly n ch ings ▁, ▁besonders ▁von ▁the ▁air ▁, ▁wissend ▁dass ▁sie ▁sind ▁more ▁powerful ▁powerful ▁than ▁principles ▁.
-Das Gleiche machen wir zum Beispiel für Katalanisch:
-spm_train --input=corpus.true.ca --model_prefix=spmodel-ca --vocab_size=32000 --character_coverage=1.0 --model_type=bpe
-spm_encode --model=spmodel-ca.model --output_format=piece <korpus100K.true.ca> corpus100K.SP.ca
-Und wir beobachten die Ergebnisse:
-▁un ▁radi òleg ▁o ▁un ▁altre ▁metge ▁estarà ▁disponible ▁per ▁a ▁ajuda ▁immediata ▁.
-Du kannst das Verfahren auch ohne Vorverarbeitung auf den Korpus anwenden, indem du Folgendes tust:
-spm_train --input=corpus100K.de --model_prefix=spmodel-de --vocab_size=32000 --character_coverage=1.0 --model_type=bpe
-spm_encode --model=spmodel-de.model --output_format=piece <korpus100K.de> corpus100K.SP.de
-▁Die ▁US ▁liebt ▁l yn ch ings , ▁besonders ▁von ▁der ▁Luft , ▁wissend, dass ▁they ▁are ▁are ▁more ▁powerful ▁powerful ▁than ▁principles .
-spm_train --input=corpus100K.ca --model_prefix=spmodel-ca --vocab_size=32000 --character_coverage=1.0 --model_type=bpe
-spm_encode --model=spmodel-ca.model --output_format=piece <korpus100K.ca> corpus100K.SP.ca
-▁Un ▁radi òleg ▁o ▁un ▁altre ▁metge ▁estarà ▁disponible ▁per ▁a ▁ajuda ▁immediata .
-Um einen Satz zu entschlüsseln, kannst du schreiben:
+
+
+Sie können das Verfahren auch ohne Vorverarbeitung auf das Korpus anwenden, und zwar mit den folgenden Befehlen (⚠️ Sie brauchen diese Befehle nicht auszuführen):
+´´´
+spm_train --input=corpus100K.en --model_prefix=spmodel-en --vocab_size=32000 --character_coverage=1.0 --model_type=bpe
+spm_encode --model=spmodel-en.model --output_format=piece < corpus100K.en> corpus100K.SP.en
+▁The ▁US ▁loves ▁l yn ch ings , ▁especially ▁from ▁the ▁air , ▁knowing ▁that ▁they ▁are ▁more ▁powerful ▁than ▁principles .
+´´´
+
+Um einen Satz zu entschlüsseln, geben sie folgendes ein:
 echo „The ▁US ▁loves ▁l yn ch ings , ▁especially ▁from ▁the ▁air , ▁knowing ▁that ▁they ▁are ▁are ▁more ▁powerful ▁powerful ▁than ▁principles .“ | spm_decode --model spmodel-de.model --input_format=piece
 und wir erhalten:
-Die USA lieben Lynchmorde, besonders aus der Luft, denn sie wissen, dass sie mächtiger sind als Prinzipien.
+`The US loves lynchings, especially from the air, knowing that they are more powerful than principles.`
+
+
 In sentencepiece wird das gleiche Kriterium normalerweise auf die Verkettung der Korpora von Ausgangs- und Zielsprache angewendet. Es ist zu beachten, dass in der Praxis Teilworteinheiten berechnet werden:
-für Sprachen, die dasselbe Alphabet verwenden: gleichzeitig (d. h. durch Verkettung der Korpora) für die Ausgangs- und die Zielsprache.
-für Sprachen, die nicht das gleiche Alphabet verwenden: für jede Sprache separat.
-3.6 Aufteilung des Korpus in train, val und eval
-Der parallele Trainingskorpus wird in drei Fragmente unterteilt:
-train: wird das Fragment sein, das zum Trainieren des Systems verwendet wird.
-val: Das ist das Fragment, das in jeder Iteration von train verwendet wird.
-eval: wird das Fragment sein, das verwendet wird, um das System nach dem Training zu bewerten.
-Wie wir später sehen werden, kann diese Trennung mit dem Preprocessing-Skript vorgenommen werden. Es ist sehr wichtig, dass es in diesen drei Sub-Korpora keine gemeinsamen Segmente gibt. Daher ist es sehr ratsam, die sich wiederholenden Segmente aus unserem Korpus zu entfernen (wie wir es in den vergangenen Wochen gelernt haben), bevor wir die Vorverarbeitungsschritte durchführen.
+* für Sprachen, die dasselbe Alphabet verwenden: gleichzeitig (d. h. durch Verkettung der Korpora) für die Ausgangs- und die Zielsprache.
+* für Sprachen, die nicht das gleiche Alphabet verwenden: für jede Sprache separat.
+
+#### 3.6 Aufteilung des Korpus in train, val und eval
+Das parallele Trainingskorpus wird in drei Fragmente unterteilt:
+* train: wird das Fragment sein, das zum Trainieren des Systems verwendet wird.
+* val: Das ist das Fragment, das in jeder Iteration von train verwendet wird.
+* eval: wird das Fragment sein, das verwendet wird, um das System nach dem Training zu bewerten.
+
+Wie wir später sehen werden, kann diese Trennung mit dem Preprocessing-Skript vorgenommen werden. Es ist sehr wichtig, dass es in diesen drei Sub-Korpora **keine gemeinsamen Segmente **gibt. Daher ist es sehr ratsam, die sich wiederholenden Segmente aus unserem Korpus zu entfernen (wie wir es in den vergangenen Wochen gelernt haben), bevor wir die Vorverarbeitungsschritte durchführen.
 
 ## 4. MTUOC-Korpus-Vorverarbeitung
-Die Vorverarbeitung des Korpus wird mit MTUOC-corpus-preprocessing durchgeführt: https://github.com/mtuoc/MTUOC-corpus-preprocessing. Die Bedienung ist sehr einfach, denn wie wir sehen werden, handelt es sich um ein Programm, das über eine YAML-Datei konfiguriert wird. Doch bevor du das Programm nutzen kannst, musst du unbedingt die Voraussetzungen installieren, denen wir weiter unten einen Unterabschnitt widmen.
+Die Vorverarbeitung des Korpus wird mit MTUOC-corpus-preprocessing durchgeführt: `wget https://github.com/mtuoc/MTUOC-corpus-preprocessing`. 
+
+Die Bedienung ist sehr einfach, denn wie wir sehen werden, handelt es sich um ein Programm, das über eine YAML-Datei konfiguriert wird. Doch bevor du das Programm nutzen kannst, musst du unbedingt die Voraussetzungen installieren, denen wir weiter unten einen Unterabschnitt widmen.
 
 ### 4.1. Voraussetzungen
-Zusätzlich zu den Voraussetzungen von MTUOC-corpus-preprocessing.py, die wir etwas später sehen werden, benötigt das Programm eine ganze Reihe von Hilfsprogrammen, die sich in einem Verzeichnis auf deinem Computer befinden müssen. Sie können sich in einem beliebigen Verzeichnis befinden, aber wenn du unter Linux arbeitest, empfehle ich dir, sie direkt im Stammverzeichnis des Systems abzulegen, und zwar in einem Verzeichnis namens MTUOC (d.h. in /MTUOC).
-Alle diese Hilfsprogramme findest du im Repository https://github.com/mtuoc/MTUOC. Die Programme, die in diesem Repository enthalten sind, haben Anforderungen in der Datei requierements.txt.
-Um dieses Verzeichnis in das Stammverzeichnis (/) zu verschieben, wenn du Linux verwendest, kannst du Folgendes tun
-git clone https://github.com/mtuoc/MTUOC.git
+Zusätzlich zu den Voraussetzungen von _MTUOC-corpus-preprocessing.py_, die wir etwas später sehen werden, benötigt das Programm eine ganze Reihe von Hilfsprogrammen, die sich in einem Verzeichnis auf deinem Computer befinden müssen. Sie können sich in einem beliebigen Verzeichnis befinden, aber wenn Sie unter Linux arbeiten, empfehle ich Ihne, sie direkt im Stammverzeichnis des Systems abzulegen, und zwar in einem Verzeichnis namens _MTUOC_ (d.h. in /MTUOC).
+
+Alle diese Hilfsprogramme finden Sie im Repository _https://github.com/mtuoc/MTUOC_. Die Programme, die in diesem Repository enthalten sind, haben Anforderungen in der Datei requierements.txt.
+Um dieses Verzeichnis in das Stammverzeichnis (/) zu verschieben, können Sie -- wenn Sie Linux verwendeen , folgende Befehle verwenden:
+`git clone https://github.com/mtuoc/MTUOC.git`
 sudo mv /MTUOC /
-Wenn du auf einem Mac arbeitest, kopiere vorher alle Dateien aus dem MacOs-Verzeichnis in das obere Verzeichnis, um die Linux-Binärdateien durch die Mac-Binärdateien zu ersetzen.
-Es ist ausserdem wichtig, dass du die vollständige SentencePiece-Installation durchführst, wie unter https://github.com/google/sentencepiece beschrieben:
-Das Python-Modul SentencePiece bietet einen Python-Wrapper, der sowohl das Training als auch die Segmentierung von SentencePiece unterstützt. Du kannst das Python-Binärpaket von SentencePiece installieren mit.
-pip install sentencepiece Für weitere Details siehe [Python-Modul](https://github.com/google/sentencepiece/blob/master/python/README.md)
-Erstelle und installiere die SentencePiece Kommandozeilen-Tools aus dem C++-Quellcode Die folgenden Tools und Bibliotheken werden benötigt, um SentencePiece zu erstellen:
-[cmake](https://cmake.org/) C++11-Compiler [gperftools-Bibliothek](https://github.com/gperftools/gperftools) (optional, 10-40% Leistungsverbesserung kann erreicht werden) Unter Ubuntu können die Build-Tools mit apt-get installiert werden:
-% sudo apt-get install cmake build-essential pkg-config libgoogle-perftools-dev Dann kannst du die Kommandozeilentools wie folgt bauen und installieren.
-% git clone https://github.com/google/sentencepiece.git % cd sentencepiece % mkdir build % cd build % cmake ... % make -j $(nproc) % sudo make install % sudo ldconfig -v Unter OSX/macOS ersetze den letzten Befehl durch sudo update_dyld_shared_cache
+
+> Wenn Sie  auf einem Mac arbeiten, kopieren Sie vorher alle Dateien aus dem MacOs-Verzeichnis in das obere Verzeichnis, um die Linux-Binärdateien durch die Mac-Binärdateien zu ersetzen.
+Es ist ausserdem wichtig, dass Sie eine vollständige SentencePiece-Installation durchführen, wie unter https://github.com/google/sentencepiece beschrieben:
+
+Das Python-Modul SentencePiece bietet einen Python-Wrapper, der sowohl das Training als auch die Segmentierung von SentencePiece unterstützt. Sie können das Python-Binärpaket von SentencePiece installieren mit.
+* `pip install sentencepiece` Für weitere Details siehe [Python-Modul](https://github.com/google/sentencepiece/blob/master/python/README.md)
+> Andere Optionen sind folgende, diese sollten Sie aber nicht benötigen: 
+> Erstellen und installieren Sie die SentencePiece Kommandozeilen-Tools aus dem C++-Quellcode Die folgenden Tools und Bibliotheken > werden benötigt, um SentencePiece zu erstellen:
+> * [cmake](https://cmake.org/) C++11-Compiler [gperftools-Bibliothek](https://github.com/gperftools/gperftools) (optional, 10-40% Leistungsverbesserung kann erreicht werden) Unter Ubuntu können die Build-Tools mit apt-get installiert werden:
+> * % sudo apt-get install cmake build-essential pkg-config libgoogle-perftools-dev Dann kannst du die Kommandozeilentools wie folgt bauen und installieren.
+> * % git clone https://github.com/google/sentencepiece.git % cd sentencepiece % mkdir build % cd build % cmake ... % make -j $(nproc) * % sudo make install % sudo ldconfig -v Unter OSX/macOS ersetze den letzten Befehl durch sudo update_dyld_shared_cache
+
 ### 4.2 Vorverarbeitung des Korpus
-Die Korpusvorverarbeitung wird mit dem Programm MTUOC-corpus-preprocessing.py durchgeführt. Dieses Programm wird mit der Datei config-corpus-preprocessing.yaml konfiguriert. Die yaml-Dateien sind Textdateien. Öffne sie mit einem guten Texteditor und bearbeite die notwendigen Felder. In diesem ersten Preprocessing verwenden wir den Korpus corpus-medicina-eng-spa.txt, den du über diesen [Link](http://lpg.uoc.edu/seminarioTAN/semana_7/corpus-medicina-eng-spa.txt) herunterladen kannst. Dieser Korpus ist die Verkettung des [EMEA-Korpus](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/corpusEMEA-uniq-clean-eng-spa.txt) mit dem [alignierten Medline-Korpus und nach dem Rescoring](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/medline-rescored075-eng-spa.txt). Nachfolgend kopiere ich die Verkettungsdatei und schreibe fett, was du bearbeiten musst, und kursiv eine Erklärung zu jedem Feld
-MTUOC: /MTUOC
-Hier musst du nichts ändern, WENN du die Hilfskomponenten in diesem Verzeichnis abgelegt hast, wenn nicht, gib das Verzeichnis an.
+
+Die Korpusvorverarbeitung wird mit dem Programm MTUOC-corpus-preprocessing.py durchgeführt. Dieses Programm wird mit der Datei config-corpus-preprocessing.yaml konfiguriert. Die yaml-Dateien sind Textdateien. Öffnen Sie sie mit einem **guten** Texteditor und bearbeiten Sie die notwendigen Felder. In diesem ersten Preprocessing verwenden wir das Korpus ⚠️ corpus-medicina-eng-spa.txt - wir noch angepasst :warning:, den Sie über diesen [Link](http://lpg.uoc.edu/seminarioTAN/semana_7/corpus-medicina-eng-spa.txt) herunterladen können. Dieses Korpus ist die Verkettung des [EMEA-Korpus](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/corpusEMEA-uniq-clean-eng-spa.txt) mit dem [alignierten Medline-Korpus und nach dem Rescoring](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/medline-rescored075-eng-spa.txt). Nachfolgend zeige ich die Konfigurationsdatei und schreibe fett, was bearbeitet werden musst, und kursiv eine Erklärung zu jedem Feld
+MTUOC: **/MTUOC**
+Hier muss nicht geändert werden, WENN Sie die Hilfskomponenten in diesem Verzeichnis abgelegt haben, wenn nicht, geben Sie das Verzeichnis an.
 preprocess_type: sentencepiece
+
 #eines von smt sentencepiece sentencepiece subwordnmt
-Wir werden sentencepiece behalten
-VERBOSE: Wahr
+
+_Wir werden sentencepiece behalten_
+
+VERBOSE: True
+
 LOG_FILE: process.log
-DELETE_TEMP: Wahr
-corpus: corpus-medicine-eng-spa.txt
+
+DELETE_TEMP: True
+
+corpus: **corpus-medicine-eng-spa.txt** _Name unseres Korpus_ 
+
 from_train_val: False
-train_corpus: train-eng-spa.txt
-val_corpus: val-eng-spa.txt
+
+train_corpus: train-eng-deu.txt
+
+val_corpus: val-eng-deu.txt
+
 valsize: 5000
+
 evalsize: 5000
+
 SLcode3: eng
+
 SLcode2: en
-TLcode3: spa
-TLcode2: en
+
+TLcode3: deu
+
+TLcode2: de
+
 SL_DICT: /MTUOC/eng.dict
-TL_DICT: /MTUOC/spa.dict
+
+TL_DICT: /MTUOC/deu.dict
+
 #state None oder null.dict wenn kein Wortformwörterbuch für diese Sprachen verfügbar ist
+
 SL_TOKENIZER: MTUOC_tokenizer_eng.py
+
 TOKENIZE_SL: False
-TL_TOKENIZER: MTUOC_tokenizer_spa.py
+
+TL_TOKENIZER: MTUOC_tokenizer_deu.py
+
 TOKENIZE_TL: False
+
 ###PREPARATION
-REPLACE_EMAILS: Wahr
+
+REPLACE_EMAILS: True
+
 EMAIL_CODE: „@EMAIL@“
-REPLACE_URLS: Wahr
+
+REPLACE_URLS: True
+
 URL_CODE: „@URL@“
-TRAIN_SL_TRUECASER: Richtig
+
+TRAIN_SL_TRUECASER: True
+
 TRAIN_SL_TRUECASER_MAXLINES: 10000000
+
 #-1 kein Limit
-TRUECASE_SL: Falsch
+
+TRUECASE_SL: False
+
 SL_TC_MODEL: auto
+
 #if auto wird der Name tc.+SLcode2 sein
-TRAIN_TL_TRUECASER: Wahr
+
+TRAIN_TL_TRUECASER: True
+
 TRAIN_TL_TRUECASER_MAXLINES: 10000000
+
 #-1 keine Begrenzung
-TRUECASE_TL: Falsch
+
+TRUECASE_TL: False
+
 TL_TC_MODEL: auto
+
 #wenn auto wird der Name tc.+TLcode2 sein
-CLEAN: Falsch
+
+CLEAN: False
+
 MIN_TOK: 1
+
 MAX_TOK: 80
+
 MIN_CHAR: 1
+
 MAX_CHAR: 1000
+
 #SENTENCE PIECE und SUBWORD NMT
+
 bos: 
-# oder Keine
+
+#oder Keine
+
 eos:
-# oder Keine
+
+#oder Keine
+
 JOIN_LANGUAGES: True
+
 WICHTIG: Wir setzen join_languages auf True, weil wir es in diesem Beispiel mit zwei Sprachen zu tun haben, die das gleiche Alphabet verwenden.
-SPLIT_DIGITS: Wahr
+
+SPLIT_DIGITS: true
+
 VOCABULARY_THRESHOLD: 50
+
 #SMT
+
 REPLACE_NUM: False
+
 NUM_CODE: „@NUM@“
-#SATZSTÜCK
-CONTROL_SYMBOLS: „“
-USER_DEFINED_SYMBOLS: „@EMAIL@,@URL@,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,“ SP_MODEL_PREFIX: spmodel
+
+#SENTENCE PIECE
+CONTROL_SYMBOLS: ""
+
+USER_DEFINED_SYMBOLS: "@EMAIL@,@URL@,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,," SP_MODEL_PREFIX: spmodel
+
 MODEL_TYPE: bpe
+
 #eines von unigram, bpe, char, word
+
 VOCAB_SIZE: 32000
+
 CHARACTER_COVERAGE: 1.0
-ZEICHEN_ABDECKUNG_SL: 1.0
-ZEICHEN_ABDECKUNG_TL: 1.0
+
+CHARACTER_COVERAGE_SL: 1.0
+
+CHARACTER_COVERAGE_TL: 1.0
+
 INPUT_SENTENCE_SIZE: 5000000
+
 #SUBWORD NMT
+
 LEARN_BPE: Wahr
+
 JOINER: „@@“
+
 #verwende eines von ￭ oder @@
+
 NUM_OPERATIONS: 85000
+
 APPLY_BPE: Wahr
+
 BPE_DROPOUT: Wahr
+
 BPE_DROPOUT_P: 0.1
-Es gibt viele Parameter, die wir nicht geändert haben, weil der Standardwert für uns schon in Ordnung war. Aber bei anderen Sprachpaaren musst du aufpassen, dass du die richtigen Parameter auswählst.
+
+
+Es gibt viele Parameter, die wir hiernicht geändert haben, weil der Standardwert für uns  in Ordnung war. Aber bei anderen Sprachpaaren müssen Sie aufpassen, dass Sie die richtigen Parameter auswählen.
 Nachdem wir unsere Konfigurationsdatei bearbeitet haben, geben wir zum Starten des Preprocessings einfach
-python3 MTUOC-corpus-preprocessing.py
-Du kannst alle Dateien, die aus der Vorverarbeitung resultieren, unter folgendem Link herunterladen: http://lpg.uoc.edu/seminarioTAN/semana_7/resultado-preprocesamiento.zip
+`python3 MTUOC-corpus-preprocessing.py`
+
+Sie können alle Dateien, die aus der Vorverarbeitung resultieren, unter folgendem Link herunterladen: http://lpg.uoc.edu/seminarioTAN/semana_7/resultado-preprocesamiento.zip
 
 ## 5. Geführtes Alignment
+
 5.1. Einleitung
 Eine neuronale (und statistische) maschinelle Übersetzungsmaschine muss in der Lage sein, uns nicht nur eine qualitativ hochwertige Übersetzung zu liefern, sondern auch einige zusätzliche Informationen. In diesem Abschnitt werden wir darüber sprechen, wie wichtig es ist, dass das MÜ-System uns Informationen über das Alignment auf Wort- (oder Unterwort-) Ebene liefern kann. Das heisst, die Beziehung zwischen den Wörtern im Originalsatz und im übersetzten Satz. Wenn unser Original zum Beispiel lautet:
 _This is a simple example ._
