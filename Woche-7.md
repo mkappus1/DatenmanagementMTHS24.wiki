@@ -292,15 +292,19 @@ Wie wir sehen, wurden die weniger häufigen Wörter mit Hilfe des @@-Symbols auf
 
 sed -r 's/(@@ )|(@@ ?$)//g'
 
-Wenn wir also tun:
+Wenn wir also folgendes eingeben: 
 `echo "Turkey is discrimin@@ ating against EU pharmaceuticals producers by forcing them to move production there ." | sed -r 's/(@@ )|(@@ ?$)//g'`
-Wir erhalten
+Dann erhalten wir: 
 `Turkey is discriminating against EU pharmaceuticals producers by forcing them to move production there .`
 
 Es ist interessant, den Abschnitt „BEST PRACTICE ADVICE FOR BYTE PAIR ENCODING IN NMT“ im [Github des Projekts](https://github.com/rsennrich/subword-nmt) zu lesen. Es sollte daran erinnert werden, dass als Standardpraxis Unterworteinheiten berechnet werden:
 * für Sprachen, die dasselbe Alphabet verwenden: gleichzeitig (d. h. durch Verkettung der Korpora) für die Ausgangs- und die Zielsprache.
 * für Sprachen, die nicht dasselbe Alphabet verwenden: für jede Sprache separat.
 Wichtig ist auch, dass bei der Verwendung von subword-nmt die Korpora tokenisiert und truecased werden müssen.
+
+##### Kleine Übung mit subword-nmt
+
+Um zu illustrieren, wie dies
 **3.5.c.** sentencepiece
 Alle Details zu sentencepiece findest du auf Github: https://github.com/google/sentencepiece
 Um sentencepiece auf deinem Computer zu installieren, musst du die folgenden Schritte ausführen:
