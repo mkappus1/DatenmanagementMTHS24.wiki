@@ -57,7 +57,7 @@ Hier finden Sie Beispieldateien für Englisch, Deutsch und Italienisch:
 * `wget https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/Tokenisierung-de.txt`
 * `wget https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/Tokenisierung-it.txt`
 
-> Aufgabe 1: Führt Die Tokenisierung der Beispieldateien auf Englisch und Deutsch oder Italienisch durch. Wie gehen die Tokenizer mit Anführungszeichen, Apostrophen, Bindestrichen und Satzzeichen um? Speichert die entstandenen Dateien und euren Antwort auf die Frage. 
+> **Aufgabe 1:** Führen Sie Tokenisierung der Beispieldateien auf Englisch und Deutsch oder Italienisch durch. Wie gehen die Tokenizer mit Anführungszeichen, Apostrophen, Bindestrichen und Satzzeichen um? Speichern Sie die entstandenen Dateien und Ihre Antwort auf die Frage. 
 
 Die Umkehrung von _tokenize_ wird `detokenize` genannt:
 `echo "They 're the teacher 's best students ." | python3 MTUOC_tokenizer_eng.py detokenize`
@@ -67,12 +67,15 @@ Du kannst diese Operation auch für eine ganze Datei durchführen:
 
 `python3 MTUOC_tokenizer_eng.py detokenize < input.txt > output.txt` (wieder für eine englishcsprachige Datei)
 
-> Aufgabe 2: Führt Die Deokenisierung der an den Dateien mit den Ergebnissen der Tolenisieirung durch. Wurden die Sätze wieder korrekt zusammengeführt? Ladet eure Ergebnisse und die aus Aufgabe 1 unter Aufgabe 1 & 2 auf Moodle hoch.  
+> **Aufgabe 2:** Führen Sie ie Detokenisierung an den Dateien mit den Ergebnissen der Tokenisierung durch. Wurden die Sätze wieder korrekt zusammengeführt? Laden Sie Ihre  Ergebnisse und die aus Aufgabe 1 unter Aufgabe 1 & 2 auf Moodle hoch.  
 
 ⚠️  ⚠️  ⚠️  Muss nicht bearbeitet werden
+
 In der aktuellen Version sind verschiedene Tokenize- und Detokenize-Modi verfügbar:
 * tokenize / detokenize: normale Tokenisierung und Detokenisierung, wie in den Beispielen oben dargestellt.
-* tokenize_j / detokenize_j: Tokenisierung mit sogenannten Joiner-Flags und die entsprechende Detokenisierung:
+* tokenize_j / detokenize_j: Tokenisierung mit sogenannten Joiner-Flags und die entsprechende Detokenisierung.
+
+
 ```
 echo "They're the teacher's best students." | python3 MTUOC_tokenizer_eng.py tokenize_j
 They ￭'re the teacher ￭'s best students ￭.
@@ -81,21 +84,29 @@ They're the teacher's best students.
 ```
 Diese Tokenisierungsmarkierung erleichtert die anschliessende Detokenisierung.
 tokenize_jn / detokenize_jn: Tokenisierung mit „Joiner“-Marken und die Trennung der Ziffern von numerischen Ausdrücken und die entsprechende Detokenisierung:
+
 `echo „L'àvia ha guanyat 145.765 euros a la Loteria.“ | python3 MTUOC_tokenizer_cat.py tokenize_jn`
+
 `L'￭ àvia ha guanyat 1￭ 4￭ 5 ￭.￭ 7￭ 6￭ 5 euros a la Loteria ￭.`
+
 `echo „L'￭ àvia ha guanyat 1￭ 4￭ 5 ￭.￭ 7￭ 6￭ 5 euros a la Loteria ￭.“  | python3 MTUOC_tokenizer_cat.py detokenize_jn`
+
 `L'àvia ha guanyat 145.765 euros a la Loteria.`
-tokenize_s/detokenizer_s/tokenize_sn/detokenize_sn: verwendet „Splitter“-Flags
+
+_tokenize_s/detokenizer_s/tokenize_sn/detokenize_sn_: verwendet „Splitter“-Flags:
+
 `echo „L'àvia ha guanyat 145.756 euros a la Loteria.“ | python3 MTUOC_tokenizer_cat.py tokenize_sn`
 `L' àvia ▁ha ▁guanyat ▁1 4 5 . 7 5 6 ▁euros ▁a ▁la ▁Loteria .`
+
 ⚠️  ⚠️  ⚠️
 
 > Aufgabe :smile:: Was bedeutet der Satz "L'àvia ha guanyat 145.765 euros a la Loteria."
 
 #### 3.2 Truecasing
+
 ⚠️  In diesem Abschnitt gibt es keine praktischen Beispiele und Übungen. ⚠️ 
 
-Beim _[Trucasing](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-Truecasing)_ werden jedem Token die Gross- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Grossschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
+Beim _[Truecasing](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-Truecasing)_ werden jedem Token die Gross- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Grossschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
 Es ist wichtig, daran zu denken, dass die Gross- und Kleinschreibung nur für Sprachen sinnvoll ist, die Gross- und Kleinbuchstaben haben. Nur Sprachen, die die folgenden Alphabete verwenden, haben Gross- und Kleinbuchstaben:
 * Armenisch
 * Kyrillisch
@@ -156,7 +167,7 @@ _Once again, **S**pring will arrive in Barcelona this year_ (wobei aus stilistis
 _Once again, **s**pring will arrive in Barcelona this year_
 
 Das Gegenteil davon ist die _Detruecasing_, bei der in der Regel nur das erste Wort des Satzes grossgeschrieben wird (wenn die orthotypografischen Regeln der betreffenden Sprache dies erfordern). Es ist jedoch sehr wichtig zu beachten, dass die Regeln für die Grossschreibung von der jeweiligen Sprache abhängen. Im Deutschen werden zum Beispiel alle Substantive mit dem ersten Buchstaben grossgeschrieben, während dies in vielen anderen Sprachen nur bei Eigennamen der Fall ist.
-Das Verfahren der _Truecasin_ ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die SentencePiece verwenden (ein Algorithmus, auf den wir später noch eingehen werden), ist die Gross-/Kleinschreibung optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Gross- und Kleinbuchstaben zu verarbeiten.
+Das Verfahren des _Truecasing_ ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die SentencePiece verwenden (einen Algorithmus, auf den wir später noch eingehen werden), ist die Gross-/Kleinschreibung (das Truecasing) optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Gross- und Kleinbuchstaben zu verarbeiten.
 Es ist wichtig, dass wir die Gross- und Kleinschreibung sowohl auf den Trainingskorpus anwenden, bevor wir das System trainieren, als auch, wenn das trainierte System läuft, um den Eingabesatz für das System zu korrigieren und den übersetzten Ausgabesatz zu entzerren.
 
 #### 3.3 Behandlung von numerischen Ausdrücken
@@ -167,13 +178,13 @@ Numerische Ausdrücke müssen sowohl in statistischen als auch in neuronalen Sys
 * Neuronale Systeme: Die Ziffern in numerischen Ausdrücken werden im Trainingskorpus und in den zu übersetzenden Sätzen durch Leerzeichen getrennt. Nach Erhalt einer Übersetzung werden die Leerzeichen zwischen den Ziffern entfernt.
 `2010` ▶️ `2￭0￭1￭0` ▶️ `2010`
 
-#### 3.4. Verarbeitung von e-mails und URLs
+#### 3.4. Verarbeitung von E-Mails und URLs
 
 Diese beiden Elemente, E-Mails und URLs, sind in der Regel nicht übersetzbar und erfordern eine besondere Behandlung. Sie werden normalerweise sowohl im Trainingskorpus als auch im zu übersetzenden Satz durch Codes ersetzt und nach der Übersetzung des Satzes durch die entsprechenden Originale wiederhergestellt:
 * Ersetzen von E-Mails durch einen Code (standardmässig @EMAIL@).
 * Ersetzen von URLs durch einen Code (standardmässig @URL@).
 
-> Aufgabe 3: Laden Sie das Skript emailUrlsErstzen.py mit dem Befehl `wget https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/emailUrlsErstzen.py ` herunter. Testen Sie es an den Dateien:
+> Aufgabe 3: Laden Sie das Skript _emailUrlsErstzen.py_ mit dem Befehl `wget https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/emailUrlsErstzen.py ` herunter. Testen Sie es an den Dateien:
 > * [https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/e-mail-url-it.txt](e-mail-url-it.txt) bzw.
 > * [https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/e-mail-url-it.txt](e-mail-url-it.txt)
 >
@@ -217,6 +228,7 @@ Das Ergebnis:
 
 
 * **Schritt 2: Training mit Subwords**
+
 Das maschinelle Übersetzungsmodell wird jetzt nicht mehr auf ganzen Wörtern trainiert, sondern auf den Subwords. Dadurch:
 - Kann das Modell seltener Wörter besser verstehen, weil es deren Bestandteile kennt.
 - Wird das Vokabular kleiner, weil viele Subwords wiederverwendet werden können.
@@ -251,10 +263,10 @@ Am Ende des Übersetzungsprozesses werden die Subwords wieder zusammengefügt, u
 
 Das Subword-Verfahren ist besonders nützlich für Sprachen mit komplexen Wortformen wie Deutsch oder Türkisch, da es flexibel auf Wortbestandteile wie Präfixe, Stämme und Suffixe eingehen kann.
 
->Aufgabe X: 
-> Hier ist eine kleine Aufgabe, die zeigt, wie Subword-Segmentierung funktioniert. 
+> Diejenigen, die ausprobieren wollen, wie _Subword-Segementierung_ aussieht können diese [freiwillige Übung zur Subword-Segmentierung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Freiwillige-%C3%9Cbung-Subword%E2%80%90Segmentierung) machen. 
 
-> Gegeben ist der folgende Satz:
+
+> **Aufgabe 3:** Gegeben ist der folgende Satz:
 >
 >    * Englisch: `unpredictable outcomes are unexpected.`
 >    * Deutsch: `Unvorhersehbare Ergebnisse sind überraschend.`
