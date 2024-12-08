@@ -343,7 +343,7 @@ Obwohl es keine allgemeingültige Regel gibt, um sich für die eine oder andere 
 * In Fällen, in denen die Verwendung von grossgeschriebenen Wörtern oder Sätzen auf einige wenige, sich wiederholende Fälle beschränkt ist (z. B. in offiziellen Zeitungstexten der Regierung), ist es besser, nur sentencepiece zu verwenden.
 
 
-Um_sentencepiece_ aufsentencepiece auf den tokenisierten und True-Case-Korpus anzuwenden, würen sie folgende Befehle verwenden (⚠️ Sie brauchen diese Befehle nicht auszuführen):
+Um_sentencepiece_ auf den tokenisierten und True-Case-Korpus anzuwenden, würen sie folgende Befehle verwenden (⚠️ Sie brauchen diese Befehle nicht auszuführen):
 `spm_train --input=corpus.true.en --model_prefix=spmodel-de --vocab_size=32000 --character_coverage=1.0 --model_type=bpe spm_encode --model=spmodel-en.model --output_format=piece <corpus100K.true.en> corpus.sp.en`
 
 Und die Ergebnisse würden ungefähr so aussehen:
@@ -368,6 +368,7 @@ In sentencepiece wird das gleiche Kriterium normalerweise auf die Verkettung der
 * für Sprachen, die nicht das gleiche Alphabet verwenden: für jede Sprache separat.
 
 #### 3.6 Aufteilung des Korpus in train, val und eval
+
 Das parallele Trainingskorpus wird in drei Fragmente unterteilt:
 * train: wird das Fragment sein, das zum Trainieren des Systems verwendet wird.
 * val: Das ist das Fragment, das in jeder Iteration von train verwendet wird.
@@ -376,6 +377,7 @@ Das parallele Trainingskorpus wird in drei Fragmente unterteilt:
 Wie wir später sehen werden, kann diese Trennung mit dem Preprocessing-Skript vorgenommen werden. Es ist sehr wichtig, dass es in diesen drei Sub-Korpora **keine gemeinsamen Segmente **gibt. Daher ist es sehr ratsam, die sich wiederholenden Segmente aus unserem Korpus zu entfernen (wie wir es in den vergangenen Wochen gelernt haben), bevor wir die Vorverarbeitungsschritte durchführen.
 
 ## 4. MTUOC-Korpus-Vorverarbeitung
+
 Die Vorverarbeitung des Korpus wird mit MTUOC-corpus-preprocessing durchgeführt: `wget https://github.com/mtuoc/MTUOC-corpus-preprocessing`. 
 
 Die Bedienung ist sehr einfach, denn wie wir sehen werden, handelt es sich um ein Programm, das über eine YAML-Datei konfiguriert wird. Doch bevor du das Programm nutzen kannst, musst du unbedingt die Voraussetzungen installieren, denen wir weiter unten einen Unterabschnitt widmen.
@@ -401,7 +403,13 @@ Das Python-Modul SentencePiece bietet einen Python-Wrapper, der sowohl das Train
 
 ### 4.2 Vorverarbeitung des Korpus
 
-Die Korpusvorverarbeitung wird mit dem Programm MTUOC-corpus-preprocessing.py durchgeführt. Dieses Programm wird mit der Datei config-corpus-preprocessing.yaml konfiguriert. Die yaml-Dateien sind Textdateien. Öffnen Sie sie mit einem **guten** Texteditor und bearbeiten Sie die notwendigen Felder. In diesem ersten Preprocessing verwenden wir das Korpus ⚠️ corpus-medicina-eng-spa.txt - wir noch angepasst :warning:, den Sie über diesen [Link](http://lpg.uoc.edu/seminarioTAN/semana_7/corpus-medicina-eng-spa.txt) herunterladen können. Dieses Korpus ist die Verkettung des [EMEA-Korpus](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/corpusEMEA-uniq-clean-eng-spa.txt) mit dem [alignierten Medline-Korpus und nach dem Rescoring](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/medline-rescored075-eng-spa.txt). Nachfolgend zeige ich die Konfigurationsdatei und schreibe fett, was bearbeitet werden musst, und kursiv eine Erklärung zu jedem Feld
+Die Korpusvorverarbeitung wird mit dem Programm MTUOC-corpus-preprocessing.py durchgeführt. Dieses Programm wird mit der Datei config-corpus-preprocessing.yaml konfiguriert. Die _yaml-Dateien_ sind Textdateien. Öffnen Sie sie mit einem **guten** Texteditor und bearbeiten Sie die notwendigen Felder. 
+
+![grafik](https://github.com/user-attachments/assets/d5f7de06-b2e2-485e-af4c-c17f660c4d61)
+
+
+
+In diesem ersten Preprocessing verwenden wir das Korpus ⚠️ corpus-medicina-eng-spa.txt - wir noch angepasst :warning:, den Sie über diesen [Link](http://lpg.uoc.edu/seminarioTAN/semana_7/corpus-medicina-eng-spa.txt) herunterladen können. Dieses Korpus ist die Verkettung des [EMEA-Korpus](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/corpusEMEA-uniq-clean-eng-spa.txt) mit dem [alignierten Medline-Korpus und nach dem Rescoring](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/medline-rescored075-eng-spa.txt). Nachfolgend zeige ich die Konfigurationsdatei und schreibe fett, was bearbeitet werden musst, und kursiv eine Erklärung zu jedem Feld
 MTUOC: **/MTUOC**
 Hier muss nicht geändert werden, WENN Sie die Hilfskomponenten in diesem Verzeichnis abgelegt haben, wenn nicht, geben Sie das Verzeichnis an.
 preprocess_type: sentencepiece
