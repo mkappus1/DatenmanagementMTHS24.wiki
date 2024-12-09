@@ -1,6 +1,6 @@
 ### Kurzübersicht/ Check-Liste Block 6
 
-Ausgangslage: Sie haben bilinguale Korpora mit über 10 000 Segmenten. Sind alle Segmente in den Korpora gleich "gut". Soll heissen: "sind sie für das Training von MÜ-Systemen geeignet?" Dabe werden folgende Aspekte betrachtet und "repariert".
+Ausgangslage: Sie haben bilinguale Korpora mit über 10 000 Segmenten. Sind alle Segmente in den Korpora gleich "gut". Soll heissen: "sind sie für das Training von MÜ-Systemen geeignet?" Dabei werden folgende Aspekte betrachtet und "repariert".
 
 - Formale Probleme
   
@@ -21,7 +21,7 @@ Ausgangslage: Sie haben bilinguale Korpora mit über 10 000 Segmenten. Sind alle
   
 - [ ] **Aufgabe 1:** Zeigen, dass das geklappt hat - per Screenshot
   
-- [ ] Datei mit den Segmenten erstellen, die ausgeschlosen wurden (also den "schlechten Segmenten")
+- [ ] Datei mit den Segmenten erstellen, die ausgeschlossen wurden (also den "schlechten Segmenten")
   
 - [ ] **Aufgabe 2:** Inhalte der Datei mit den "schlechten" Segmenten anschauen und bewerten.
   
