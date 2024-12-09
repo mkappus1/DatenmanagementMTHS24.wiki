@@ -5,6 +5,7 @@
 In dieser Woche werden wir uns mit den verschiedenen Schritten der Korpusvorverarbeitung für das Training von statistischen und neuronalen maschinellen Übersetzungssystemen beschäftigen. Obwohl der Schwerpunkt des Seminars auf neuronalen Maschinen liegt, gibt es einige Vorverarbeitungsschritte, die für beide Arten von Systemen gleich sind.
 Ein wichtiger Aspekt, den Sie beachten sollten, ist, dass die Vorverarbeitung nicht einheitlich ist und dass man aus einer Vielzahl von Optionen wählen kann, indem man einige der Schritte nach eigenen Bedürfnissen anpasst und ausführt.
 In den Materialien dieser Woche gibt es einen theoretischen Teil (Abschnitt 3) mit einigen Beispielen, den Sie sorgfältig lesen und befolgen sollten, um den praktischen Teil zu verstehen.
+![Bildbeschreibung](https://example.com/image.png "Dieses Bild beschreibt XYZ")
 
 **Hinweis: In diesem Block gibt es weniger praktische Übungen und Aufagben, dafür ewtas mehr zu lesen.**
 
