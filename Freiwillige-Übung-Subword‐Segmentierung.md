@@ -13,7 +13,7 @@ Hier ist eine einfache Anleitung, um das **subword-nmt**-Skript an einer kleinen
 2. **Erstellen Sie kleine Beispieldateien:**
    Erstellen Sie zwei Text-Dateien: eine mit Trainingsdaten (`train.txt`) und eine für die Testdaten (`test.txt`) mit den folgenden Inhalten.
 
-   **`train.txt`:**
+**`train.txt`:**
    ```
    I am enjoying the unpredictability of this novel.
    The outcomes are often unexpected.
@@ -26,7 +26,7 @@ Oder verwenden Sie eine der Dateien, die Sie von Github herunterladen können - 
 - [train-it.txt](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/train-it.txt)
 
 
-   **`test.txt`:**
+**`test.txt`:**
    ```
    I enjoyed the unpredictability of life.
    The result was unexpected and surprising.
