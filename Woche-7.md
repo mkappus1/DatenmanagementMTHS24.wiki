@@ -73,7 +73,7 @@ Du kannst diese Operation auch für eine ganze Datei durchführen:
 
 `python3 MTUOC_tokenizer_eng.py detokenize < input.txt > output.txt` (wieder für eine englishcsprachige Datei)
 
-> **Aufgabe 2:** Führen Sie ie Detokenisierung an den Dateien mit den Ergebnissen der Tokenisierung durch. Wurden die Sätze wieder korrekt zusammengeführt? Laden Sie Ihre  Ergebnisse und die aus Aufgabe 1 unter Aufgabe 1 & 2 auf Moodle hoch.  
+> **Aufgabe 2:** Führen Sie die Detokenisierung an den Dateien mit den Ergebnissen der Tokenisierung durch. Wurden die Sätze wieder korrekt zusammengeführt? Laden Sie Ihre  Ergebnisse und die aus Aufgabe 1 unter [Aufgabe 1 & 2 auf Moodle](https://moodle.zhaw.ch/mod/assign/view.php?id=1482755) hoch.  
 
 ⚠️  ⚠️  ⚠️  Muss nicht bearbeitet werden
 
@@ -192,10 +192,10 @@ Diese beiden Elemente, E-Mails und URLs, sind in der Regel nicht übersetzbar un
 
 > Aufgabe 3: Laden Sie das Skript _emailUrlsErstzen.py_ mit dem Befehl `wget https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/emailUrlsErstzen.py ` herunter. Testen Sie es an den Dateien:
 > * [https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/e-mail-url-it.txt](e-mail-url-it.txt) bzw.
-> * [https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/e-mail-url-it.txt](e-mail-url-it.txt)
+> * [https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/e-mail-url-de.txt](e-mail-url-de.txt)
 >
 > Die Syntax lautet `python3 emailUrlsErstzen.py eingabedatei.txt ausgabedatei.txt` 
-> Wurden die richtigen E-Mail-Adressen und URLS ersetzte? Fallen Ihnen andere mögliche Problemfälle ein?
+> Wurden die richtigen E-Mail-Adressen und URLS ersetzte? Fallen Ihnen andere mögliche Problemfälle ein? Laden Sie die resultierende Datei und Ihre Überlegungen unter [Aufgabe 3 auf Moodle hoch.](https://moodle.zhaw.ch/mod/assign/view.php?id=1482764).
 
 #### 3.5. Unterwörter
 
@@ -273,7 +273,7 @@ Das Subword-Verfahren ist besonders nützlich für Sprachen mit komplexen Wortfo
 > Diejenigen, die ausprobieren wollen, wie _Subword-Segementierung_ aussieht können diese [freiwillige Übung zur Subword-Segmentierung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Freiwillige-%C3%9Cbung-Subword%E2%80%90Segmentierung) machen. 
 
 
-> **Aufgabe 3:** Gegeben ist der folgende Satz:
+> **Aufgabe 4:** Gegeben ist der folgende Satz:
 >
 >    * Englisch: `unpredictable outcomes are unexpected.`
 >    * Deutsch: `Unvorhersehbare Ergebnisse sind überraschend.`
@@ -282,7 +282,7 @@ Das Subword-Verfahren ist besonders nützlich für Sprachen mit komplexen Wortfo
 >    Zerlegen Sie die Wörter in häufige Subwords (manuell oder mit Regeln). Orientieren Sie sich dich an  folgenden Beispielen:
 >        * Zerlegen Sie Präfixe wie "un-", "vor-", "un-" "im-" (negierende Präfixe).
 >        * Zerlegen Sie häufige Suffixe wie "-able", "-keit", "-lich", "-ibili", "-ati"....
->        * Erhalten Sie den Hauptstamm des Wortes.
+>        * Erhalten Sie den Hauptstamm des Wortes. Geben Sie ihre ergebnisse in einem geeigneten format[unter Aufgabe 4 auf Moodle ab.](https://moodle.zhaw.ch/mod/assign/view.php?id=1482928)
 
 
 In diesem Abschnitt werden wir zwei Algorithmen betrachten, die zur Berechnung und Verwendung von Unterwörtern eingesetzt werden: **subword-nmt** und **sentencepiece**. Wie wir etwas später sehen werden, geht **sentencepiece** über die Berechnung und Verwendung von Unterwörtern hinaus und strebt an, ein universeller, unbeaufsichtigter Tokenizer und Detokenizer zu sein.
@@ -572,21 +572,21 @@ BPE_DROPOUT_P: 0.1
 
 
 
-Es gibt viele Parameter, die wir hiernicht geändert haben, weil der Standardwert für uns  in Ordnung war. Aber bei anderen Sprachpaaren müssen Sie aufpassen, dass Sie die richtigen Parameter auswählen.
+Es gibt viele Parameter, die wir hier nicht geändert haben, weil der Standardwert für uns  in Ordnung war. Aber bei anderen Sprachpaaren müssen Sie aufpassen, dass Sie die richtigen Parameter auswählen.
 
-Aufgabe: Laden Sie eine Kopie der datei config-corpus-preprocessing.yaml herunter und öffnen Sie sie in einem geeigneten Texteditor.
-Passen Sie sie so an, dass ein Korpus mit dem namen _Korpus-Gross.txt_ vearbeitet wird. 
-* Das Korpus, das verarbeitet werden soll enthält Segmente auf  Englisch und Deutsch bzw. Englisch und Italienisch. 
-* E-Mail-Adressen sollen nicht ersetzt werden
-* URL sollen mit dem Ausdruck ((URL)) ersetzt werden.
-Geben Sie die Angepasste Datei auf Moodle ab 
+> Aufgabe 5: Laden Sie eine Kopie der Datei config-corpus-preprocessing.yaml herunter und öffnen Sie sie in einem geeigneten Texteditor.
+> Passen Sie sie so an, dass ein Korpus mit dem Namen _Korpus-Gross.txt_ vearbeitet wird. 
+> * Das Korpus, das verarbeitet werden soll enthält Segmente auf Englisch und Deutsch bzw. Englisch und Italienisch. 
+> * E-Mail-Adressen sollen nicht ersetzt werden
+> * URL sollen mit dem Ausdruck ((URL)) ersetzt werden.
+> Geben Sie die angepasste Datei [unter Aufgabe 5 auf Moodle ab.](https://moodle.zhaw.ch/mod/assign/view.php?id=1482930)
 
 Nachdem wir unsere Konfigurationsdatei bearbeitet haben, geben wir zum Starten des Preprocessings einfach
 `python3 MTUOC-corpus-preprocessing.py`
 
 Sie können alle Dateien, die aus der Vorverarbeitung resultieren, unter folgendem Link herunterladen: ⚠️ http://lpg.uoc.edu/seminarioTAN/semana_7/resultado-preprocesamiento.zip ⚠️ 
 
-## 5. Geführtes Alignment ⚠️ Dazu sage ich nächste Woche etwas
+## 5. Geführtes Alignment ⚠️ (kurzer) Input dazu nächste Woche
 
 5.1. Einleitung
 Eine neuronale (und statistische) maschinelle Übersetzungsmaschine muss in der Lage sein, uns nicht nur eine qualitativ hochwertige Übersetzung zu liefern, sondern auch einige zusätzliche Informationen. In diesem Abschnitt werden wir darüber sprechen, wie wichtig es ist, dass das MÜ-System uns Informationen über das Alignment auf Wort- (oder Unterwort-) Ebene liefern kann. Das heisst, die Beziehung zwischen den Wörtern im Originalsatz und im übersetzten Satz. Wenn unser Original zum Beispiel lautet:
