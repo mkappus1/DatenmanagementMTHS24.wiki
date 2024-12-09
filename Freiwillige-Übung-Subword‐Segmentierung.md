@@ -96,6 +96,8 @@ The out@@ comes are often un@@ expected .
 - Häufige Teile wie `un`, `predict` und `able` werden wiederverwendet.
 
 ---
+Geben Sie die beiden Dateien mit der Endung .bpe [auf Moodle](https://moodle.zhaw.ch/mod/assign/view.php?id=1482926) ab.
+
 
 ### **Zusammenfassung**
 Mit diesem Ansatz haben sie:
