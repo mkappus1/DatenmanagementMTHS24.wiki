@@ -19,12 +19,12 @@ Im Kurs der UOC wird folgende (etwas technischere) die Lektüre von Sentencepiec
 
 ### 3. Allgemeine Vorverarbeitungsschritte
 
-Im Abschnitt 3 werden typische Vorverarbeitungsschritte für parallele Korpora im Hinblick auf das Training neuronaler Maschinenübersetzungssysteme vorgestellt (die meisten Konzepte werden auch im ober erwähnten Abschnitt "Customization in practice" erlätert, es lohnt sich auch diese darstellugn zu lesen). Diese Schritte werden einzeln erklärt und teilweise anhand kleiner Beispieldateien veranschaulicht. Die eigentliche Korpusvorbereitung an einem grösseren Korpus werden dann im Abschnitt 4 durchgeführt. Versuchen Sie die kleinen Übungen hier nachzuspielen, die resultierenden Dateien werden aber später nicht gebraucht. 
+Im Abschnitt 3 werden typische Vorverarbeitungsschritte für parallele Korpora im Hinblick auf das Training neuronaler Maschinenübersetzungssysteme vorgestellt (die meisten Konzepte werden auch im ober erwähnten Abschnitt "Customization in practice" erläutert, es lohnt sich auch diese Darstellugn zu lesen). Diese Schritte werden einzeln erklärt und teilweise anhand kleiner Beispieldateien veranschaulicht. Die eigentliche Korpusvorbereitung an einem grösseren Korpus werden dann im Abschnitt 4 durchgeführt. Versuchen Sie die kleinen Übungen hier nachzuspielen, die resultierenden Dateien werden aber später nicht gebraucht. 
 
 #### 3.1 Tokenisierung
 
 Die Tokenisierung besteht darin, den Eingabetext in lexikalische Einheiten zu zerlegen.
-> Ein Einführung zum Thema Tokenisierung finden Sie im [Exkurs zur Tokenisieung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs:-Tokenisierung)
+> Eine Einführung zum Thema Tokenisierung finden Sie im [Exkurs zur Tokenisieung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs:-Tokenisierung)
 
 Das MTUOC-Projekt bietet Tokenisierer für mehrere Sprachen an:
 * Aragonesisch (arg)
