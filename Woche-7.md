@@ -6,14 +6,19 @@ In dieser Woche werden wir uns mit den verschiedenen Schritten der Korpusvorvera
 Ein wichtiger Aspekt, den Sie beachten sollten, ist, dass die Vorverarbeitung nicht einheitlich ist und dass man aus einer Vielzahl von Optionen wählen kann, indem man einige der Schritte nach eigenen Bedürfnissen anpasst und ausführt.
 In den Materialien dieser Woche gibt es einen theoretischen Teil (Abschnitt 3) mit einigen Beispielen, den Sie sorgfältig lesen und befolgen sollten, um den praktischen Teil zu verstehen.
 
+**Hinweis: In diesem Block gibt es weniger praktische Übungen und Aufagben, dafür ewtas mehr zu lesen.**
+
 ### 2. Empfohlene Lektüre
 
-In dieser Woche empfehle ich Ihnen die Lektüre von Sentencepiece, einem der am weitesten verbreiteten Algorithmen zur Korpusvorverarbeitung für das Training neuronaler Maschinenübersetzungssysteme.
+Bitte lesen Sie aus dem Buch **Machine translation for everyone: Empowering users in the age of artificial intelligence**  (herausgegeben von Dorothy Kenny) den Abschnitt **[4 Customization in practice](https://zenodo.org/record/6760022/files/342-Kenny-2022-9.pdf?download=1)** aus dem Kapitel **Custom machine translation** (von Gema Ramírez-Sánchez)  
+
+
+Im Kurs der UOC wird folgende (etwas technischere) die Lektüre von Sentencepiece empfohlen, einem der am weitesten verbreiteten Algorithmen zur Korpusvorverarbeitung für das Training neuronaler Maschinenübersetzungssysteme.
 [Kudo, T., & Richardson, J. (2018).](https://aclanthology.org/D18-2012/) [SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing.](https://aclanthology.org/D18-2012/) [In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing: System Demonstrations (S. 66-71).](https://aclanthology.org/D18-2012/)
 
 ### 3. Allgemeine Vorverarbeitungsschritte
 
-Im Abschnitt 3 werden typische Vorverarbeitungsschritte für parallele Korpora im Hinblick auf das Training neuronaler Maschinenübersetzungssysteme vorgestellt. Diese Schritte werden einzeln erklärt und teilweise anhand kleiner Beispieldateien veranschaulicht. Die eigentliche Korpusvorbereitung an einem grösseren Korpus werden dann im Abschitt 4 durchgeführt. Versuchen Sie die kleinen Übungen hier nachzuspielen, die resultierenden Dateien werden aber später nicht gebraucht. 
+Im Abschnitt 3 werden typische Vorverarbeitungsschritte für parallele Korpora im Hinblick auf das Training neuronaler Maschinenübersetzungssysteme vorgestellt (die meisten Konzepte werden auch im ober erwähnten Abschnitt "Customization in practice" erlätert, es lohnt sich auch diese darstellugn zu lesen). Diese Schritte werden einzeln erklärt und teilweise anhand kleiner Beispieldateien veranschaulicht. Die eigentliche Korpusvorbereitung an einem grösseren Korpus werden dann im Abschnitt 4 durchgeführt. Versuchen Sie die kleinen Übungen hier nachzuspielen, die resultierenden Dateien werden aber später nicht gebraucht. 
 
 #### 3.1 Tokenisierung
 
@@ -370,17 +375,18 @@ In sentencepiece wird das gleiche Kriterium normalerweise auf die Verkettung der
 #### 3.6 Aufteilung des Korpus in train, val und eval
 
 Das parallele Trainingskorpus wird in drei Fragmente unterteilt:
+
 * train: wird das Fragment sein, das zum Trainieren des Systems verwendet wird.
 * val: Das ist das Fragment, das in jeder Iteration von train verwendet wird.
 * eval: wird das Fragment sein, das verwendet wird, um das System nach dem Training zu bewerten.
 
-Wie wir später sehen werden, kann diese Trennung mit dem Preprocessing-Skript vorgenommen werden. Es ist sehr wichtig, dass es in diesen drei Sub-Korpora **keine gemeinsamen Segmente **gibt. Daher ist es sehr ratsam, die sich wiederholenden Segmente aus unserem Korpus zu entfernen (wie wir es in den vergangenen Wochen gelernt haben), bevor wir die Vorverarbeitungsschritte durchführen.
+Wie wir später sehen werden, kann diese Trennung mit dem Preprocessing-Skript vorgenommen werden. Es ist sehr wichtig, dass es in diesen drei Sub-Korpora **keine gemeinsamen Segmente** gibt. Daher ist es sehr ratsam, die sich wiederholenden Segmente aus unserem Korpus zu entfernen (wie wir es in den vergangenen Wochen gelernt haben), bevor wir die Vorverarbeitungsschritte durchführen.
 
 ## 4. MTUOC-Korpus-Vorverarbeitung
 
 Die Vorverarbeitung des Korpus wird mit MTUOC-corpus-preprocessing durchgeführt: `wget https://github.com/mtuoc/MTUOC-corpus-preprocessing`. 
 
-Die Bedienung ist sehr einfach, denn wie wir sehen werden, handelt es sich um ein Programm, das über eine YAML-Datei konfiguriert wird. Doch bevor du das Programm nutzen kannst, musst du unbedingt die Voraussetzungen installieren, denen wir weiter unten einen Unterabschnitt widmen.
+Die Bedienung ist sehr einfach, denn wie Sie sehen werden, handelt es sich um ein Programm, das über eine YAML-Datei konfiguriert wird. Doch bevor du das Programm nutzen kannst, musst du unbedingt die Voraussetzungen installieren, denen wir weiter unten einen Unterabschnitt widmen.
 
 ### 4.1. Voraussetzungen
 Zusätzlich zu den Voraussetzungen von _MTUOC-corpus-preprocessing.py_, die wir etwas später sehen werden, benötigt das Programm eine ganze Reihe von Hilfsprogrammen, die sich in einem Verzeichnis auf deinem Computer befinden müssen. Sie können sich in einem beliebigen Verzeichnis befinden, aber wenn Sie unter Linux arbeiten, empfehle ich Ihne, sie direkt im Stammverzeichnis des Systems abzulegen, und zwar in einem Verzeichnis namens _MTUOC_ (d.h. in /MTUOC).
@@ -408,8 +414,7 @@ Die Korpusvorverarbeitung wird mit dem Programm MTUOC-corpus-preprocessing.py du
 ![grafik](https://github.com/user-attachments/assets/d5f7de06-b2e2-485e-af4c-c17f660c4d61)
 
 
-
-In diesem ersten Preprocessing verwenden wir das Korpus ⚠️ corpus-medicina-eng-spa.txt - wir noch angepasst :warning:, den Sie über diesen [Link](http://lpg.uoc.edu/seminarioTAN/semana_7/corpus-medicina-eng-spa.txt) herunterladen können. Dieses Korpus ist die Verkettung des [EMEA-Korpus](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/corpusEMEA-uniq-clean-eng-spa.txt) mit dem [alignierten Medline-Korpus und nach dem Rescoring](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/medline-rescored075-eng-spa.txt). Nachfolgend zeige ich die Konfigurationsdatei und schreibe fett, was bearbeitet werden musst, und kursiv eine Erklärung zu jedem Feld
+In diesem ersten Preprocessing verwenden wir das Korpus ⚠️ corpus-medicina-eng-spa.txt - wir noch angepasst :warning:, den Sie über diesen [Link](http://lpg.uoc.edu/seminarioTAN/semana_7/corpus-medicina-eng-spa.txt) herunterladen können. Dieses Korpus ist die Verkettung des [EMEA-Korpus](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/corpusEMEA-uniq-clean-eng-spa.txt) mit dem [alignierten BAG Korpus](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/medline-rescored075-eng-spa.txt). Nachfolgend zeige ich die Konfigurationsdatei und schreibe fett, was bearbeitet werden musst, und kursiv eine Erklärung zu jedem Feld
 MTUOC: **/MTUOC**
 Hier muss nicht geändert werden, WENN Sie die Hilfskomponenten in diesem Verzeichnis abgelegt haben, wenn nicht, geben Sie das Verzeichnis an.
 preprocess_type: sentencepiece
@@ -562,13 +567,22 @@ BPE_DROPOUT: Wahr
 BPE_DROPOUT_P: 0.1
 
 
+
 Es gibt viele Parameter, die wir hiernicht geändert haben, weil der Standardwert für uns  in Ordnung war. Aber bei anderen Sprachpaaren müssen Sie aufpassen, dass Sie die richtigen Parameter auswählen.
+
+Aufgabe: Laden Sie eine Kopie der datei config-corpus-preprocessing.yaml herunter und öffnen Sie sie in einem geeigneten Texteditor.
+Passen Sie sie so an, dass ein Korpus mit dem namen _Korpus-Gross.txt_ vearbeitet wird. 
+* Das Korpus, das verarbeitet werden soll enthält Segmente auf  Englisch und Deutsch bzw. Englisch und Italienisch. 
+* E-Mail-Adressen sollen nicht ersetzt werden
+* URL sollen mit dem Ausdruck ((URL)) ersetzt werden.
+Geben Sie die Angepasste Datei auf Moodle ab 
+
 Nachdem wir unsere Konfigurationsdatei bearbeitet haben, geben wir zum Starten des Preprocessings einfach
 `python3 MTUOC-corpus-preprocessing.py`
 
-Sie können alle Dateien, die aus der Vorverarbeitung resultieren, unter folgendem Link herunterladen: http://lpg.uoc.edu/seminarioTAN/semana_7/resultado-preprocesamiento.zip
+Sie können alle Dateien, die aus der Vorverarbeitung resultieren, unter folgendem Link herunterladen: ⚠️ http://lpg.uoc.edu/seminarioTAN/semana_7/resultado-preprocesamiento.zip ⚠️ 
 
-## 5. Geführtes Alignment
+## 5. Geführtes Alignment ⚠️ Dazu sage ich nächste Woche etwas
 
 5.1. Einleitung
 Eine neuronale (und statistische) maschinelle Übersetzungsmaschine muss in der Lage sein, uns nicht nur eine qualitativ hochwertige Übersetzung zu liefern, sondern auch einige zusätzliche Informationen. In diesem Abschnitt werden wir darüber sprechen, wie wichtig es ist, dass das MÜ-System uns Informationen über das Alignment auf Wort- (oder Unterwort-) Ebene liefern kann. Das heisst, die Beziehung zwischen den Wörtern im Originalsatz und im übersetzten Satz. Wenn unser Original zum Beispiel lautet:
@@ -598,6 +612,7 @@ Beachte, dass statistische Systeme, wie z. B. Moses, in der Lage sind, genaue Al
 In diesem Abschnitt erfahren wir, wie wir das Alignment auf Wortebene (eigentlich auf Unterwortebene, da wir sentencepiece verwenden) des Trainingskorpus erstellen.
 
 ### 5.2. fast_align
+
 Es gibt mehrere Algorithmen, um Korpora auf Wortebene zu alignieren. Nicht zu verwechseln mit dem Alignment von Parallelkorpora, das wir in den letzten Wochen kennengelernt haben, bei dem es darum geht, übersetzungsäquivalente Segmentpaare in zwei Sprachen zu erhalten. Jetzt wollen wir diese Segmente auf Wortebene (oder Unterwortebene) alignieren, d.h. jedes Wort in Sprache 1 mit dem entsprechenden Wort in Sprache 2 in Beziehung setzen. Zu den am häufigsten verwendeten Algorithmen in der MÜ gehören u.a:
 * _eflomal: https://github.com/robertostling/eflomal_
 * _fast_align: https://github.com/clab/fast_align_
