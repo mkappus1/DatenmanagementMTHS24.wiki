@@ -240,6 +240,7 @@ Das maschinelle Übersetzungsmodell wird jetzt nicht mehr auf ganzen Wörtern tr
 - Wird das Vokabular kleiner, weil viele Subwords wiederverwendet werden können.
 
 ** Training-Daten nach Subword-Segmentierung:**
+
 **Englisch:**  
 `I am enjoy ing the un predict able ity of this novel .`  
 **Deutsch:**  
@@ -258,7 +259,7 @@ Das Modell erkennt die Bestandteile und generiert eine Übersetzung:
 
 > **"Sie bewunderte die Unvorhersehbarkeit des Lebens."**
 
-### **Schritt 4: Rekonstruktion des Satzes**
+ **Schritt 4: Rekonstruktion des Satzes**
 Am Ende des Übersetzungsprozesses werden die Subwords wieder zusammengefügt, um lesbare Sätze zu erhalten.
 
 - **Zwischenzustand (Subwords):**  
@@ -287,7 +288,7 @@ Das Subword-Verfahren ist besonders nützlich für Sprachen mit komplexen Wortfo
 In diesem Abschnitt werden wir zwei Algorithmen betrachten, die zur Berechnung und Verwendung von Unterwörtern eingesetzt werden: **subword-nmt** und **sentencepiece**. Wie wir etwas später sehen werden, geht **sentencepiece** über die Berechnung und Verwendung von Unterwörtern hinaus und strebt an, ein universeller, unbeaufsichtigter Tokenizer und Detokenizer zu sein.
 
 
-**3.1.5.b. subword-nmt**
+#####3.5.b. subword-nmt
 
 Alle Details zu diesem Algorithmus finden Sie auf Github: [https://github.com/rsennrich/subword-nmt](https://github.com/rsennrich/subword-nmt%C2%A0)
 
@@ -299,8 +300,8 @@ Um subword-nmt zu verwenden, müssen Sie es zuerst installieren:
 `sudo pip3 install subword-nmt`
 
 Dann können Sie es benutzen, indem wir zuerst das trainierte Modell trainieren und dann anwenden (das müssen Sie hier nicht ausführen da wir es im praktischen Teil mit Skripten machen werden.
-subword-nmt learn-bpe -s {num_operations} < {train_file} > {codes_file}
-subword-nmt apply-bpe -c {codes_file} < {test_file} > {out_file}
+`subword-nmt learn-bpe -s {num_operations} < {train_file} > {codes_file}`
+`subword-nmt apply-bpe -c {codes_file} < {test_file} > {out_file}`
 
 Zum Beispiel für den Satz
 `Turkey is discriminating against EU pharmaceuticals producers by forcing them to move production there .`
@@ -321,7 +322,7 @@ Es ist interessant, den Abschnitt „BEST PRACTICE ADVICE FOR BYTE PAIR ENCODING
 Wichtig ist auch, dass bei der Verwendung von subword-nmt die Korpora tokenisiert und truecased werden müssen.
 
 
-**3.5.c.** sentencepiece
+##### 3.5.c. sentencepiece
 
 Alle Details zu sentencepiece finden Sie auf Github: https://github.com/google/sentencepiece
 Um sentencepiece auf IhremComputer zu installieren, müssen Sie die folgenden Schritte ausführen:
@@ -387,10 +388,11 @@ Wie wir später sehen werden, kann diese Trennung mit dem Preprocessing-Skript v
 
 Die Vorverarbeitung des Korpus wird mit MTUOC-corpus-preprocessing durchgeführt: `wget https://github.com/mtuoc/MTUOC-corpus-preprocessing`. 
 
-Die Bedienung ist sehr einfach, denn wie Sie sehen werden, handelt es sich um ein Programm, das über eine YAML-Datei konfiguriert wird. Doch bevor du das Programm nutzen kannst, musst du unbedingt die Voraussetzungen installieren, denen wir weiter unten einen Unterabschnitt widmen.
+Die Bedienung ist sehr einfach, denn wie Sie sehen werden, handelt es sich um ein Programm, das über eine [YAML-Datei](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-YAML-Dateien) konfiguriert wird. Doch bevor Sie das Programm nutzen könnent, müssen Sie unbedingt die Voraussetzungen installieren, denen wir weiter unten einen Unterabschnitt widmen.
 
 ### 4.1. Voraussetzungen
-Zusätzlich zu den Voraussetzungen von _MTUOC-corpus-preprocessing.py_, die wir etwas später sehen werden, benötigt das Programm eine ganze Reihe von Hilfsprogrammen, die sich in einem Verzeichnis auf deinem Computer befinden müssen. Sie können sich in einem beliebigen Verzeichnis befinden, aber wenn Sie unter Linux arbeiten, empfehle ich Ihne, sie direkt im Stammverzeichnis des Systems abzulegen, und zwar in einem Verzeichnis namens _MTUOC_ (d.h. in /MTUOC).
+
+Zusätzlich zu den Voraussetzungen von _MTUOC-corpus-preprocessing.py_, die wir etwas später sehen werden, benötigt das Programm eine ganze Reihe von Hilfsprogrammen, die sich in einem Verzeichnis auf Ihrem Computer befinden müssen. Sie können sich in einem beliebigen Verzeichnis befinden, aber wenn Sie unter Linux arbeiten, empfehle ich Ihnen, sie direkt im Stammverzeichnis des Systems abzulegen, und zwar in einem Verzeichnis namens _MTUOC_ (d.h. in /MTUOC).
 
 Alle diese Hilfsprogramme finden Sie im Repository _https://github.com/mtuoc/MTUOC_. Die Programme, die in diesem Repository enthalten sind, haben Anforderungen in der Datei requierements.txt.
 Um dieses Verzeichnis in das Stammverzeichnis (/) zu verschieben, können Sie -- wenn Sie Linux verwendeen , folgende Befehle verwenden:
@@ -402,6 +404,7 @@ Es ist ausserdem wichtig, dass Sie eine vollständige SentencePiece-Installation
 
 Das Python-Modul SentencePiece bietet einen Python-Wrapper, der sowohl das Training als auch die Segmentierung von SentencePiece unterstützt. Sie können das Python-Binärpaket von SentencePiece installieren mit.
 * `pip install sentencepiece` Für weitere Details siehe [Python-Modul](https://github.com/google/sentencepiece/blob/master/python/README.md)
+
 > Andere Optionen sind folgende, diese sollten Sie aber nicht benötigen: 
 > Erstellen und installieren Sie die SentencePiece Kommandozeilen-Tools aus dem C++-Quellcode Die folgenden Tools und Bibliotheken > werden benötigt, um SentencePiece zu erstellen:
 > * [cmake](https://cmake.org/) C++11-Compiler [gperftools-Bibliothek](https://github.com/gperftools/gperftools) (optional, 10-40% Leistungsverbesserung kann erreicht werden) Unter Ubuntu können die Build-Tools mit apt-get installiert werden:
@@ -410,7 +413,7 @@ Das Python-Modul SentencePiece bietet einen Python-Wrapper, der sowohl das Train
 
 ### 4.2 Vorverarbeitung des Korpus
 
-Die Korpusvorverarbeitung wird mit dem Programm MTUOC-corpus-preprocessing.py durchgeführt. Dieses Programm wird mit der Datei config-corpus-preprocessing.yaml konfiguriert. Die _yaml-Dateien_ sind Textdateien. Öffnen Sie sie mit einem **guten** Texteditor und bearbeiten Sie die notwendigen Felder. 
+Die Korpusvorverarbeitung wird mit dem Programm MTUOC-corpus-preprocessing.py durchgeführt. Dieses Programm wird mit der Datei config-corpus-preprocessing.yaml konfiguriert. _YAML-Dateien_ sind Textdateien. Öffnen Sie sie mit einem **guten** Texteditor und bearbeiten Sie die notwendigen Felder. 
 
 ![grafik](https://github.com/user-attachments/assets/d5f7de06-b2e2-485e-af4c-c17f660c4d61)
 
