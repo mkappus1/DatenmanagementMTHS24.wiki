@@ -173,6 +173,7 @@ _Once again, **S**pring will arrive in Barcelona this year_ (wobei aus stilistis
 _Once again, **s**pring will arrive in Barcelona this year_
 
 Das Gegenteil davon ist die _Detruecasing_, bei der in der Regel nur das erste Wort des Satzes grossgeschrieben wird (wenn die orthotypografischen Regeln der betreffenden Sprache dies erfordern). Es ist jedoch sehr wichtig zu beachten, dass die Regeln für die Grossschreibung von der jeweiligen Sprache abhängen. Im Deutschen werden zum Beispiel alle Substantive mit dem ersten Buchstaben grossgeschrieben, während dies in vielen anderen Sprachen nur bei Eigennamen der Fall ist.
+
 Das Verfahren des _Truecasing_ ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die SentencePiece verwenden (einen Algorithmus, auf den wir später noch eingehen werden), ist die Gross-/Kleinschreibung (das Truecasing) optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Gross- und Kleinbuchstaben zu verarbeiten.
 Es ist wichtig, dass wir die Gross- und Kleinschreibung sowohl auf den Trainingskorpus anwenden, bevor wir das System trainieren, als auch, wenn das trainierte System läuft, um den Eingabesatz für das System zu korrigieren und den übersetzten Ausgabesatz zu entzerren.
 
@@ -316,9 +317,11 @@ Wenn wir also folgendes eingeben:
 Dann erhalten wir: 
 `Turkey is discriminating against EU pharmaceuticals producers by forcing them to move production there .`
 
-Es ist interessant, den Abschnitt „BEST PRACTICE ADVICE FOR BYTE PAIR ENCODING IN NMT“ im [Github des Projekts](https://github.com/rsennrich/subword-nmt) zu lesen. Es sollte daran erinnert werden, dass als Standardpraxis Unterworteinheiten berechnet werden:
+Wer  dazu mehr wiisen will sollte den Abschnitt „BEST PRACTICE ADVICE FOR BYTE PAIR ENCODING IN NMT“ im [Github des Projekts](https://github.com/rsennrich/subword-nmt) lesen. Hier noch eine Faustregel wie Unterworteiheiten berechnet werden sollten:
+
 * für Sprachen, die dasselbe Alphabet verwenden: gleichzeitig (d. h. durch Verkettung der Korpora) für die Ausgangs- und die Zielsprache.
 * für Sprachen, die nicht dasselbe Alphabet verwenden: für jede Sprache separat.
+
 Wichtig ist auch, dass bei der Verwendung von subword-nmt die Korpora tokenisiert und truecased werden müssen.
 
 
@@ -357,7 +360,7 @@ Und die Ergebnisse würden ungefähr so aussehen:
 ▁the ▁us ▁liebt ▁ly n ch ings ▁, ▁besonders ▁von ▁the ▁air ▁, ▁wissend ▁dass ▁sie ▁sind ▁more ▁powerful ▁powerful ▁than ▁principles ▁.
 
 
-Sie können das Verfahren auch ohne Vorverarbeitung auf das Korpus anwenden, und zwar mit den folgenden Befehlen (⚠️ Sie brauchen diese Befehle nicht auszuführen):
+Sie können das Verfahren auch ohne Vorverarbeitung auf das Korpus anwenden, und zwar mit den folgenden Befehlen (⚠️ Sie brauchen auch diese Befehle nicht auszuführen):
 ´´´
 spm_train --input=corpus100K.en --model_prefix=spmodel-en --vocab_size=32000 --character_coverage=1.0 --model_type=bpe
 spm_encode --model=spmodel-en.model --output_format=piece < corpus100K.en> corpus100K.SP.en
@@ -413,12 +416,20 @@ Das Python-Modul SentencePiece bietet einen Python-Wrapper, der sowohl das Train
 
 ### 4.2 Vorverarbeitung des Korpus
 
-Die Korpusvorverarbeitung wird mit dem Programm MTUOC-corpus-preprocessing.py durchgeführt. Dieses Programm wird mit der Datei config-corpus-preprocessing.yaml konfiguriert. _YAML-Dateien_ sind Textdateien. Öffnen Sie sie mit einem **guten** Texteditor und bearbeiten Sie die notwendigen Felder. 
+:warning: Sie müssen diese Schritte nicht durchführen, können es aber natürlich gerne testen.  ⚠️ 
+Die Korpusvorverarbeitung wird mit dem Programm _MTUOC-corpus-preprocessing.py _durchgeführt. Dieses Programm wird mit der Datei config-corpus-preprocessing.yaml konfiguriert. _YAML-Dateien_ sind Textdateien. Öffnen Sie sie mit einem **guten** Texteditor und bearbeiten Sie die notwendigen Felder. 
 
 ![grafik](https://github.com/user-attachments/assets/d5f7de06-b2e2-485e-af4c-c17f660c4d61)
 
 
-In diesem ersten Preprocessing verwenden wir das Korpus ⚠️ corpus-medicina-eng-spa.txt - wir noch angepasst :warning:, den Sie über diesen [Link](http://lpg.uoc.edu/seminarioTAN/semana_7/corpus-medicina-eng-spa.txt) herunterladen können. Dieses Korpus ist die Verkettung des [EMEA-Korpus](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/corpusEMEA-uniq-clean-eng-spa.txt) mit dem [alignierten BAG Korpus](https://github.com/mtuoc/seminario_online_TAN/wiki/lpg.uoc.edu/seminarioTAN/semana_7/medline-rescored075-eng-spa.txt). Nachfolgend zeige ich die Konfigurationsdatei und schreibe fett, was bearbeitet werden musst, und kursiv eine Erklärung zu jedem Feld
+In diesem ersten Preprocessing verwenden wir eines der beiden Korpora
+* med-en-de.txt 
+* med-en-it.txt
+
+Beide sind als ZIP dateien auf Moodle verfügbar. 
+
+Es handelt sich dabei um die Verkettung des EMEA-Korpus mit dem alignierten BAG Korpus. 
+Nachfolgend zeige ich die Konfigurationsdatei und schreibe fett, was bearbeitet werden musst, und kursiv eine Erklärung zu jedem Feld
 MTUOC: **/MTUOC**
 Hier muss nicht geändert werden, WENN Sie die Hilfskomponenten in diesem Verzeichnis abgelegt haben, wenn nicht, geben Sie das Verzeichnis an.
 preprocess_type: sentencepiece
@@ -574,7 +585,7 @@ BPE_DROPOUT_P: 0.1
 
 Es gibt viele Parameter, die wir hier nicht geändert haben, weil der Standardwert für uns  in Ordnung war. Aber bei anderen Sprachpaaren müssen Sie aufpassen, dass Sie die richtigen Parameter auswählen.
 
-> Aufgabe 5: Laden Sie eine Kopie der Datei config-corpus-preprocessing.yaml herunter und öffnen Sie sie in einem geeigneten Texteditor.
+> Aufgabe 5: Laden Sie eine Kopie der Datei [config-corpus-preprocessing.yaml](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/config-corpus-preprocessing.yaml) herunter und öffnen Sie sie in einem geeigneten Texteditor.
 > Passen Sie sie so an, dass ein Korpus mit dem Namen _Korpus-Gross.txt_ vearbeitet wird. 
 > * Das Korpus, das verarbeitet werden soll enthält Segmente auf Englisch und Deutsch bzw. Englisch und Italienisch. 
 > * E-Mail-Adressen sollen nicht ersetzt werden
