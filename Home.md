@@ -12,3 +12,4 @@ Der Kurs ist in wöchentliche Sitzungen gegliedert. Die Bearbeitung der Material
 4. Block: [Erstellung paralleler Korpora (III): Alignment der heruntergeladenen Websites](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/4.-Erstellung-paralleler-Korpora-(III).-Alignment-der-heruntergeladenen-Websites)
 5. Block Wikipedia (freiwillig)
 6. Block: [Korpusbereinigung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-6:-Korpusbereinigung#1-einf%C3%BChrung)
+7. Block: [Vorverarbeitung paralleler Korpora für das Training neuronaler Maschinenübersetzungssysteme](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#woche-7-vorverarbeitung-paralleler-korpora-f%C3%BCr-das-training-neuronaler-maschinen%C3%BCbersetzungssysteme)
