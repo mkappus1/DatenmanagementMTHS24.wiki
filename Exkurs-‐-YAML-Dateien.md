@@ -1,6 +1,8 @@
 
 
-**"Eine YAML-Datei ist wie eine Liste oder ein Notizbuch, in dem Daten einfach und übersichtlich aufgeschrieben werden. Statt komplizierter Codes oder schwer lesbarer Formate nutzt YAML eine klare, leicht verständliche Struktur mit Einrückungen. Es wird oft verwendet, um Einstellungen oder Informationen für Programme zu speichern."**
+> Eine YAML-Datei ist wie eine Liste oder ein Notizbuch, in dem Daten einfach und übersichtlich aufgeschrieben werden. Statt komplizierter Codes oder schwer lesbarer Formate nutzt YAML eine klare, leicht verständliche Struktur mit Einrückungen. Es wird oft verwendet, um Einstellungen oder Informationen für Programme zu speichern.
+
+> „YAML Ain’t Markup Language“ (ursprünglich „Yet Another Markup Language“). 
 
 ---
 
