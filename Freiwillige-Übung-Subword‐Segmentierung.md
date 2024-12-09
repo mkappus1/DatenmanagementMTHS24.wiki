@@ -20,6 +20,11 @@ Hier ist eine einfache Anleitung, um das **subword-nmt**-Skript an einer kleinen
    ```
 ![grafik](https://github.com/user-attachments/assets/e03e7936-cf19-4af1-af01-9ca5faf86c9e)
 
+Oder verwenden Sie eine der Dateien, die Sie von Github herunterladen können - je nach Sprache:
+- [train-en.txt](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/train-en.txt)
+- [train-de.txt](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/train-de.txt)
+- [train-it.txt](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/train-it.txt)
+
 
    **`test.txt`:**
    ```
@@ -28,8 +33,14 @@ Hier ist eine einfache Anleitung, um das **subword-nmt**-Skript an einer kleinen
    ```
 ![Datei test.txt im Text-Editor nano](https://github.com/user-attachments/assets/fb01275b-138a-4627-9e79-6f55a86233d2)
 
-![Inhalt des Vy
-erzeichnisses](https://github.com/user-attachments/assets/6035db39-95f0-4fce-ad5c-81d351cee35e)
+
+Oder verwenden Sie eine der Dateien, die Sie von Github herunterladen können - je nach Sprache:
+- [test-en.txt](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/test-en.txt)
+- [test-de.txt](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/test-de.txt)
+- [test-it.txt](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/test-it.txt)
+
+
+![Inhalt des Verzeichnisses](https://github.com/user-attachments/assets/6035db39-95f0-4fce-ad5c-81d351cee35e)
 
 ---
 
@@ -39,6 +50,7 @@ Das Skript `learn_bpe.py` wird verwendet, um ein BPE-Modell zu trainieren. Geben
 ```
 subword-nmt learn-bpe --input train.txt --output bpe.codes --symbols 50
 ```
+> Oder passen Sie den Befehl (und die folgenden Befehle) entsprechend an, wenn Sie mit den Dateien von Github arbeiten. 
 
 - **`train.txt`:** Die Eingabedatei mit Trainingsdaten.
 - **`bpe.codes`:** Die Ausgabedatei, die das gelernte BPE-Modell speichert.
@@ -66,7 +78,7 @@ Nach diesen Befehlen enthalten die Dateien `train.bpe` und `test.bpe` die segmen
 ---
 
 ### **Schritt 3: Ergebnis überprüfen**
-Öffne die Datei `train.bpe`, um die Ergebnisse anzusehen. Hier ein mögliches Beispiel:
+Öffne die Datei `train.bpe`, um die Ergebnisse anzusehen. Hier ein **mögliches** Beispiel:
 
 **Vorher (train.txt):**
 ```
