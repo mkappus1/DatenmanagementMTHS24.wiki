@@ -68,7 +68,7 @@
 - [Woche 7: 3.4. E-Mail und URLS](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#34-verarbeitung-von-e-mails-und-urls)
 - [Woche 7: 3.5. Unterwörter](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#35-unterw%C3%B6rter)
 - [Woche 7: 3.6. Aufteilung des Korpus](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#36-aufteilung-des-korpus-in-train-val-und-eval)
-- [Woche 7: 4. MTUOC-Korpus-Vorverarbeitung] (https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#4-mtuoc-korpus-vorverarbeitung)
+- [Woche 7: 4. MTUOC-Korpus-Vorverarbeitung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#4-mtuoc-korpus-vorverarbeitung)
 - [Woche 7: 5. Guided Alignment](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#5-gef%C3%BChrtes-alignment-%EF%B8%8F-dazu-sage-ich-n%C3%A4chste-woche-etwas) -> Nächste Woche
 
 ## Tipps & Tricks
