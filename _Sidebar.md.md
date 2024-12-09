@@ -57,9 +57,24 @@
 - [Woche 6: 3. Koprusbereinigung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-6:-Korpusbereinigung#2-empfohlene-lekt%C3%BCre)
 - [Woche 6: 4. Korpus-Re-Scoring](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-6:-Korpusbereinigung#4-korpus-re-scoring)
 
+
+## Woche 7: Vorverarbeitung paralleler Korpora für das Training neuronaler Maschinenübersetzungssysteme
+- [Woche 7: 1. Einleitung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#1-einleitung)
+- [Woche 7: 2. empfohlene Lektüre](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#2-empfohlene-lekt%C3%BCre)
+- [Woche 7: 3. Allgemeine Vorverarbeitungsschritte](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#3-allgemeine-vorverarbeitungsschritte)
+- [Woche 7:  3.1. Tokenisierung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#31-tokenisierung)
+- [Woche 7: 3.2. Truecasing](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#32-truecasing)
+- [Woche 7: 3.3. Numerische Ausdrücke](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#33-behandlung-von-numerischen-ausdr%C3%BCcken)
+- [Woche 7: 3.4. E-Mail und URLS](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#34-verarbeitung-von-e-mails-und-urls)
+- [Woche 7: 3.5. Unterwörter](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#35-unterw%C3%B6rter)
+- [Woche 7: 3.6. Aufteilung des Korpus](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#36-aufteilung-des-korpus-in-train-val-und-eval)
+- [Woche 7: 4. MTUOC-Korpus-Vorverarbeitung] (https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#4-mtuoc-korpus-vorverarbeitung)
+- [Woche 7: 5. Guided Alignment](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-7#5-gef%C3%BChrtes-alignment-%EF%B8%8F-dazu-sage-ich-n%C3%A4chste-woche-etwas) -> Nächste Woche
+
 ## Tipps & Tricks
 - [Woche 1: Tipps & Tricks](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-1:-Tipps-und-Tricks)
 - [Woche 2: Tipps & Tricks](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Woche-2:-Tipps-&-Tricks)
+
 
 ## Anhänge
 - [Anhang 1:  Python, virtuelle Umgebungen und Installationsvoraussetzung](A.1-Python-Virtuelle-Umgebungen-Voraussetzungen)
