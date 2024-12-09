@@ -254,7 +254,7 @@ Mit dem Befehl `ls -sh` können Sie die Grösse der Dateien im Verzeichnis sehen
 Die erstellte SQLITE Datenbank sollte ca. 36KB gross sein (wie die beiden Datenbanken _medline-part-rescore-database-it.sqlite_ und _medline-part-rescore-database-de.sqlite_ hier im Screenshot). Wenn die Datei nur 8 KB gross ist (wie die Datei _medline-part-rescore-database.sqlite_ im Screenshot), dann ist im vorherigen Schritt etwas schief gelaufen. 
 Dieser Fehler ist ab und zu vorgekommen, ich kann ihn aber bisher nicht zuverlässig reproduzieren und habe daher keine endgültige Lösung dafür.
 
-Um den letzten Schritt trotzdem durchführen zu können, können sie eine Version der Datenbank über die folgenden Befehl heruntraden:
+Um den letzten Schritt trotzdem durchführen zu können, können sie eine Version der Datenbank über die folgenden Befehl herunterladen:
 
 * `wget https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche6/medline-part-rescore-database-de.sqlite`
 
