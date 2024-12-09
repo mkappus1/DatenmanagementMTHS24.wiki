@@ -7,7 +7,7 @@ Ein wichtiger Aspekt, den Sie beachten sollten, ist, dass die Vorverarbeitung ni
 In den Materialien dieser Woche gibt es einen theoretischen Teil (Abschnitt 3) mit einigen Beispielen, den Sie sorgfältig lesen und befolgen sollten, um den praktischen Teil zu verstehen.
 ![Bildbeschreibung](https://example.com/image.png "Dieses Bild beschreibt XYZ")
 
-**Hinweis: In diesem Block gibt es weniger praktische Übungen und Aufagben, dafür ewtas mehr zu lesen.**
+**Hinweis: In diesem Block gibt es weniger praktische Übungen und Aufgaben, dafür etwas mehr zu lesen.**
 
 ### 2. Empfohlene Lektüre
 
