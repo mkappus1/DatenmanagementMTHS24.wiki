@@ -24,7 +24,7 @@ Im Abschnitt 3 werden typische Vorverarbeitungsschritte für parallele Korpora i
 #### 3.1 Tokenisierung
 
 Die Tokenisierung besteht darin, den Eingabetext in lexikalische Einheiten zu zerlegen.
-> Ein Einführung zum Thema Tokenisierung finde Sie im [Exkurs zur Tokenisieung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs:-Tokenisierung)
+> Ein Einführung zum Thema Tokenisierung finden Sie im [Exkurs zur Tokenisieung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs:-Tokenisierung)
 
 Das MTUOC-Projekt bietet Tokenisierer für mehrere Sprachen an:
 * Aragonesisch (arg)
