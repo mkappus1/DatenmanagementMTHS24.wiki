@@ -186,7 +186,7 @@ oder folgendermassen für Italienisch:
 
 
 Das Bereinigungsprogramm ermöglicht es Ihnen auch, die Sprachen der Segmente zu überprüfen und Segmente zu löschen, wenn sie nicht in der richtigen Sprache sind. Sie können auch das anhand der bereits oben verwendeten BAG-Korpora ausprobieren. Dazu führen wir das Skript _MTUOC-clean-parallel-corpus.py _ noch einmal - aber mit zusätzlichen Parametern - aus.
-> Stellen Sie sicher, dass Sie Ihre bisherigen Ergebnisse und bereinigten Dateien im folgenden nicht überschrieben. Kopieren Sie die bisherigen Ergebnisse in ein anderes Verzeichnis oder stellen Sie ganz sicher, dass Sie bei der nächsten Ausführung des Bereinigungskripts _MTUOC-clean-parallel-corpus.py_ einen anderen Dateinamen für die bereinigte Datei angeben als vorher. 
+> Stellen Sie sicher, dass Sie Ihre bisherigen Ergebnisse und bereinigten Dateien im folgenden nicht überschrieben. Kopieren Sie die bisherigen Ergebnisse in ein anderes Verzeichnis oder stellen Sie ganz sicher, dass Sie bei der nächsten Ausführung des Bereinigungsskripts _MTUOC-clean-parallel-corpus.py_ einen anderen Dateinamen für die bereinigte Datei angeben als vorher. 
 
 ` python3 MTUOC-clean-parallel-corpus.py -i bag-uniq-en-de.txt -o clean-neu-bag-uniq-en-de.txt --vSL en --vTL de --vSetLanguages en,de --verbose > test.txt`
 
@@ -197,9 +197,9 @@ Wenn wir sie uns ansehen (`more`. `less`, ...), sieht das etwa so aus:
 
 Die Ausgabe des Skripts ist folgendermassen zu interpretieren:
 `TARGET NOT MATCHING: de en - Palliative Care` - Hier wurde in der Zielsprache ein deutsches Segment erwartet, das Skript hat das Zielsegment als Englisch erkannt bzw. eingestuft.
-`SOURCE NOT MATCHING: en de - Faktenblatt: KVG-Solvenztest 2024 (in German) (PDF, 273 kB, 26.09.2024)` - Hier wurde in der Ausgangssprache ein Englisches Segment erwartet, das Segment wurde vom Skript aber als Duetsch interpretiert. 
+`SOURCE NOT MATCHING: en de - Faktenblatt: KVG-Solvenztest 2024 (in German) (PDF, 273 kB, 26.09.2024)` - Hier wurde in der Ausgangssprache ein Englisches Segment erwartet, das Segment wurde vom Skript aber als Deutsch interpretiert. 
  
-Die Spracherkennung ist bei kurzen Segmenten oft nicht zuverlässig, und wir können damit -- fälschlicherweise -- korrekte Segmente ausschliessen. Wenn das Korpus jedoch gross genug ist, ist es in der Regel besser, fälschlicherweise richtige Inhalte zu entfernen, als falsche Inhlate im Korpus zu belassen.
+Die Spracherkennung ist bei kurzen Segmenten oft nicht zuverlässig, und wir können damit -- fälschlicherweise -- korrekte Segmente ausschliessen. Wenn das Korpus jedoch gross genug ist, ist es in der Regel besser, fälschlicherweise richtige Inhalte zu entfernen, als falsche Inhalte im Korpus zu belassen.
 
 > Aufgabe 3: Suchen Sie in *Ihrer* Datei _text.txt_ 3 Beispiele, bei denen die Spracherkennung (also hier die Erkennung der falschen Sprache) gut funktioniert hat und 3 Segmente bei denen sie ein falsches Ergebnis geliefert hat. Erklären Sie, warum die Spracherkennung sich geirrt hat. Laden Sie Ihre Beobachtungen [unter Aufgabe 3 auf Moodle hoch.](https://moodle.zhaw.ch/mod/assign/view.php?id=1472815). 
 
@@ -212,7 +212,7 @@ Im vorherigen Abschnitt haben wir eine Reihe von Bereinigungsoperationen für pa
 
 In diesem Abschnitt erläutern wir einen Algorithmus, der die Ausgangs- und die Zielsprache wiederherstellt und ausserdem prüft, ob das ursprüngliche und das übersetzte Segment _übersetzungsäquivalent_ sind. Für diese Prüfung werden die ursprünglichen und die übersetzten Segmente mit demselben mehrsprachigen Satzeinbettungsmodell dargestellt.
 
-> Achtung :warning: MATHE - muss aber für die Anwendung nicht im Detal verstanden werden 
+> Achtung :warning: MATHE - muss aber für die Anwendung nicht im Detail verstanden werden 
 
 Sobald die beiden Segmente durch ihre Satzeinbettungen repräsentiert sind, befinden sie sich im gleichen Vektorraum und wir können ein Ähnlichkeitsmass berechnen, das z. B. auf dem Kosinus zwischen den Vektoren basiert. Wenn dieses Ähnlichkeitsmass ausreichend hoch ist, können wir daraus schliessen, dass die Segmente übersetzungsmässig äquivalent sind. Ist die Ähnlichkeit hingegen gering, können wir daraus schliessen, dass sie nicht translatorisch äquivalent sind. Es gibt keinen konkreten Wert, der unterscheidet, was übersetzungsmässig äquivalent ist und was nicht. Wir müssen also einen Kompromiss finden, um sicher zu sein, dass sie äquivalent sind, und um nicht zu viele parallele Segmente zu eliminieren.
 
@@ -221,7 +221,7 @@ Der folgende Artikel beschreibt die Funktionsweise dieses Algorithmus genauer (f
 
 Laden Sie die Dafür benötigte Skriptsammlung mit dem Befehl `git clone https://github.com/mtuoc/MTUOC-PCorpus-rescorer.git` herunter.
 
-Der Rescoring-Prozess kann langsam sein und bei sehr grossen Korpora ist Geduld gefragt. Um den Algorithmus zu testen, haben ich (basierend auf die Dateien von Anotoni Oliver) eine Datei mit **100 Segmenten** erstellt, die etwa die Hälfte der Segmentpaare enthält, die übersetzungsäquivalent sind, und die Hälfte, die es nicht sind: 
+Der Rescoring-Prozess kann langsam sein und bei sehr grossen Korpora ist Geduld gefragt. Um den Algorithmus zu testen, habe ich (basierend auf die Dateien von Antoni Oliver) eine Datei mit **100 Segmenten** erstellt, die etwa die Hälfte der Segmentpaare enthält, die übersetzungsäquivalent sind, und die Hälfte, die es nicht sind: 
 * [medline-part-toscore-en-de-neu.txt](https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche6/medline-part-toscore-en-de-neu.txt)
 * [medline-part-toscore-en-it-neu.txt](https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche6/medline-part-toscore-en-it-neu.txt)
 
