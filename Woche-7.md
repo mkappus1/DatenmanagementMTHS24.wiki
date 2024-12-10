@@ -390,7 +390,7 @@ In sentencepiece wird das gleiche Kriterium normalerweise auf die Verkettung der
 * für Sprachen, die dasselbe Alphabet verwenden: gleichzeitig (d. h. durch Verkettung der Korpora) für die Ausgangs- und die Zielsprache.
 * für Sprachen, die nicht das gleiche Alphabet verwenden: für jede Sprache separat.
 
-####3.6 Aufteilung des Korpus in train, val und eval
+#### 3.6 Aufteilung des Korpus in train, val und eval
 
 Das parallele Trainingskorpus wird in drei Fragmente unterteilt:
 
@@ -595,7 +595,6 @@ BPE_DROPOUT: Wahr
 BPE_DROPOUT_P: 0.1
 
 
-
 Es gibt viele Parameter, die wir hier nicht geändert haben, weil der Standardwert für uns  in Ordnung war. Aber bei anderen Sprachpaaren müssen Sie aufpassen, dass Sie die richtigen Parameter auswählen.
 
 > Aufgabe 5: Laden Sie eine Kopie der Datei [config-corpus-preprocessing.yaml](https://github.com/mkappus1/DatenmanagementMTHS24/raw/refs/heads/main/Woche%207/config-corpus-preprocessing.yaml) herunter und öffnen Sie sie in einem geeigneten Texteditor.
@@ -610,9 +609,10 @@ Nachdem wir unsere Konfigurationsdatei bearbeitet haben, geben wir zum Starten d
 
 Sie können alle Dateien, die aus der Vorverarbeitung resultieren, unter folgendem Link herunterladen: ⚠️ http://lpg.uoc.edu/seminarioTAN/semana_7/resultado-preprocesamiento.zip ⚠️ 
 
-## 5. Geführtes Alignment ⚠️ (kurzer) Input dazu nächste Woche
+## 5. Guided Alignment ⚠️ (kurzer) Input dazu nächste Woche
 
-5.1. Einleitung
+### 5.1. Einleitung
+
 Eine neuronale (und statistische) maschinelle Übersetzungsmaschine muss in der Lage sein, uns nicht nur eine qualitativ hochwertige Übersetzung zu liefern, sondern auch einige zusätzliche Informationen. In diesem Abschnitt werden wir darüber sprechen, wie wichtig es ist, dass das MÜ-System uns Informationen über das Alignment auf Wort- (oder Unterwort-) Ebene liefern kann. Das heisst, die Beziehung zwischen den Wörtern im Originalsatz und im übersetzten Satz. Wenn unser Original zum Beispiel lautet:
 _This is a simple example ._
 Und die automatische Übersetzung lautet:
@@ -672,4 +672,4 @@ wc -l *.sp.*
   1145905 zug.sp.en.es.en.align
   4583620 total
 ```
-Du kannst das Ergebnis des Alignments in der Datei [alineacion.zip](http://lpg.uoc.edu/seminarioTAN/semana_7/alineacion.zip) herunterladen.
+Sie können das Ergebnis des Alignments in der Datei [alineacion.zip](http://lpg.uoc.edu/seminarioTAN/semana_7/alineacion.zip) herunterladen.
