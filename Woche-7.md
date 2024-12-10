@@ -300,7 +300,7 @@ Das Subword-Verfahren ist besonders nützlich für Sprachen mit komplexen Wortfo
 
 In den folgenden Abschnitten werden wir zwei Algorithmen betrachten, die zur Berechnung und Verwendung von Unterwörtern eingesetzt werden: **subword-nmt** und **sentencepiece**. Wie wir etwas später sehen werden, geht **sentencepiece** über die Berechnung und Verwendung von Unterwörtern hinaus und strebt an, ein universeller, unbeaufsichtigter Tokenizer und Detokenizer zu sein.
 
-Die Schritte und Befehle in den Abschnitten **3.5.b und 3.5.c** müssen Sie **nicht** selbst ausführen. es is wichtiger naczuvolliehen, was mit den jeweiligen Algorithmen  erreicht werden soll.
+Die Schritte und Befehle in den Abschnitten **3.5.b und 3.5.c** müssen Sie **nicht** selbst ausführen. es is wichtiger nachzuvollziehen, was mit den jeweiligen Algorithmen  erreicht werden soll.
 
 #####3.5.b. subword-nmt
 
@@ -331,7 +331,7 @@ Wenn wir also folgendes eingeben:
 Dann erhalten wir: 
 `Turkey is discriminating against EU pharmaceuticals producers by forcing them to move production there .`
 
-Wer  dazu mehr wiisen will sollte den Abschnitt „BEST PRACTICE ADVICE FOR BYTE PAIR ENCODING IN NMT“ im [Github des Projekts](https://github.com/rsennrich/subword-nmt) lesen. Hier noch eine Faustregel wie Unterworteiheiten berechnet werden sollten:
+Wer  dazu mehr wissen will sollte den Abschnitt „BEST PRACTICE ADVICE FOR BYTE PAIR ENCODING IN NMT“ im [Github des Projekts](https://github.com/rsennrich/subword-nmt) lesen. Hier noch eine Faustregel wie Unterworteinheiten berechnet werden sollten:
 
 * für Sprachen, die dasselbe Alphabet verwenden: gleichzeitig (d. h. durch Verkettung der Korpora) für die Ausgangs- und die Zielsprache.
 * für Sprachen, die nicht dasselbe Alphabet verwenden: für jede Sprache separat.
@@ -342,7 +342,7 @@ Wichtig ist auch, dass bei der Verwendung von subword-nmt die Korpora tokenisier
 ##### 3.5.c. sentencepiece
 
 Alle Details zu sentencepiece finden Sie auf Github: https://github.com/google/sentencepiece
-Um sentencepiece auf IhremComputer zu installieren, müssen Sie die folgenden Schritte ausführen:
+Um sentencepiece auf Ihrem Computer zu installieren, müssen Sie die folgenden Schritte ausführen:
 ```
 sudo apt-get install cmake build-essential pkg-config libgoogle-perftools-dev
 git clone https://github.com/google/sentencepiece.git
@@ -366,7 +366,7 @@ Obwohl es keine allgemeingültige Regel gibt, um sich für die eine oder andere 
 * Wenn die zu übersetzenden Texte sehr frei in der Verwendung von grossgeschriebenen Sätzen sind (z. B. in Literatur, in der Kapitelüberschriften grossgeschrieben werden können), ist es besser, sich für Tokenisierung, Truecase und Sentencing zu entscheiden.
 * In Fällen, in denen die Verwendung von grossgeschriebenen Wörtern oder Sätzen auf einige wenige, sich wiederholende Fälle beschränkt ist (z. B. in offiziellen Zeitungstexten der Regierung), ist es besser, nur sentencepiece zu verwenden.
 
-Um_sentencepiece_ auf den tokenisierten und True-Case-Korpus anzuwenden, würen sie folgende Befehle verwenden (⚠️ Sie brauchen diese Befehle nicht auszuführen):
+Um_sentencepiece_ auf den tokenisierten und True-Case-Korpus anzuwenden, würden sie folgende Befehle verwenden (⚠️ Sie brauchen diese Befehle nicht auszuführen):
 `spm_train --input=corpus.true.en --model_prefix=spmodel-de --vocab_size=32000 --character_coverage=1.0 --model_type=bpe spm_encode --model=spmodel-en.model --output_format=piece <corpus100K.true.en> corpus.sp.en`
 
 Und die Ergebnisse würden ungefähr so aussehen:
@@ -380,7 +380,7 @@ spm_encode --model=spmodel-en.model --output_format=piece < corpus100K.en> corpu
 ▁The ▁US ▁loves ▁l yn ch ings , ▁especially ▁from ▁the ▁air , ▁knowing ▁that ▁they ▁are ▁more ▁powerful ▁than ▁principles .
 ´´´
 
-Um einen Satz zu entschlüsseln, geben sie folgendes ein:
+Um einen Satz zu entschlüsseln, geben Sie folgendes ein:
 echo „The ▁US ▁loves ▁l yn ch ings , ▁especially ▁from ▁the ▁air , ▁knowing ▁that ▁they ▁are ▁are ▁more ▁powerful ▁powerful ▁than ▁principles .“ | spm_decode --model spmodel-de.model --input_format=piece
 und wir erhalten:
 `The US loves lynchings, especially from the air, knowing that they are more powerful than principles.`
