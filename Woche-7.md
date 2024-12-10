@@ -5,21 +5,20 @@
 In dieser Woche werden wir uns mit den verschiedenen Schritten der Korpusvorverarbeitung für das Training von statistischen und neuronalen maschinellen Übersetzungssystemen beschäftigen. Obwohl der Schwerpunkt des Seminars auf neuronalen Maschinen liegt, gibt es einige Vorverarbeitungsschritte, die für beide Arten von Systemen gleich sind.
 Ein wichtiger Aspekt, den Sie beachten sollten, ist, dass die Vorverarbeitung nicht einheitlich ist und dass man aus einer Vielzahl von Optionen wählen kann, indem man einige der Schritte nach eigenen Bedürfnissen anpasst und ausführt.
 In den Materialien dieser Woche gibt es einen theoretischen Teil (Abschnitt 3) mit einigen Beispielen, den Sie sorgfältig lesen und befolgen sollten, um den praktischen Teil zu verstehen.
-![Bildbeschreibung](https://example.com/image.png "Dieses Bild beschreibt XYZ")
+
 
 **Hinweis: In diesem Block gibt es weniger praktische Übungen und Aufgaben, dafür etwas mehr zu lesen.**
 
 ### 2. Empfohlene Lektüre
 
-Bitte lesen Sie aus dem Buch **Machine translation for everyone: Empowering users in the age of artificial intelligence**  (herausgegeben von Dorothy Kenny) den Abschnitt **[4 Customization in practice](https://zenodo.org/record/6760022/files/342-Kenny-2022-9.pdf?download=1)** aus dem Kapitel **Custom machine translation** (von Gema Ramírez-Sánchez)  
-
+Bitte lesen Sie aus dem Buch **Machine translation for everyone: Empowering users in the age of artificial intelligence**  (herausgegeben von Dorothy Kenny) den Abschnitt 4 **[Customization in practice](https://zenodo.org/record/6760022/files/342-Kenny-2022-9.pdf?download=1)** aus dem Kapitel **Custom machine translation** (von Gema Ramírez-Sánchez)  
 
 Im Kurs der UOC wird folgende (etwas technischere) die Lektüre von Sentencepiece empfohlen, einem der am weitesten verbreiteten Algorithmen zur Korpusvorverarbeitung für das Training neuronaler Maschinenübersetzungssysteme.
 [Kudo, T., & Richardson, J. (2018).](https://aclanthology.org/D18-2012/) [SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing.](https://aclanthology.org/D18-2012/) [In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing: System Demonstrations (S. 66-71).](https://aclanthology.org/D18-2012/)
 
 ### 3. Allgemeine Vorverarbeitungsschritte
 
-Im Abschnitt 3 werden typische Vorverarbeitungsschritte für parallele Korpora im Hinblick auf das Training neuronaler Maschinenübersetzungssysteme vorgestellt (die meisten Konzepte werden auch im ober erwähnten Abschnitt "Customization in practice" erläutert, es lohnt sich auch diese Darstellugn zu lesen). Diese Schritte werden einzeln erklärt und teilweise anhand kleiner Beispieldateien veranschaulicht. Die eigentliche Korpusvorbereitung an einem grösseren Korpus werden dann im Abschnitt 4 durchgeführt. Versuchen Sie die kleinen Übungen hier nachzuspielen, die resultierenden Dateien werden aber später nicht gebraucht. 
+Hier im Abschnitt 3 werden typische Vorverarbeitungsschritte für parallele Korpora im Hinblick auf das Training neuronaler Maschinenübersetzungssysteme vorgestellt (die meisten Konzepte werden auch im ober erwähnten Abschnitt "Customization in practice" erläutert, es lohnt sich auch diese Darstellung zu lesen). Diese Schritte werden einzeln erklärt und teilweise anhand kleiner Beispieldateien veranschaulicht. Die eigentliche Korpusvorbereitung an einem grösseren Korpus werden dann im Abschnitt 4 durchgeführt. Versuchen Sie die kleinen Übungen hier nachzuspielen, die resultierenden Dateien werden aber später nicht gebraucht. 
 
 #### 3.1 Tokenisierung
 
@@ -50,15 +49,16 @@ Die Tokenisierer des MTUOC-Projekts können unter `https://github.com/mtuoc/MTUO
 * weget https://github.com/mtuoc/MTUOC-tokenizers/raw/refs/heads/main/MTUOC_tokenizer_ita.py
 
 Obwohl Tokenisierer normalerweise in Bash-Skripten verwendet werden, können sie auch direkt im Terminal benutzt werden.
-Wir können einen Satz tokenisieren, indem wir
+Sie können einen Satz tokenisieren, indem Sie folgendes eingeben:
 `echo "They're the teacher's best students." | python3 MTUOC_tokenizer_eng.py`
-und wir erhalten:
+und Sie erhalten dann:
 `They 're the teacher 's best students `.
 
-Wir können eine ganze Datei tokenisieren und sie an eine andere Datei senden, indem wir den folgenden befehl verwenden.
+Sie können eine auch ganze Datei tokenisieren und sie an eine andere Datei senden, indem Sie den folgenden Befehl verwenden.
 `python3 MTUOC_tokenizer_eng.py < input.txt > output.txt` (für einen englischsprachige Datei)
 
 Hier finden Sie Beispieldateien für Englisch, Deutsch und Italienisch:
+
 * `wget https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/Tokenisierung-en.txt`
 * `wget https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/Tokenisierung-de.txt`
 * `wget https://raw.githubusercontent.com/mkappus1/DatenmanagementMTHS24/refs/heads/main/Woche%207/Tokenisierung-it.txt`
@@ -66,10 +66,12 @@ Hier finden Sie Beispieldateien für Englisch, Deutsch und Italienisch:
 > **Aufgabe 1:** Führen Sie Tokenisierung der Beispieldateien auf Englisch und Deutsch oder Italienisch durch. Wie gehen die Tokenizer mit Anführungszeichen, Apostrophen, Bindestrichen und Satzzeichen um? Speichern Sie die entstandenen Dateien und Ihre Antwort auf die Frage. 
 
 Die Umkehrung von _tokenize_ wird `detokenize` genannt:
+
 `echo "They 're the teacher 's best students ." | python3 MTUOC_tokenizer_eng.py detokenize`
+
 Das Ergebnis ist:
 `They're the teacher's best students.`
-Du kannst diese Operation auch für eine ganze Datei durchführen:
+Sie können diese Operation auch für eine ganze Datei durchführen:
 
 `python3 MTUOC_tokenizer_eng.py detokenize < input.txt > output.txt` (wieder für eine englishcsprachige Datei)
 
@@ -106,13 +108,13 @@ _tokenize_s/detokenizer_s/tokenize_sn/detokenize_sn_: verwendet „Splitter“-F
 
 ⚠️  ⚠️  ⚠️
 
-> Aufgabe :smile:: Was bedeutet der Satz "L'àvia ha guanyat 145.765 euros a la Loteria."
+> Aufgabe 😄 : Was bedeutet der Satz "L'àvia ha guanyat 145.765 euros a la Loteria."
 
 #### 3.2 Truecasing
 
 ⚠️  In diesem Abschnitt gibt es keine praktischen Beispiele und Übungen. ⚠️ 
 
-Beim _[Truecasing](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-Truecasing)_ werden jedem Token die Gross- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Grossschreibung des Satzes. Um diese Operation durchzuführen, brauchen wir zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
+Beim _[Truecasing](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Exkurs-%E2%80%90-Truecasing)_ werden jedem Token die Gross- und Kleinbuchstaben zugewiesen, die ihm entsprechen, unabhängig von der Position im Satz oder der Grossschreibung des Satzes. Um diese Operation durchzuführen, brauchen Sie zunächst ein Truecasing-Modell, das anhand von Wörterbüchern mit Wortformen und den Korpora selbst trainiert wird.
 Es ist wichtig, daran zu denken, dass die Gross- und Kleinschreibung nur für Sprachen sinnvoll ist, die Gross- und Kleinbuchstaben haben. Nur Sprachen, die die folgenden Alphabete verwenden, haben Gross- und Kleinbuchstaben:
 * Armenisch
 * Kyrillisch
@@ -169,12 +171,15 @@ Daher wird bei den folgenden Sprachen NICHT zwischen Gross- und Kleinschreibung 
 
 Der Truecasing-Prozess wird normalerweise in zwei Schritten durchgeführt: das Training eines Truecasing-Modells und das Truecasing des Korpus oder Satzes. Das MTUOC-Projekt stellt Programme sowohl für das Training des Modells als auch für das Truecasing zur Verfügung. Wir werden diese Programme später in den Skripten zur Vorverarbeitung des Korpus verwenden.
 Wenn wir zum Beispiel eine Überschrift haben wie:
-_Once again, **S**pring will arrive in Barcelona this year_ (wobei aus stilistischen Gründen der erste Buchstabe gross geschrieben wurde). Der entsprechende Satz mit richtiger Grossschreibung lautet:
+
+_Once again, **S**pring will arrive in Barcelona this year_ (wobei aus stilistischen Gründen der erste Buchstabe gross geschrieben wurde). 
+
+Der entsprechende Satz mit richtiger Grossschreibung lautet:
 _Once again, **s**pring will arrive in Barcelona this year_
 
 Das Gegenteil davon ist die _Detruecasing_, bei der in der Regel nur das erste Wort des Satzes grossgeschrieben wird (wenn die orthotypografischen Regeln der betreffenden Sprache dies erfordern). Es ist jedoch sehr wichtig zu beachten, dass die Regeln für die Grossschreibung von der jeweiligen Sprache abhängen. Im Deutschen werden zum Beispiel alle Substantive mit dem ersten Buchstaben grossgeschrieben, während dies in vielen anderen Sprachen nur bei Eigennamen der Fall ist.
 
-Das Verfahren des _Truecasing_ ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die SentencePiece verwenden (einen Algorithmus, auf den wir später noch eingehen werden), ist die Gross-/Kleinschreibung (das Truecasing) optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Gross- und Kleinbuchstaben zu verarbeiten.
+Das Verfahren des _Truecasing_ ist beim Training statistischer Systeme sehr verbreitet. Bei neuronalen Systemen, die den Algorithmus _SentencePiece_ verwenden (einen Algorithmus, auf den wir später noch eingehen werden), ist die Gross-/Kleinschreibung (das Truecasing) optional, da der SentencePiece-Algorithmus selbst in der Lage ist, viele Gross- und Kleinbuchstaben zu verarbeiten.
 Es ist wichtig, dass wir die Gross- und Kleinschreibung sowohl auf den Trainingskorpus anwenden, bevor wir das System trainieren, als auch, wenn das trainierte System läuft, um den Eingabesatz für das System zu korrigieren und den übersetzten Ausgabesatz zu entzerren.
 
 #### 3.3 Behandlung von numerischen Ausdrücken
@@ -198,6 +203,8 @@ Diese beiden Elemente, E-Mails und URLs, sind in der Regel nicht übersetzbar un
 > Die Syntax lautet `python3 emailUrlsErstzen.py eingabedatei.txt ausgabedatei.txt` 
 > Wurden die richtigen E-Mail-Adressen und URLS ersetzte? Fallen Ihnen andere mögliche Problemfälle ein? Laden Sie die resultierende Datei und Ihre Überlegungen unter [Aufgabe 3 auf Moodle hoch.](https://moodle.zhaw.ch/mod/assign/view.php?id=1482764).
 
+⚠️ Ähnliche Strategien lassen sich auch auf andere nicht zu übersetzende Elemente anwenden. 
+
 #### 3.5. Unterwörter
 
 ##### 3.5.a. Einführung
@@ -207,6 +214,8 @@ Die ersten neuronalen Systeme hatten ein grosses Problem mit der Erweiterung des
 Mit diesen Systemen kam es häufig vor, dass ein Satz wie „I spent my holidays in Spain“ in einem System, das „Spain“ nicht in seinem Wörterbuch hatte, dafür aber z.B. das Wort. „France“, so übersetzt wurde: „He pasado mis vacaciones en Francia“. Eine Strategie, die angewendet wurde, bestand darin, unbekannte Wörter durch eine Markierung wie `<unk>` zu ersetzen. Der Ausgangssatz wurde also zu „I spent my holidays in <unk>“, und die Übersetzung lautete dann „He pasado mis vacaciones en <unk>“. Nachdem die Übersetzung erstellt wurde, wurde das ursprüngliche unbekannte Wort in der Übersetzung wiederhergestellt, entweder direkt, sodass der Satz „He pasado mis vacaciones en Spain.“ lautete, oder durch eine Abfrage in einem Wörterbuch. Wenn das Wörterbuch z. B. die Übersetzung „Spain–España“ enthielt, ergab sich die korrekte Übersetzung: „He pasado mis vacaciones en España.“
 
 Seit einigen Jahren ist die am weitesten verbreitete Strategie zur Lösung des Vokabularproblems die Arbeit mit Unterwörtern (Subwords), also mit Wortfragmenten. Auf diese Weise werden **häufig verwendete Wörter** (genauer gesagt Formen) vollständig verwendet, während **weniger häufige Wörter** in häufigere Fragmente zerlegt werden. So können alle Wörter dargestellt werden, sei es in vollständiger Form oder in Fragmenten. Das System übersetzt Wörter und Unterwörter, was zu einer Übersetzung mit vollständigen Wörtern und Unterwörtern führt. Am Ende des Prozesses werden die Fragmente der übersetzten Unterwörter zusammengefügt.
+
+***
 
 Hier ein kleines Beispiel:
 
@@ -273,6 +282,7 @@ Das Subword-Verfahren ist besonders nützlich für Sprachen mit komplexen Wortfo
 
 > Diejenigen, die ausprobieren wollen, wie _Subword-Segementierung_ aussieht können diese [freiwillige Übung zur Subword-Segmentierung](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/Freiwillige-%C3%9Cbung-Subword%E2%80%90Segmentierung) machen. 
 
+*** 
 
 > **Aufgabe 4:** Gegeben ist der folgende Satz:
 >
