@@ -2,7 +2,7 @@
 
 ### 1. Einleitung
 
-In dieser Woche werden wir uns mit den verschiedenen Schritten der Korpusvorverarbeitung für das Training von statistischen und neuronalen maschinellen Übersetzungssystemen beschäftigen. Obwohl der Schwerpunkt des Seminars auf neuronalen Maschinen liegt, gibt es einige Vorverarbeitungsschritte, die für beide Arten von Systemen gleich sind.
+In dieser Woche werden wir uns mit den verschiedenen Schritten der Korpusvorverarbeitung für das Training von statistischen und neuronalen maschinellen Übersetzungssystemen beschäftigen. Obwohl der Schwerpunkt des Seminars auf neuronaler maschineller Übersetzung liegt, gibt es einige Vorverarbeitungsschritte, die für beide Arten von Systemen gleich sind.
 Ein wichtiger Aspekt, den Sie beachten sollten, ist, dass die Vorverarbeitung nicht einheitlich ist und dass man aus einer Vielzahl von Optionen wählen kann, indem man einige der Schritte nach eigenen Bedürfnissen anpasst und ausführt.
 In den Materialien dieser Woche gibt es einen theoretischen Teil (Abschnitt 3) mit einigen Beispielen, den Sie sorgfältig lesen und befolgen sollten, um den praktischen Teil zu verstehen.
 
@@ -50,8 +50,11 @@ Die Tokenisierer des MTUOC-Projekts können unter `https://github.com/mtuoc/MTUO
 
 Obwohl Tokenisierer normalerweise in Bash-Skripten verwendet werden, können sie auch direkt im Terminal benutzt werden.
 Sie können einen Satz tokenisieren, indem Sie folgendes eingeben:
+
 `echo "They're the teacher's best students." | python3 MTUOC_tokenizer_eng.py`
+
 und Sie erhalten dann:
+
 `They 're the teacher 's best students `.
 
 Sie können eine auch ganze Datei tokenisieren und sie an eine andere Datei senden, indem Sie den folgenden Befehl verwenden.
@@ -71,6 +74,7 @@ Die Umkehrung von _tokenize_ wird `detokenize` genannt:
 
 Das Ergebnis ist:
 `They're the teacher's best students.`
+
 Sie können diese Operation auch für eine ganze Datei durchführen:
 
 `python3 MTUOC_tokenizer_eng.py detokenize < input.txt > output.txt` (wieder für eine englishcsprachige Datei)
@@ -320,11 +324,14 @@ Dann können Sie es benutzen, indem wir zuerst das trainierte Modell trainieren 
 
 Zum Beispiel für den Satz
 `Turkey is discriminating against EU pharmaceuticals producers by forcing them to move production there .`
+
 Angenommen _discriminating_ ist ein seltenes Wort im Korpus, dann würde der Algorithmus folgendes ergeben:
+
 `Turkey is discrimin@@ ating against EU pharmaceuticals producers by forcing them to move production there .`
+
 Wie wir sehen, wurden die weniger häufigen Wörter mit Hilfe des @@-Symbols aufgeteilt. Die ursprüngliche Segmentierung kann mit einer einfachen Ersetzung wiederhergestellt werden:
 
-sed -r 's/(@@ )|(@@ ?$)//g'
+`sed -r 's/(@@ )|(@@ ?$)//g'`
 
 Wenn wir also folgendes eingeben: 
 `echo "Turkey is discrimin@@ ating against EU pharmaceuticals producers by forcing them to move production there ." | sed -r 's/(@@ )|(@@ ?$)//g'`
@@ -412,8 +419,9 @@ Zusätzlich zu den Voraussetzungen von _MTUOC-corpus-preprocessing.py_, die wir 
 
 Alle diese Hilfsprogramme finden Sie im Repository _https://github.com/mtuoc/MTUOC_. Die Programme, die in diesem Repository enthalten sind, haben Anforderungen in der Datei requierements.txt.
 Um dieses Verzeichnis in das Stammverzeichnis (/) zu verschieben, können Sie -- wenn Sie Linux verwendeen , folgende Befehle verwenden:
+
 `git clone https://github.com/mtuoc/MTUOC.git`
-sudo mv /MTUOC /
+`sudo mv /MTUOC /`
 
 > Wenn Sie  auf einem Mac arbeiten, kopieren Sie vorher alle Dateien aus dem MacOs-Verzeichnis in das obere Verzeichnis, um die Linux-Binärdateien durch die Mac-Binärdateien zu ersetzen.
 Es ist ausserdem wichtig, dass Sie eine vollständige SentencePiece-Installation durchführen, wie unter https://github.com/google/sentencepiece beschrieben:
@@ -429,19 +437,18 @@ Das Python-Modul SentencePiece bietet einen Python-Wrapper, der sowohl das Train
 
 ### 4.2 Vorverarbeitung des Korpus
 
-:warning: Sie müssen diese Schritte nicht durchführen, können es aber natürlich gerne testen.  ⚠️ 
+⚠️  Sie müssen diese Schritte nicht durchführen, können es aber natürlich gerne testen.  ⚠️ 
 Die Korpusvorverarbeitung wird mit dem Programm _MTUOC-corpus-preprocessing.py _durchgeführt. Dieses Programm wird mit der Datei config-corpus-preprocessing.yaml konfiguriert. _YAML-Dateien_ sind Textdateien. Öffnen Sie sie mit einem **guten** Texteditor und bearbeiten Sie die notwendigen Felder. 
 
 ![grafik](https://github.com/user-attachments/assets/d5f7de06-b2e2-485e-af4c-c17f660c4d61)
 
+> Wenn Sie die Schritte an einem Korpus durchführen wollen, können Sie die folgenden Korpora benutzen.
+> * med-en-de.txt 
+> * med-en-it.txt
 
-In diesem ersten Preprocessing verwenden wir eines der beiden Korpora
-* med-en-de.txt 
-* med-en-it.txt
+> Beide sind als ZIP dateien auf Moodle verfügbar. 
+> Es handelt sich dabei jeweils um die Verkettung des EMEA-Korpus mit dem alignierten BAG Korpus. 
 
-Beide sind als ZIP dateien auf Moodle verfügbar. 
-
-Es handelt sich dabei um die Verkettung des EMEA-Korpus mit dem alignierten BAG Korpus. 
 Nachfolgend zeige ich die Konfigurationsdatei und schreibe fett, was bearbeitet werden musst, und kursiv eine Erklärung zu jedem Feld
 MTUOC: **/MTUOC**
 Hier muss nicht geändert werden, WENN Sie die Hilfskomponenten in diesem Verzeichnis abgelegt haben, wenn nicht, geben Sie das Verzeichnis an.
@@ -607,7 +614,7 @@ Es gibt viele Parameter, die wir hier nicht geändert haben, weil der Standardwe
 Nachdem wir unsere Konfigurationsdatei bearbeitet haben, geben wir zum Starten des Preprocessings einfach
 `python3 MTUOC-corpus-preprocessing.py`
 
-Sie können alle Dateien, die aus der Vorverarbeitung resultieren, unter folgendem Link herunterladen: ⚠️ http://lpg.uoc.edu/seminarioTAN/semana_7/resultado-preprocesamiento.zip ⚠️ 
+
 
 ## 5. Guided Alignment ⚠️ (kurzer) Input dazu nächste Woche
 
