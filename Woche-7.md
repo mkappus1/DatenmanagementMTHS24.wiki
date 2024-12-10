@@ -227,7 +227,7 @@ Angenommen, Sie haben einen Satz in einem Trainingskorpus für maschinelle Über
 
 Das Problem ist, dass Wörter wie _unpredictability_ oder _Unvorhersehbarkeit_ selten vorkommen und möglicherweise nicht im Vokabular des Modells enthalten sind. Das führt zu schlechten Übersetzungsergebnissen, weil das Modell sie als unbekannt (`<unk>`) markiert oder falsch verarbeitet.
 
-* **Schritt 1: Subword-Segmentierung**
+**Schritt 1: Subword-Segmentierung**
 Mit einem Algorithmus wie **Byte Pair Encoding (BPE)** oder **SentencePiece** wird das Vokabular in kleinere, häufig vorkommende Wortbestandteile (Subwords) zerlegt. Dabei werden häufige Wortteile erkannt und separat behandelt.
 
 Beispiel mit Byte Pair Encoding:
@@ -243,7 +243,7 @@ Das Ergebnis:
 * Wörter werden in Subwords zerlegt, die auch in anderen Wörtern häufig vorkommen, z. B. `predict` in _predictable_, `keit` in _Möglichkeit_.
 
 
-* **Schritt 2: Training mit Subwords**
+**Schritt 2: Training mit Subwords**
 
 Das maschinelle Übersetzungsmodell wird jetzt nicht mehr auf ganzen Wörtern trainiert, sondern auf den Subwords. Dadurch:
 - Kann das Modell seltener Wörter besser verstehen, weil es deren Bestandteile kennt.
@@ -270,6 +270,7 @@ Das Modell erkennt die Bestandteile und generiert eine Übersetzung:
 > **"Sie bewunderte die Unvorhersehbarkeit des Lebens."**
 
  **Schritt 4: Rekonstruktion des Satzes**
+
 Am Ende des Übersetzungsprozesses werden die Subwords wieder zusammengefügt, um lesbare Sätze zu erhalten.
 
 - **Zwischenzustand (Subwords):**  
@@ -284,7 +285,8 @@ Das Subword-Verfahren ist besonders nützlich für Sprachen mit komplexen Wortfo
 
 *** 
 
-> **Aufgabe 4:** Gegeben ist der folgende Satz:
+> **Aufgabe 4:** 
+>    Gegeben ist der folgende Satz:
 >
 >    * Englisch: `unpredictable outcomes are unexpected.`
 >    * Deutsch: `Unvorhersehbare Ergebnisse sind überraschend.`
@@ -296,8 +298,9 @@ Das Subword-Verfahren ist besonders nützlich für Sprachen mit komplexen Wortfo
 >        * Erhalten Sie den Hauptstamm des Wortes. Geben Sie ihre ergebnisse in einem geeigneten format[unter Aufgabe 4 auf Moodle ab.](https://moodle.zhaw.ch/mod/assign/view.php?id=1482928)
 
 
-In diesem Abschnitt werden wir zwei Algorithmen betrachten, die zur Berechnung und Verwendung von Unterwörtern eingesetzt werden: **subword-nmt** und **sentencepiece**. Wie wir etwas später sehen werden, geht **sentencepiece** über die Berechnung und Verwendung von Unterwörtern hinaus und strebt an, ein universeller, unbeaufsichtigter Tokenizer und Detokenizer zu sein.
+In den folgenden Abschnitten werden wir zwei Algorithmen betrachten, die zur Berechnung und Verwendung von Unterwörtern eingesetzt werden: **subword-nmt** und **sentencepiece**. Wie wir etwas später sehen werden, geht **sentencepiece** über die Berechnung und Verwendung von Unterwörtern hinaus und strebt an, ein universeller, unbeaufsichtigter Tokenizer und Detokenizer zu sein.
 
+Die Schritte und Befehle in den Abschnitten **3.5.b und 3.5.c** müssen Sie **nicht** selbst ausführen. es is wichtiger naczuvolliehen, was mit den jeweiligen Algorithmen  erreicht werden soll.
 
 #####3.5.b. subword-nmt
 
@@ -306,7 +309,8 @@ Alle Details zu diesem Algorithmus finden Sie auf Github: [https://github.com/rs
 
 Es könnte auch interessant sein, den Artikel zu lesen:
 [Sennrich, R., Haddow, B., & Birke, A. (2015).](https://arxiv.org/abs/1508.07909) [Neuronale maschinelle Übersetzung von seltenen Wörtern mit Teilworteinheiten. arXiv preprint arXiv:1508.07909.](https://arxiv.org/abs/1508.07909)
-Um subword-nmt zu verwenden, müssen Sie es zuerst installieren:
+
+Um **subword-nmt** zu verwenden, müssen Sie es zuerst installieren:
 
 `sudo pip3 install subword-nmt`
 
@@ -362,7 +366,6 @@ Obwohl es keine allgemeingültige Regel gibt, um sich für die eine oder andere 
 * Wenn die zu übersetzenden Texte sehr frei in der Verwendung von grossgeschriebenen Sätzen sind (z. B. in Literatur, in der Kapitelüberschriften grossgeschrieben werden können), ist es besser, sich für Tokenisierung, Truecase und Sentencing zu entscheiden.
 * In Fällen, in denen die Verwendung von grossgeschriebenen Wörtern oder Sätzen auf einige wenige, sich wiederholende Fälle beschränkt ist (z. B. in offiziellen Zeitungstexten der Regierung), ist es besser, nur sentencepiece zu verwenden.
 
-
 Um_sentencepiece_ auf den tokenisierten und True-Case-Korpus anzuwenden, würen sie folgende Befehle verwenden (⚠️ Sie brauchen diese Befehle nicht auszuführen):
 `spm_train --input=corpus.true.en --model_prefix=spmodel-de --vocab_size=32000 --character_coverage=1.0 --model_type=bpe spm_encode --model=spmodel-en.model --output_format=piece <corpus100K.true.en> corpus.sp.en`
 
@@ -387,7 +390,7 @@ In sentencepiece wird das gleiche Kriterium normalerweise auf die Verkettung der
 * für Sprachen, die dasselbe Alphabet verwenden: gleichzeitig (d. h. durch Verkettung der Korpora) für die Ausgangs- und die Zielsprache.
 * für Sprachen, die nicht das gleiche Alphabet verwenden: für jede Sprache separat.
 
-#### 3.6 Aufteilung des Korpus in train, val und eval
+####3.6 Aufteilung des Korpus in train, val und eval
 
 Das parallele Trainingskorpus wird in drei Fragmente unterteilt:
 
