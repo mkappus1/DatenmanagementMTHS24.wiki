@@ -18,7 +18,7 @@ Das Ergebnis sollte so aussehen - die Reihenfolge der Begriffe kann abweichen, w
 ![WortlisteErgebnis](https://github.com/mkappus1/DatenmanagementMTHS24/assets/98317932/9166fca0-8532-4d4d-9cec-e859cba201df)
 
 Abzugeben sind die fertige Datei, sowie ein Screenshot des Terminals, der die durchgeführten Schritte zeigt (gerne auch mit Fehlversuchen). Im folgenden finden Sie Erläuterungen zu den benötigten Befehlen. 
-Die gleiche Vorgehensweise kann dann für die Vorbereitung grösserer Korpora verwendet werden, wie im Abschnitt [Grundlegende Korpusvorbereitung mit Unix Befehlen](https://github.com/mkappus1/DatenmanagementMTHS24/wiki/1.6-Grundlegende-Korpusvorbereitung-mit-Unix-Befehlen) besprochen.
+Die gleiche Vorgehensweise kann dann für die Vorbereitung grösserer Korpora verwendet werden, wie im Abschnitt [Grundlegende Korpusvorbereitung mit Unix Befehlen](https://github.com/mkappus1/datenmanagement-mt-25/wiki/2.6-Mehrsprachige-Korpusdateien-%28vor%E2%80%90%29vearbeiten/_edit) besprochen.
 
 ## Was macht der Befehl `paste`?
 
