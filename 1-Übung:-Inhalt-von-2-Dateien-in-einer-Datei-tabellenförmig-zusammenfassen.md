@@ -211,4 +211,4 @@ Es gibt aber auch die Möglichkeit, die Befehle zu verketten und in einer Befehl
 Das Pipe-Symbol `|` ist also ein leistungsfähiges Werkzeug in der Unix-Shell, das es ermöglicht, die Ausgabe eines Befehls direkt als Eingabe für den nächsten Befehl zu verwenden, ohne dass Zwischendateien benötigt werden.
 
 *** 
-Ihre fertige Datei können Sie [hier auf Moodle abgeben.](https://moodle.zhaw.ch/mod/assign/view.php?id=1412503)
+Ihre fertige Datei können Sie [hier auf Exam-Moodle abgeben.](https://moodle-exam.zhaw.ch/mod/assign/view.php?id=842420)
